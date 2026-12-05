@@ -21,7 +21,7 @@ export default async function SetupPage({ searchParams }) {
         <p className="eyebrow noprint">Classes & students</p>
         <h1 style={{ marginTop: 4 }} className="noprint">Анги ба сурагч</h1>
 
-        <div className="row noprint" style={{ marginTop: 20 }}>
+        <div className="row noprint toolbar" style={{ marginTop: 20 }}>
           {classes.map((c) => (
             <Link key={c.id} href={`/teacher/setup?class=${c.id}`} className={`btn sm ${c.id === cls?.id ? '' : 'ghost'}`}>
               {c.name}
@@ -42,7 +42,7 @@ export default async function SetupPage({ searchParams }) {
         {!cls ? (
           <div className="empty" style={{ marginTop: 24 }}>Анги нэмээд эхэл. Зөвхөн таны хичээл ордог ангиудыг нэмнэ.</div>
         ) : (
-          <div className="grid2" style={{ marginTop: 24, gridTemplateColumns: '1.4fr 1fr' }}>
+          <div className="grid2 wide" style={{ marginTop: 24 }}>
             <section className="box">
               <div className="row">
                 <h2>{cls.name}</h2>

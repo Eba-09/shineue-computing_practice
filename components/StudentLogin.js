@@ -42,8 +42,8 @@ export default function StudentLogin({ students }) {
     return <div className="empty" style={{ marginTop: 24 }}>Энэ ангид сурагч нэмэгдээгүй байна.</div>;
 
   return (
-    <div className="row" style={{ alignItems: 'flex-start', gap: 28, marginTop: 8 }}>
-      <div style={{ flex: '1 1 520px' }}>
+    <div className={`login ${picked ? '' : 'solo'}`}>
+      <div className="box">
         <div className="names">
           {students.map((s) => (
             <button key={s.id} type="button" className={`name ${picked?.id === s.id ? 'on' : ''}`} onClick={() => pick(s)}>
@@ -57,8 +57,7 @@ export default function StudentLogin({ students }) {
           <motion.form
             key="pin"
             action={action}
-            className="panel"
-            style={{ flex: '0 0 280px', marginTop: 16, position: 'sticky', top: 76 }}
+            className="pin-card"
             initial={{ opacity: 0, x: 12 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0 }}

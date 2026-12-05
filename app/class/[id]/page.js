@@ -14,9 +14,9 @@ export default async function ClassPage({ params }) {
     <>
       <TopBar />
       <main className="wrap">
-        <Link href="/" className="small">← Анги солих</Link>
-        <p className="eyebrow" style={{ marginTop: 18 }}>Step 2 of 2 · {cls.name}</p>
-        <h1 style={{ marginTop: 4 }}>Нэрээ сонгоод PIN кодоо оруул</h1>
+        <Link href="/" className="back">← Анги солих</Link>
+        <p className="eyebrow" style={{ marginTop: 18 }}>Алхам 2 / 2 · {cls.name}</p>
+        <h1 style={{ marginTop: 6 }}>Нэрээ сонгоод PIN кодоо оруул</h1>
         <StudentLogin students={students} />
       </main>
     </>

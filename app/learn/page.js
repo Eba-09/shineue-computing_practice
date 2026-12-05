@@ -31,7 +31,7 @@ export default async function Learn() {
       <StudentBar name={s.name} cls={cls.name} />
       <main className="wrap">
         <p className="eyebrow">{cls.mode === 'manual' ? 'This week · багшийн сонголт' : `This week · ${wk.from.slice(5).replace('-', '.')} – ${wk.to.slice(5).replace('-', '.')}`}</p>
-        <h1 style={{ marginTop: 4 }}>Энэ 7 хоногийн хичээл</h1>
+        <h1 style={{ marginTop: 6 }}>Энэ 7 хоногийн хичээл</h1>
         {cards.length === 0 && (
           <div className="empty" style={{ marginTop: 24 }}>
             Энэ 7 хоногт нээлттэй хичээл алга. Багш хичээлээ нээхийг хүлээгээрэй.

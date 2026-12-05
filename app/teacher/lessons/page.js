@@ -31,7 +31,7 @@ export default async function LessonsPage({ searchParams }) {
           Хадгалах дарна. Сурагчид тухайн 7 хоногт хичээлээ автоматаар харна.
         </p>
 
-        <div className="row" style={{ marginTop: 20 }}>
+        <div className="row toolbar" style={{ marginTop: 20 }}>
           {GRADES.map((g) => (
             <Link key={g} href={`/teacher/lessons?grade=${g}`} className={`btn sm ${g === grade ? '' : 'ghost'}`}>
               {g}-р анги
@@ -55,7 +55,7 @@ export default async function LessonsPage({ searchParams }) {
                 <input type="hidden" name="classId" value={c.id} />
                 <div className="row">
                   <h3>{c.name}</h3>
-                  <span className={`pill ${c.mode === 'manual' ? '' : 'teal'}`}>{c.mode === 'manual' ? 'гараар' : 'огноогоор'}</span>
+                  <span className={`pill ${c.mode === 'manual' ? '' : 'brand'}`}>{c.mode === 'manual' ? 'гараар' : 'огноогоор'}</span>
                 </div>
                 <p className="tiny muted" style={{ marginTop: 4 }}>
                   Одоо харагдаж буй: {visible.length ? visible.map((l) => lessonLabel(l)).join(', ') : 'алга'}
@@ -106,7 +106,7 @@ export default async function LessonsPage({ searchParams }) {
                       {l.title}
                       <div className="tiny muted">{[l.unit, l.pages].filter(Boolean).join(' · ')}</div>
                     </td>
-                    <td>{exerciseCount(l.id) ? <span className="pill teal">{exerciseCount(l.id)} + нэмэлт</span> : <span className="tiny muted">—</span>}</td>
+                    <td>{exerciseCount(l.id) ? <span className="pill brand">{exerciseCount(l.id)} + нэмэлт</span> : <span className="tiny muted">—</span>}</td>
                     <td>
                       <form action={setLessonLink} className="link-form">
                         <input type="hidden" name="lessonId" value={l.id} />

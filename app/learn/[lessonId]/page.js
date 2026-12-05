@@ -46,13 +46,13 @@ export default async function LessonPage({ params }) {
     <>
       <StudentBar name={s.name} cls={cls.name} />
       <main className="wrap">
-        <Link href="/learn" className="small">← Хичээлүүд</Link>
+        <Link href="/learn" className="back">← Хичээлүүд</Link>
         <div className="lesson-head" style={{ marginTop: 14 }}>
           <div>
             <p className="eyebrow">
               {[lesson.no ? `Lesson ${lesson.no}` : 'Lesson', lesson.unit, lesson.date && fmtDate(lesson.date)].filter(Boolean).join(' · ')}
             </p>
-            <h1 style={{ marginTop: 4 }}>{lesson.title}</h1>
+            <h1 style={{ marginTop: 6 }}>{lesson.title}</h1>
           </div>
         </div>
         <LessonView

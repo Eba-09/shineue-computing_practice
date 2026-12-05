@@ -93,21 +93,23 @@ export default function Dashboard({ classes, cls, options, lessonId }) {
         <p className="muted">{err || 'Ачаалж байна…'}</p>
       ) : (
         <>
-          <div className="row small muted" style={{ marginBottom: 10 }}>
-            <span>
-              Эхэлсэн <b className="mono" style={{ color: 'var(--ink)' }}>{started.length}</b> / {students.length}
-            </span>
-            <span>
-              Дуусгасан <b className="mono" style={{ color: 'var(--ink)' }}>{finished.length}</b>
-            </span>
-            <span>
-              Дундаж оноо <b className="mono" style={{ color: 'var(--ink)' }}>{avg}</b> / {exs.filter((e) => !e.bonus).length}
-            </span>
-            <span className="spacer" />
-            <span>
-              {err ? <span className="err">{err}</span> : `Шинэчлэгдсэн ${at?.toLocaleTimeString('mn-MN')} · 10 сек тутам`}
-            </span>
+          <div className="stats">
+            <div className="stat">
+              <span>Эхэлсэн</span>
+              <b>{started.length}<small> / {students.length}</small></b>
+            </div>
+            <div className="stat">
+              <span>Дуусгасан</span>
+              <b>{finished.length}<small> / {students.length}</small></b>
+            </div>
+            <div className="stat hi">
+              <span>Дундаж оноо</span>
+              <b>{avg}<small> / {exs.filter((e) => !e.bonus).length}</small></b>
+            </div>
           </div>
+          <p className="tiny muted" style={{ marginBottom: 10 }}>
+            {err ? <span className="err">{err}</span> : `Шинэчлэгдсэн ${at?.toLocaleTimeString('mn-MN')} · 10 сек тутам`}
+          </p>
 
           <div className="matrix-wrap">
             <table className="matrix">
@@ -150,10 +152,10 @@ export default function Dashboard({ classes, cls, options, lessonId }) {
             </table>
           </div>
           <div className="legend">
-            <span><i style={{ background: 'var(--teal)' }} /> Эхний оролдлогоор зөв (1)</span>
-            <span><i style={{ background: 'var(--teal-l)', border: '1px solid var(--teal)' }} /> Засаж байж зөв (0.5) · тоо = оролдлого</span>
-            <span><i style={{ background: 'var(--orange-l)', border: '1px solid #f2c79c' }} /> Хугацаа дууссан (0)</span>
-            <span><i style={{ border: '1px dashed var(--mute)' }} /> Хийж байна</span>
+            <span><i style={{ background: 'var(--brand)' }} /> Эхний оролдлогоор зөв (1)</span>
+            <span><i style={{ background: 'var(--brand-l)' }} /> Засаж байж зөв (0.5) · тоо = оролдлого</span>
+            <span><i style={{ background: 'var(--bad-l)' }} /> Хугацаа дууссан (0)</span>
+            <span><i style={{ background: 'var(--gold-l)', boxShadow: 'inset 0 0 0 1px var(--gold)' }} /> Хийж байна</span>
           </div>
 
           <h2 style={{ marginTop: 34 }}>Дасгал тус бүрээр</h2>
@@ -166,10 +168,10 @@ export default function Dashboard({ classes, cls, options, lessonId }) {
                   <p className="eyebrow">{e.bonus ? 'Нэмэлт' : `Exercise ${i + 1}`} · {e.label}</p>
                   <h3>{e.title}</h3>
                   <div className="stackbar" title="Эхний оролдлогоор / засаж / хугацаа дууссан / хийж байна">
-                    <i style={{ width: `${(e.first / n) * 100}%`, background: 'var(--teal)' }} />
-                    <i style={{ width: `${(e.later / n) * 100}%`, background: '#8fcfc5' }} />
-                    <i style={{ width: `${(e.timeout / n) * 100}%`, background: 'var(--orange)' }} />
-                    <i style={{ width: `${(e.open / n) * 100}%`, background: '#c9d0da' }} />
+                    <i style={{ width: `${(e.first / n) * 100}%`, background: 'var(--brand)' }} />
+                    <i style={{ width: `${(e.later / n) * 100}%`, background: '#9fb3e3' }} />
+                    <i style={{ width: `${(e.timeout / n) * 100}%`, background: 'var(--bad)' }} />
+                    <i style={{ width: `${(e.open / n) * 100}%`, background: 'var(--gold)' }} />
                   </div>
                   <p className="tiny muted" style={{ marginTop: 6 }}>
                     {e.first} эхний удаад · {e.later} засаж · {e.timeout} хугацаа дууссан · дундаж {fmt(e.avgTime)} / {fmt(e.seconds)}

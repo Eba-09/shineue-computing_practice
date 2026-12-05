@@ -55,6 +55,7 @@ export default function ResultView({ lessonId, hasBonus, onBonus, onBack, showBa
         )}
       </div>
 
+      <div className="table-scroll">
       <table className="res">
         <thead>
           <tr>
@@ -99,12 +100,13 @@ export default function ResultView({ lessonId, hasBonus, onBonus, onBack, showBa
           })}
         </tbody>
       </table>
+      </div>
 
       {mistakes.length > 0 && (
-        <div className="panel" style={{ marginTop: 20 }}>
+        <div className="result-note">
           <p className="eyebrow" style={{ marginBottom: 4 }}>In your notebook</p>
           <p>
-            Алдсан эсвэл хугацаа дууссан {mistakes.length} дасгалаа дэвтэртээ зөв болгож засаж бич. Улбар шараар
+            Алдсан эсвэл хугацаа дууссан {mistakes.length} дасгалаа дэвтэртээ зөв болгож засаж бич. Улаанаар
             харагдаж буй нь чиний буруу хариултууд.
           </p>
         </div>

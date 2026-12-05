@@ -5,8 +5,11 @@ export default function TopBar({ children, nav, active }) {
     <header className="top">
       <div className="top-in">
         <Link href="/" className="brand">
-          <b>Computing Practice</b>
-          <span>Шинэ Үе сургууль</span>
+          <img src="/logo.png" alt="Шинэ Үе сургууль" width="42" height="42" />
+          <span className="bt">
+            <b>Computing Practice</b>
+            <span>Шинэ Үе сургууль</span>
+          </span>
         </Link>
         {nav && (
           <nav>

@@ -19,17 +19,29 @@ export default async function Home() {
           </Link>
         ) : null}
       </TopBar>
+      <section className="hero">
+        <div className="hero-in">
+          <img src="/logo.png" alt="Шинэ Үе сургууль" width="132" height="132" />
+          <div>
+            <p className="eyebrow">Алхам 1 / 2</p>
+            <h1 style={{ marginTop: 6 }}>Ангиа сонго</h1>
+            <p>Мэдээллийн технологийн хичээлийн дасгал. Ангиа сонгоод нэр, PIN кодоороо нэвтэрнэ.</p>
+          </div>
+        </div>
+      </section>
       <main className="wrap">
-        <p className="eyebrow">Step 1 of 2</p>
-        <h1 style={{ marginTop: 4 }}>Ангиа сонго</h1>
         {classes.length === 0 && (
-          <div className="empty" style={{ marginTop: 24 }}>
+          <div className="empty">
             Анги хараахан нэмэгдээгүй байна. Багш <Link href="/teacher/setup">тохиргоо</Link> хэсгээс анги нэмнэ.
           </div>
         )}
+        <div className="grades">
         {grades.map((g) => (
           <section className="grade" key={g}>
-            <h2>{g}-р анги</h2>
+            <h2>
+              <span className="gn">{g}</span>
+              {g}-р анги
+            </h2>
             <div className="tiles">
               {classes
                 .filter((c) => c.grade === g)
@@ -41,6 +53,7 @@ export default async function Home() {
             </div>
           </section>
         ))}
+        </div>
       </main>
     </>
   );
