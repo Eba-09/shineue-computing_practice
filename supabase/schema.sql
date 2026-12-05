@@ -1,8 +1,6 @@
 -- Computing Practice — Supabase schema.
 -- Supabase → SQL Editor → New query → paste everything → Run.
-
 create extension if not exists "pgcrypto";
-
 create table if not exists classes (
   id uuid primary key default gen_random_uuid(),
   name text not null,
@@ -12,7 +10,6 @@ create table if not exists classes (
   show_answers boolean not null default false,
   created_at timestamptz not null default now()
 );
-
 create table if not exists students (
   id uuid primary key default gen_random_uuid(),
   class_id uuid not null references classes(id) on delete cascade,
