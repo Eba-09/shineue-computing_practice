@@ -5,6 +5,7 @@ import Dashboard from '@/components/Dashboard';
 import { isTeacher } from '@/lib/session';
 import { listClasses, backendName } from '@/lib/db';
 import { currentLessons, lessonsForGrade, getExerciseSet, lessonLabel } from '@/lib/lessons';
+import { getCheck } from '@/lib/quickcheck';
 
 export const dynamic = 'force-dynamic';
 
@@ -26,15 +27,16 @@ export default async function TeacherPage({ searchParams }) {
   let lessonId = null;
   if (cls) {
     const now = currentLessons(cls);
-    const withEx = lessonsForGrade(cls.grade).filter((l) => getExerciseSet(l.id));
+    const hasWork = (id) => !!(getExerciseSet(id) || getCheck(id));
+    const withEx = lessonsForGrade(cls.grade).filter((l) => hasWork(l.id));
     const seen = new Set();
     options = [...now, ...withEx]
       .filter((l) => !seen.has(l.id) && seen.add(l.id))
       .map((l) => ({
         id: l.id,
-        label: `${lessonLabel(l)} · ${l.title}`,
+        label: `${lessonLabel(l)} · ${l.title}${getCheck(l.id) ? ' · quick check' : ''}`,
         now: now.some((n) => n.id === l.id),
-        hasEx: !!getExerciseSet(l.id),
+        hasEx: hasWork(l.id),
       }));
     lessonId =
       options.find((o) => o.id === searchParams.lesson)?.id ||

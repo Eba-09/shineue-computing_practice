@@ -4,11 +4,14 @@ import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import Exercise from './Exercise';
 import ResultView from './ResultView';
+import QuickCheck from './QuickCheck';
 
 const done = (st) => st === 'solved' || st === 'timeout';
 
-export default function LessonView({ lessonId, slide, intro, exercises, bonus, initialProgress }) {
-  const [tab, setTab] = useState(slide.embed || !exercises.length ? 'slide' : 'practice');
+export default function LessonView({ lessonId, slide, intro, exercises, bonus, initialProgress, check }) {
+  const [tab, setTab] = useState(
+    slide.embed ? 'slide' : exercises.length ? 'practice' : check ? 'check' : 'slide'
+  );
   const [progress, setProgress] = useState(initialProgress);
   const [view, setView] = useState(null); // exercise id being shown, or 'result'
   const [doingBonus, setDoingBonus] = useState(false);
@@ -49,9 +52,16 @@ export default function LessonView({ lessonId, slide, intro, exercises, bonus, i
         <button className={`tab ${tab === 'slide' ? 'on' : ''}`} onClick={() => setTab('slide')}>
           Слайд
         </button>
-        <button className={`tab ${tab === 'practice' ? 'on' : ''}`} onClick={() => setTab('practice')}>
-          Дасгал {exercises.length ? `· ${exercises.length}` : ''}
-        </button>
+        {exercises.length > 0 && (
+          <button className={`tab ${tab === 'practice' ? 'on' : ''}`} onClick={() => setTab('practice')}>
+            Дасгал · {exercises.length}
+          </button>
+        )}
+        {check && (
+          <button className={`tab ${tab === 'check' ? 'on' : ''}`} onClick={() => setTab('check')}>
+            Quick check · {check.questions.length}
+          </button>
+        )}
       </div>
 
       <div style={{ display: tab === 'slide' ? 'block' : 'none' }}>
@@ -69,14 +79,27 @@ export default function LessonView({ lessonId, slide, intro, exercises, bonus, i
         ) : (
           <div className="empty">Багш энэ хичээлийн слайдыг хараахан оруулаагүй байна.</div>
         )}
-        {exercises.length > 0 && (
-          <div style={{ marginTop: 18 }}>
-            <button className="btn" onClick={() => setTab('practice')}>
-              Дасгал руу шилжих →
-            </button>
+        {(exercises.length > 0 || check) && (
+          <div className="row" style={{ marginTop: 18 }}>
+            {exercises.length > 0 && (
+              <button className="btn" onClick={() => setTab('practice')}>
+                Дасгал руу шилжих →
+              </button>
+            )}
+            {check && (
+              <button className={`btn ${exercises.length ? 'ghost' : ''}`} onClick={() => setTab('check')}>
+                Quick check →
+              </button>
+            )}
           </div>
         )}
       </div>
+
+      {check && (
+        <div style={{ display: tab === 'check' ? 'block' : 'none' }}>
+          <QuickCheck lessonId={lessonId} questions={check.questions} initial={check.initial} minutes={check.minutes} />
+        </div>
+      )}
 
       <div style={{ display: tab === 'practice' ? 'block' : 'none' }}>
         {exercises.length === 0 ? (

@@ -3,11 +3,12 @@ import { redirect } from 'next/navigation';
 import StudentBar from '@/components/StudentBar';
 import LessonView from '@/components/LessonView';
 import { getStudentSession } from '@/lib/session';
-import { getClass, getProgress, getLessonLinks } from '@/lib/db';
+import { getClass, getProgress, getLessonLinks, getAttemptsFor } from '@/lib/db';
 import { currentLessons, getExerciseSet, getLesson, fmtDate } from '@/lib/lessons';
 import { publicExercise } from '@/lib/exercises';
 import { effectiveStatus } from '@/lib/results';
 import { embedUrl } from '@/lib/slides';
+import { getCheck, publicQuestion, studentChecks, CHECK_MINUTES } from '@/lib/quickcheck';
 
 export const dynamic = 'force-dynamic';
 
@@ -32,7 +33,9 @@ export default async function LessonPage({ params }) {
 
   const links = await getLessonLinks();
   const set = getExerciseSet(lesson.id);
-  const prog = set ? await getProgress(s.id, lesson.id) : [];
+  const qc = getCheck(lesson.id);
+  const prog = set || qc ? await getProgress(s.id, lesson.id) : [];
+  const att = qc ? await getAttemptsFor(lesson.id, [s.id]) : [];
   const now = Date.now();
   const progress = {};
   if (set) {
@@ -62,6 +65,15 @@ export default async function LessonPage({ params }) {
           exercises={set ? set.exercises.map((e) => publicExercise(e, s.id)) : []}
           bonus={set ? (set.bonus || []).map((e) => publicExercise(e, s.id)) : []}
           initialProgress={progress}
+          check={
+            qc
+              ? {
+                  questions: qc.questions.map((q) => publicQuestion(q, s.id)),
+                  initial: studentChecks(qc, prog, att),
+                  minutes: CHECK_MINUTES,
+                }
+              : null
+          }
         />
       </main>
     </>

@@ -5,6 +5,93 @@ import { useRouter } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
 import { toggleShowAnswers, resetStudentLesson } from '@/app/actions';
 
+function CheckResults({ check }) {
+  const { questions, students } = check;
+  const done = students.filter((s) => s.done > 0);
+  const avg = done.length ? (done.reduce((a, s) => a + s.right, 0) / done.length).toFixed(1) : '—';
+  return (
+    <section style={{ marginTop: 34 }}>
+      <h2>Quick check</h2>
+      <p className="small muted">Сурагч бүр асуулт бүрт нэг л удаа хариулна. Буруу хариулсны дараа зөв хариу, тайлбар нь шууд харагдана.</p>
+      <div className="stats" style={{ marginTop: 14 }}>
+        <div className="stat">
+          <span>Хийсэн</span>
+          <b>{done.length}<small> / {students.length}</small></b>
+        </div>
+        <div className="stat">
+          <span>Бүгдийг дуусгасан</span>
+          <b>{students.filter((s) => s.done === questions.length).length}<small> / {students.length}</small></b>
+        </div>
+        <div className="stat hi">
+          <span>Дундаж оноо</span>
+          <b>{avg}<small> / {questions.length}</small></b>
+        </div>
+      </div>
+      <div className="matrix-wrap">
+        <table className="matrix">
+          <thead>
+            <tr>
+              <th className="nm">Сурагч</th>
+              {questions.map((q, i) => (
+                <th key={q.id} className="ex" title={q.q}>
+                  <b>Q{i + 1}</b>
+                  {q.right + q.wrong ? `${Math.round((q.right / (q.right + q.wrong)) * 100)}% зөв` : '—'}
+                </th>
+              ))}
+              <th>Оноо</th>
+            </tr>
+          </thead>
+          <tbody>
+            {students.map((s) => (
+              <tr key={s.id}>
+                <td className="nm">{s.name}</td>
+                {questions.map((q) => {
+                  const r = s.results[q.id];
+                  return (
+                    <td key={q.id}>
+                      <span className={`cell ${r ? (r.ok ? 'ok' : 'late') : 'none'}`} title={r && !r.ok ? `Хариулт: ${r.given}` : undefined}>
+                        {r ? (r.ok ? '✓' : '✗') : '·'}
+                      </span>
+                    </td>
+                  );
+                })}
+                <td className="mono">
+                  <b>{s.right}</b>
+                  <span className="muted tiny"> / {questions.length}</span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div className="ex-stats">
+        {questions
+          .map((q, i) => ({ ...q, i }))
+          .filter((q) => q.wrong > 0)
+          .sort((a, b) => b.wrong - a.wrong)
+          .map((q) => (
+            <div key={q.id} className="ex-stat">
+              <p className="eyebrow">Q{q.i + 1} · {q.wrong} буруу</p>
+              <h3>{q.q}</h3>
+              <p className="tiny muted">Зөв хариулт</p>
+              <pre className="sol">{q.answer}</pre>
+              {q.commonWrong.length > 0 && (
+                <ul>
+                  {q.commonWrong.map((w, j) => (
+                    <li key={j} title={w.answer}>
+                      <span>{w.answer || '(хоосон)'}</span>
+                      <span className="muted">{w.n}×</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          ))}
+      </div>
+    </section>
+  );
+}
+
 const fmt = (s) => (s == null ? '—' : `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`);
 
 function cellOf(row) {
@@ -93,6 +180,8 @@ export default function Dashboard({ classes, cls, options, lessonId }) {
         <p className="muted">{err || 'Ачаалж байна…'}</p>
       ) : (
         <>
+          {exs.length > 0 && (
+          <>
           <div className="stats">
             <div className="stat">
               <span>Эхэлсэн</span>
@@ -107,9 +196,13 @@ export default function Dashboard({ classes, cls, options, lessonId }) {
               <b>{avg}<small> / {exs.filter((e) => !e.bonus).length}</small></b>
             </div>
           </div>
+          </>
+          )}
           <p className="tiny muted" style={{ marginBottom: 10 }}>
             {err ? <span className="err">{err}</span> : `Шинэчлэгдсэн ${at?.toLocaleTimeString('mn-MN')} · 10 сек тутам`}
           </p>
+          {exs.length > 0 && (
+          <>
 
           <div className="matrix-wrap">
             <table className="matrix">
@@ -198,6 +291,9 @@ export default function Dashboard({ classes, cls, options, lessonId }) {
               );
             })}
           </div>
+          </>
+          )}
+          {data.check && <CheckResults check={data.check} />}
         </>
       )}
 

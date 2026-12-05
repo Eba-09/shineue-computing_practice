@@ -5,6 +5,7 @@ import { isTeacher } from '@/lib/session';
 import { listClasses, getLessonLinks } from '@/lib/db';
 import { lessonsForGrade, currentLessons, exerciseCount, weekRange, todayStr, fmtShort, lessonLabel } from '@/lib/lessons';
 import { setLessonLink, setClassMode } from '@/app/actions';
+import { checkCount } from '@/lib/quickcheck';
 
 export const dynamic = 'force-dynamic';
 const GRADES = [6, 7, 8];
@@ -68,15 +69,27 @@ export default async function LessonsPage({ searchParams }) {
                     <input type="radio" name="mode" value="manual" defaultChecked={c.mode === 'manual'} /> Гараар — доороос сонгосон хичээл(үүд)
                   </label>
                 </div>
-                <select name="lessonIds" multiple size={6} defaultValue={c.lesson_ids || []} style={{ width: '100%', marginTop: 10, fontSize: 13 }}>
-                  {lessonsForGrade(grade).map((l) => (
-                    <option key={l.id} value={l.id}>
-                      {lessonLabel(l)} · {l.title}
-                      {exerciseCount(l.id) ? ` — ${exerciseCount(l.id)} дасгал` : ''}
-                    </option>
-                  ))}
-                </select>
-                <p className="tiny muted" style={{ marginTop: 4 }}>Олныг сонгохдоо Ctrl (Mac дээр ⌘) дарж байгаад сонго.</p>
+                <div className="pick-list">
+                  {[1, 2, 3, 4].map((t) => {
+                    const ls = lessonsForGrade(grade).filter((l) => l.term === t);
+                    if (!ls.length) return null;
+                    return (
+                      <div key={t}>
+                        <p className="pick-term">{t}-р улирал</p>
+                        {ls.map((l) => (
+                          <label key={l.id} className="pick">
+                            <input type="checkbox" name="lessonIds" value={l.id} defaultChecked={(c.lesson_ids || []).includes(l.id)} />
+                            <span className="pick-no">{l.no || '+'}</span>
+                            <span className="pick-title">{l.title}</span>
+                            {exerciseCount(l.id) > 0 && <span className="pill brand">{exerciseCount(l.id)} дасгал</span>}
+                            {checkCount(l.id) > 0 && <span className="pill gold">QC</span>}
+                          </label>
+                        ))}
+                      </div>
+                    );
+                  })}
+                </div>
+                <p className="tiny muted" style={{ marginTop: 6 }}>Гараар горимд тэмдэглэсэн хичээлүүд л сурагчдад харагдана.</p>
                 <button className="btn sm" style={{ marginTop: 10 }}>Хадгалах</button>
               </form>
             );
@@ -91,7 +104,7 @@ export default async function LessonsPage({ searchParams }) {
                 <th style={{ width: 54 }}>№</th>
                 <th style={{ width: 64 }}>Огноо</th>
                 <th>Сэдэв</th>
-                <th style={{ width: 90 }}>Дасгал</th>
+                <th style={{ width: 130 }}>Дасгал</th>
                 <th style={{ width: '38%' }}>Слайдын линк</th>
               </tr>
             </thead>
@@ -106,7 +119,13 @@ export default async function LessonsPage({ searchParams }) {
                       {l.title}
                       <div className="tiny muted">{[l.unit, l.pages].filter(Boolean).join(' · ')}</div>
                     </td>
-                    <td>{exerciseCount(l.id) ? <span className="pill brand">{exerciseCount(l.id)} + нэмэлт</span> : <span className="tiny muted">—</span>}</td>
+                    <td>
+                      <div className="row" style={{ gap: 4 }}>
+                        {exerciseCount(l.id) > 0 && <span className="pill brand">{exerciseCount(l.id)} дасгал</span>}
+                        {checkCount(l.id) > 0 && <span className="pill gold">QC · {checkCount(l.id)}</span>}
+                        {!exerciseCount(l.id) && !checkCount(l.id) && <span className="tiny muted">—</span>}
+                      </div>
+                    </td>
                     <td>
                       <form action={setLessonLink} className="link-form">
                         <input type="hidden" name="lessonId" value={l.id} />
