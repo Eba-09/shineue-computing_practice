@@ -1,4 +1,4 @@
-// Grade 8 · Lesson 29 · Length — len() (Learner's Book 9, p. 98–101)
+// Grade 8 · Lesson 29 · String functions — len(), upper(), lower() (Learner's Book 9, p. 98–104)
 const check = {
   lessonId: 'g8-29',
   questions: [
@@ -7,28 +7,12 @@ const check = {
       type: 'text',
       kind: 'output',
       q: 'What is the output?',
-      code: 'print(len("Mongolia"))',
-      accept: ['8'],
-      explain: 'M-o-n-g-o-l-i-a has 8 characters.',
-    },
-    {
-      id: 'q2',
-      type: 'text',
-      kind: 'output',
-      q: 'What is the output?',
       code: 'print(len("Hi there!"))',
       accept: ['9'],
       explain: 'len() counts every character, including the space and the "!": H i _ t h e r e ! = 9.',
     },
     {
-      id: 'q3',
-      type: 'tf',
-      q: 'len() counts spaces as characters.',
-      answer: true,
-      explain: 'A space is a character too, so it is counted.',
-    },
-    {
-      id: 'q4',
+      id: 'q2',
       type: 'mcq',
       q: 'A string has a length of 6. What is the index of its last character?',
       options: ['6', '5', '7', '0'],
@@ -36,7 +20,7 @@ const check = {
       explain: 'Indexes start at 0, so the last index is always length − 1: 6 − 1 = 5.',
     },
     {
-      id: 'q5',
+      id: 'q3',
       type: 'text',
       kind: 'output',
       q: 'What is the output?',
@@ -45,16 +29,7 @@ const check = {
       explain: 'len(s) is 5, so s[5 − 1] = s[4], the last character: "t".',
     },
     {
-      id: 'q6',
-      type: 'text',
-      kind: 'output',
-      q: 'What is the output? (Write the numbers with spaces between them.)',
-      code: 'word = "loop"\nfor i in range(len(word)):\n    print(i)',
-      accept: ['0 1 2 3'],
-      explain: 'len("loop") is 4, so range(4) gives 0, 1, 2, 3.',
-    },
-    {
-      id: 'q7',
+      id: 'q4',
       type: 'mcq',
       q: 'Which line checks that a username has 3 to 10 characters?',
       options: [
@@ -67,13 +42,37 @@ const check = {
       explain: '"3 to 10" includes 3 and 10, so use >= and <=. Both must be true, so use and. u alone is the text, not its length.',
     },
     {
-      id: 'q8',
+      id: 'q5',
       type: 'text',
-      kind: 'code',
-      q: 'Complete the line so it prints how many letters are in name.',
-      code: 'print(___(name))',
-      accept: ['len'],
-      explain: 'len() returns the number of characters in a string.',
+      kind: 'output',
+      q: 'What is the output?',
+      code: 'print("Hi 5!".upper())',
+      accept: ['HI 5!'],
+      explain: '.upper() changes letters to capitals. Digits, spaces and symbols stay the same.',
+    },
+    {
+      id: 'q6',
+      type: 'tf',
+      q: 'name.upper() changes the variable name itself.',
+      answer: false,
+      explain: '.upper() makes a new string. To keep it, you must store it: name = name.upper()',
+    },
+    {
+      id: 'q7',
+      type: 'text',
+      kind: 'output',
+      q: 'What is the output?',
+      code: 'answer = "YES"\nif answer.lower() == "yes":\n    print("OK")\nelse:\n    print("No")',
+      accept: ['OK'],
+      explain: '"YES".lower() is "yes", which equals "yes", so the IF branch runs. This is why programs use .lower() to check answers.',
+    },
+    {
+      id: 'q8',
+      type: 'mcq',
+      q: 'word = "mongolia". Which line prints "M"?',
+      options: ['print(word.upper())', 'print(word[0].upper())', 'print(word[1].upper())', 'print(word.upper[0])'],
+      answer: 1,
+      explain: 'word[0] is "m"; .upper() turns it into "M". word.upper() would print the whole word in capitals.',
     },
   ],
 };

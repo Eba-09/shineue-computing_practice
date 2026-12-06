@@ -113,11 +113,14 @@ export default async function LessonsPage({ searchParams }) {
                 const now = l.date && l.date >= wk.from && l.date <= wk.to;
                 return (
                   <tr key={l.id} className={now ? 'now-row' : ''}>
-                    <td className="mono">{l.no || '+'}</td>
+                    <td className="mono">{l.no || (l.kind === 'exam' ? '—' : '+')}</td>
                     <td className="mono small">{fmtShort(l.date)}</td>
                     <td>
                       {l.title}
-                      <div className="tiny muted">{[l.unit, l.pages].filter(Boolean).join(' · ')}</div>
+                      {l.kind === 'exam' && <span className="pill" style={{ marginLeft: 6 }}>шалгалт</span>}
+                      {l.kind === 'self' && <span className="pill" style={{ marginLeft: 6 }}>бие даалт</span>}
+                      {l.draft && <span className="pill gold" style={{ marginLeft: 6 }} title="Номын дарааллаар гаргасан санал — багш баталгаажуулаагүй">санал</span>}
+                      <div className="tiny muted">{[l.unit, l.pages, l.obj].filter(Boolean).join(' · ')}</div>
                     </td>
                     <td>
                       <div className="row" style={{ gap: 4 }}>
