@@ -1,4 +1,4 @@
-// Grade 6 · Lesson 30 · Test plans (1.6 Software development and testing)
+// Grade 6 · Lesson 30 · Test Plans and Debugging (1.6 Software development and testing · 7P.08 · 7P.10)
 const check = {
   lessonId: 'g6-30',
   questions: [
@@ -17,19 +17,6 @@ const check = {
     },
     {
       id: 'q2',
-      type: 'mcq',
-      q: 'In a test plan, what does "expected result" mean?',
-      options: [
-        'What the program actually did',
-        'What the program should do if it works correctly',
-        'How long the test took',
-        'The name of the tester',
-      ],
-      answer: 1,
-      explain: 'You write the expected result BEFORE testing. Then you compare it with the actual result.',
-    },
-    {
-      id: 'q3',
       type: 'match',
       q: 'A program accepts ages from 1 to 100. Match each kind of test data to an example.',
       pairs: [
@@ -40,7 +27,7 @@ const check = {
       explain: 'Normal = a usual valid value. Extreme = valid, but at the very edge of the range. Invalid = should be rejected.',
     },
     {
-      id: 'q4',
+      id: 'q3',
       type: 'mcq',
       q: 'A program accepts marks from 0 to 100. Which is extreme data?',
       options: ['50', '100', '150', '-5'],
@@ -48,35 +35,44 @@ const check = {
       explain: '100 is still allowed, but it is the largest allowed value — the edge of the range.',
     },
     {
-      id: 'q5',
-      type: 'mcq',
-      q: 'The same program (marks 0 to 100). Which is invalid data?',
-      options: ['0', '75', '100', '150'],
-      answer: 3,
-      explain: '150 is outside 0–100, so the program should reject it.',
-    },
-    {
-      id: 'q6',
-      type: 'text',
-      kind: 'word',
-      q: 'A program accepts ages from 11 to 16. Type ONE value that is extreme data.',
-      accept: ['11', '16'],
-      show: '11 or 16',
-      explain: 'Extreme data is the smallest or largest valid value: 11 or 16.',
-    },
-    {
-      id: 'q7',
-      type: 'tf',
-      q: 'If the actual result is the same as the expected result, the test has passed.',
-      answer: true,
-      explain: 'Same result = pass. Different result = the program needs fixing.',
-    },
-    {
-      id: 'q8',
+      id: 'q4',
       type: 'tf',
       q: 'You only need to test a program with normal data.',
       answer: false,
       explain: 'Most bugs hide at the edges and with wrong input. Test normal, extreme AND invalid data.',
+    },
+    {
+      id: 'q5',
+      type: 'mcq',
+      q: 'What is debugging?',
+      options: ['Writing a new program', 'Finding and fixing errors in a program', 'Deleting a program', 'Making a program run faster'],
+      answer: 1,
+      explain: 'A "bug" is an error. Debugging means finding and fixing it.',
+    },
+    {
+      id: 'q6',
+      type: 'mcq',
+      q: 'What kind of error is in this line?',
+      code: 'print("Hello"',
+      options: ['Syntax error', 'Logic error', 'No error'],
+      answer: 0,
+      explain: 'The closing bracket ) is missing. Python cannot run code that breaks its rules.',
+    },
+    {
+      id: 'q7',
+      type: 'mcq',
+      q: 'This code should calculate the area of a rectangle. What kind of error does it have?',
+      code: 'length = 5\nwidth = 3\narea = length + width\nprint(area)',
+      options: ['Syntax error', 'Logic error', 'No error'],
+      answer: 1,
+      explain: 'It runs and prints 8, but area should be length * width = 15. Wrong result = logic error.',
+    },
+    {
+      id: 'q8',
+      type: 'tf',
+      q: 'If the actual result is different from the expected result, the program needs debugging.',
+      answer: true,
+      explain: 'A test fails when actual ≠ expected. Then you find the bug, fix it and test again.',
     },
   ],
 };

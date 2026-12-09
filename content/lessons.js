@@ -1,4 +1,4 @@
-// Lessons for grades 6–8, 2026–2027. Built from "computing_2026-2027_lesson_plan_4-8.md" (updated 2026-12-06).
+// Lessons for grades 6–8, 2026–2027. Built from "computing_2026-2027_lesson_plan_4-8.md" (updated 2026-12-09).
 // Calendar: week 1 starts 2026-08-31; lessons on Wednesday and Friday. Holidays: week 10 (6th grade has
 // lessons that week), weeks 18–20, week 30 (6th grade has lessons that week).
 // Fields: id (keep unique and stable — progress and slide links are stored by id), no (null = not numbered),
@@ -228,7 +228,7 @@ const lessons = [
   "id": "g6-25",
   "grade": 6,
   "no": 25,
-  "title": "Input in Python",
+  "title": "Input in Python — бататгал",
   "unit": "1.5 Python programming",
   "date": "2026-11-25",
   "term": 2
@@ -275,31 +275,31 @@ const lessons = [
   "id": "g6-30",
   "grade": 6,
   "no": 30,
-  "title": "Test Plans",
+  "title": "Test Plans and Debugging",
   "unit": "1.6 Software development and testing",
   "date": "2026-12-11",
   "term": 2,
-  "obj": "7P.08"
+  "obj": "7P.08 · 7P.10"
  },
  {
   "id": "g6-31",
   "grade": 6,
   "no": 31,
-  "title": "Errors and Debugging",
-  "unit": "1.6 Software development and testing",
+  "title": "II улирлын шалгалт (эхний 10 мин сэргээлт)",
+  "unit": "",
   "date": "2026-12-16",
   "term": 2,
-  "obj": "7P.09 · 7P.10"
+  "kind": "exam"
  },
  {
   "id": "g6-32",
   "grade": 6,
   "no": 32,
-  "title": "II улирлын шалгалт",
-  "unit": "",
+  "title": "Нөөц цаг — шалгалтын үр дүн задлах / 1.7 micro:bit-ийн эхлэл",
+  "unit": "1.7 Physical computing",
   "date": "2026-12-18",
   "term": 2,
-  "kind": "exam"
+  "obj": "7P.11"
  },
  {
   "id": "g6-33",
@@ -940,7 +940,8 @@ const lessons = [
   "title": "Quiz project — бүтээх ба тестлэх",
   "unit": "Unit 1",
   "date": "2026-12-16",
-  "term": 2
+  "term": 2,
+  "pages": "ГД: 7term2_revision_worksheet"
  },
  {
   "id": "g7-30",
@@ -976,385 +977,368 @@ const lessons = [
   "id": "g7-33",
   "grade": 7,
   "no": 33,
-  "title": "Models and Simulators",
-  "unit": "2.1 Spreadsheets and models",
+  "title": "Models and Simulators — purpose, key features, data",
+  "unit": "Unit 2 Managing data",
   "date": "2027-01-20",
   "term": 3,
-  "pages": "LB8 p. 198–206",
+  "pages": "p. 198–205",
   "obj": "8MD.01"
  },
  {
   "id": "g7-34",
   "grade": 7,
   "no": 34,
-  "title": "Data for an Application",
-  "unit": "2.1 Spreadsheets and models",
+  "title": "Exploring a simulator — practical",
+  "unit": "Unit 2 Managing data",
   "date": "2027-01-22",
   "term": 3,
-  "pages": "LB8 p. 214–217",
-  "obj": "8MD.07 · 8MD.04"
+  "pages": "p. 205–206",
+  "obj": "8MD.01"
  },
  {
   "id": "g7-35",
   "grade": 7,
   "no": 35,
-  "title": "Spreadsheet models",
-  "unit": "2.1 Spreadsheets and models",
+  "title": "Spreadsheet models and what-if analysis",
+  "unit": "Unit 2 Managing data",
   "date": "2027-01-27",
   "term": 3,
-  "draft": true
+  "pages": "p. 206–208",
+  "obj": "8MD.03"
  },
  {
   "id": "g7-36",
   "grade": 7,
   "no": 36,
-  "title": "Spreadsheet models — practice",
-  "unit": "2.1 Spreadsheets and models",
+  "title": "The goal seek tool",
+  "unit": "Unit 2 Managing data",
   "date": "2027-01-29",
   "term": 3,
-  "draft": true
+  "pages": "p. 209–212",
+  "obj": "8MD.03"
  },
  {
   "id": "g7-37",
   "grade": 7,
   "no": 37,
-  "title": "Spreadsheet models — practical task",
-  "unit": "2.1 Spreadsheets and models",
+  "title": "Data for an Application — data collection, suitability",
+  "unit": "Unit 2 Managing data",
   "date": "2027-02-03",
   "term": 3,
-  "draft": true
+  "pages": "p. 214–217",
+  "obj": "8MD.07 · 8MD.04"
  },
  {
   "id": "g7-38",
   "grade": 7,
   "no": 38,
-  "title": "Goal Seek",
-  "unit": "2.1 Spreadsheets and models",
+  "title": "Validation checks — presence, length, range",
+  "unit": "Unit 2 Managing data",
   "date": "2027-02-05",
   "term": 3,
-  "obj": "8MD.03",
-  "draft": true
+  "pages": "p. 218–221",
+  "obj": "8MD.05"
+ },
+ {
+  "id": "g7-t3-self",
+  "grade": 7,
+  "no": null,
+  "title": "Бие даалт (2 цаг)",
+  "unit": "",
+  "date": "2027-02-10",
+  "term": 3,
+  "kind": "self"
  },
  {
   "id": "g7-39",
   "grade": 7,
   "no": 39,
-  "title": "Goal Seek — practice",
-  "unit": "2.1 Spreadsheets and models",
-  "date": "2027-02-10",
+  "title": "Data collection forms",
+  "unit": "Unit 2 Managing data",
+  "date": "2027-02-17",
   "term": 3,
-  "obj": "8MD.03",
-  "draft": true
+  "pages": "p. 222–223",
+  "obj": "8MD.02"
  },
  {
   "id": "g7-40",
   "grade": 7,
   "no": 40,
-  "title": "Data capture forms",
-  "unit": "2.2 Data capture and databases",
-  "date": "2027-02-12",
+  "title": "Adding validation to a form",
+  "unit": "Unit 2 Managing data",
+  "date": "2027-02-19",
   "term": 3,
-  "obj": "8MD.02",
-  "draft": true
+  "pages": "p. 223–224",
+  "obj": "8MD.02 · 8MD.05"
  },
  {
   "id": "g7-41",
   "grade": 7,
   "no": 41,
-  "title": "Data capture forms — practice",
-  "unit": "2.2 Data capture and databases",
-  "date": "2027-02-17",
+  "title": "Evaluating a database",
+  "unit": "Unit 2 Managing data",
+  "date": "2027-02-24",
   "term": 3,
-  "obj": "8MD.02",
-  "draft": true
+  "pages": "p. 225–228",
+  "obj": "8MD.06"
+ },
+ {
+  "id": "g7-t3-mid",
+  "grade": 7,
+  "no": null,
+  "title": "Хөндлөнгийн шалгалт",
+  "unit": "",
+  "date": "2027-02-26",
+  "term": 3,
+  "kind": "exam"
  },
  {
   "id": "g7-42",
   "grade": 7,
   "no": 42,
-  "title": "Databases",
-  "unit": "2.2 Data capture and databases",
-  "date": "2027-02-19",
+  "title": "Unit 2 practical task — podcast",
+  "unit": "Unit 2 Managing data",
+  "date": "2027-03-03",
   "term": 3,
-  "draft": true
+  "pages": "p. 229–230"
  },
  {
   "id": "g7-43",
   "grade": 7,
   "no": 43,
-  "title": "Databases — tables and fields",
-  "unit": "2.2 Data capture and databases",
-  "date": "2027-02-24",
+  "title": "Unit 2 practical task — дуусгаж танилцуулах",
+  "unit": "Unit 2 Managing data",
+  "date": "2027-03-05",
   "term": 3,
-  "draft": true
+  "pages": "p. 229–230"
  },
  {
   "id": "g7-44",
   "grade": 7,
   "no": 44,
-  "title": "Databases — searching",
-  "unit": "2.2 Data capture and databases",
-  "date": "2027-02-26",
-  "term": 3,
-  "draft": true
+  "title": "Revision — Unit 1",
+  "unit": "",
+  "date": "2027-03-10",
+  "term": 3
  },
  {
   "id": "g7-45",
   "grade": 7,
   "no": 45,
-  "title": "Databases — sorting",
-  "unit": "2.2 Data capture and databases",
-  "date": "2027-03-03",
+  "title": "Revision — Unit 2 + шалгалтын бэлтгэл",
+  "unit": "",
+  "date": "2027-03-12",
+  "term": 3
+ },
+ {
+  "id": "g7-t3exam",
+  "grade": 7,
+  "no": null,
+  "title": "III улирлын шалгалт + дүн (2 цаг)",
+  "unit": "",
+  "date": "2027-03-17",
   "term": 3,
-  "draft": true
+  "kind": "exam"
  },
  {
   "id": "g7-46",
   "grade": 7,
   "no": 46,
-  "title": "Databases — practice",
-  "unit": "2.2 Data capture and databases",
-  "date": "2027-03-05",
-  "term": 3,
-  "draft": true
+  "title": "Types of network — PAN, LAN, WAN",
+  "unit": "Unit 3 Networks",
+  "date": "2027-03-31",
+  "term": 4,
+  "pages": "p. 231–237",
+  "obj": "8DC.01"
  },
  {
   "id": "g7-47",
   "grade": 7,
   "no": 47,
-  "title": "Databases — practical task",
-  "unit": "2.2 Data capture and databases",
-  "date": "2027-03-10",
-  "term": 3,
-  "draft": true
+  "title": "Copper cables and fibre optic cables",
+  "unit": "Unit 3 Networks",
+  "date": "2027-04-02",
+  "term": 4,
+  "pages": "p. 238–241",
+  "obj": "8DC.02"
  },
  {
   "id": "g7-48",
   "grade": 7,
   "no": 48,
-  "title": "Unit 2 давтлага",
-  "unit": "",
-  "date": "2027-03-12",
-  "term": 3,
-  "draft": true
+  "title": "Wired and wireless connections",
+  "unit": "Unit 3 Networks",
+  "date": "2027-04-07",
+  "term": 4,
+  "pages": "p. 242–244",
+  "obj": "8DC.03"
  },
  {
   "id": "g7-49",
   "grade": 7,
   "no": 49,
-  "title": "Check your progress 2",
-  "unit": "",
-  "date": "2027-03-17",
-  "term": 3,
-  "draft": true
+  "title": "Echo checks",
+  "unit": "Unit 3 Networks",
+  "date": "2027-04-09",
+  "term": 4,
+  "pages": "p. 245–248",
+  "obj": "8DC.04"
  },
  {
   "id": "g7-50",
   "grade": 7,
   "no": 50,
-  "title": "III улирлын шалгалт",
-  "unit": "",
-  "date": "2027-03-19",
-  "term": 3,
-  "kind": "exam"
+  "title": "Firewalls, antivirus and antispyware",
+  "unit": "Unit 3 Networks",
+  "date": "2027-04-14",
+  "term": 4,
+  "pages": "p. 249–254",
+  "obj": "8DC.05 · 8DC.06"
  },
  {
   "id": "g7-51",
   "grade": 7,
   "no": 51,
-  "title": "3.1 Networks",
+  "title": "Unit 3 practical task — infographic",
   "unit": "Unit 3 Networks",
-  "date": "2027-03-31",
+  "date": "2027-04-16",
   "term": 4,
-  "draft": true
+  "pages": "p. 254–255"
  },
  {
   "id": "g7-52",
   "grade": 7,
   "no": 52,
-  "title": "3.1 Networks — бататгал",
-  "unit": "Unit 3 Networks",
-  "date": "2027-04-02",
+  "title": "Primary memory — RAM and ROM",
+  "unit": "Unit 4 Computer systems",
+  "date": "2027-04-21",
   "term": 4,
-  "draft": true
+  "pages": "p. 256–261",
+  "obj": "8CS.07"
+ },
+ {
+  "id": "g7-t4-mid",
+  "grade": 7,
+  "no": null,
+  "title": "Хөндлөнгийн шалгалт",
+  "unit": "",
+  "date": "2027-04-23",
+  "term": 4,
+  "kind": "exam"
  },
  {
   "id": "g7-53",
   "grade": 7,
   "no": 53,
-  "title": "3.2 Networks",
-  "unit": "Unit 3 Networks",
-  "date": "2027-04-07",
+  "title": "Types of software — operating systems, utility programs",
+  "unit": "Unit 4 Computer systems",
+  "date": "2027-04-28",
   "term": 4,
-  "draft": true
+  "pages": "p. 262–268",
+  "obj": "8CS.01 · 8CS.02"
  },
  {
   "id": "g7-54",
   "grade": 7,
   "no": 54,
-  "title": "3.2 Networks — бататгал",
-  "unit": "Unit 3 Networks",
-  "date": "2027-04-09",
+  "title": "Binary and denary — converting",
+  "unit": "Unit 4 Computer systems",
+  "date": "2027-04-30",
   "term": 4,
-  "draft": true
+  "pages": "p. 269–272",
+  "obj": "8CS.05"
  },
  {
   "id": "g7-55",
   "grade": 7,
   "no": 55,
-  "title": "4.1 Computer systems",
+  "title": "Binary and denary — practice",
   "unit": "Unit 4 Computer systems",
-  "date": "2027-04-14",
+  "date": "2027-05-05",
   "term": 4,
-  "draft": true
+  "pages": "p. 271–272",
+  "obj": "8CS.05"
  },
  {
   "id": "g7-56",
   "grade": 7,
   "no": 56,
-  "title": "4.1 — бататгал",
+  "title": "The ASCII character set",
   "unit": "Unit 4 Computer systems",
-  "date": "2027-04-16",
+  "date": "2027-05-07",
   "term": 4,
-  "draft": true
+  "pages": "p. 273–275",
+  "obj": "8CS.03"
  },
  {
   "id": "g7-57",
   "grade": 7,
   "no": 57,
-  "title": "4.2 Computer systems",
+  "title": "Data compression",
   "unit": "Unit 4 Computer systems",
-  "date": "2027-04-21",
+  "date": "2027-05-12",
   "term": 4,
-  "draft": true
+  "pages": "p. 276–278",
+  "obj": "8CS.04"
  },
  {
   "id": "g7-58",
   "grade": 7,
   "no": 58,
-  "title": "4.2 — бататгал",
+  "title": "Logic gates and truth tables — NOT, AND, OR",
   "unit": "Unit 4 Computer systems",
-  "date": "2027-04-23",
+  "date": "2027-05-14",
   "term": 4,
-  "draft": true
+  "pages": "p. 279–283",
+  "obj": "8CS.06"
  },
  {
   "id": "g7-59",
   "grade": 7,
   "no": 59,
-  "title": "4.3 Computer systems",
+  "title": "Machine learning and augmented reality",
   "unit": "Unit 4 Computer systems",
-  "date": "2027-04-28",
+  "date": "2027-05-19",
   "term": 4,
-  "draft": true
+  "pages": "p. 284–290",
+  "obj": "8CS.08 · 8CS.09"
  },
  {
   "id": "g7-60",
   "grade": 7,
   "no": 60,
-  "title": "4.3 — бататгал",
+  "title": "Autonomous programming and AI in robotics",
   "unit": "Unit 4 Computer systems",
-  "date": "2027-04-30",
+  "date": "2027-05-21",
   "term": 4,
-  "draft": true
+  "pages": "p. 291–298",
+  "obj": "8CS.10"
  },
  {
   "id": "g7-61",
   "grade": 7,
   "no": 61,
-  "title": "4.4 Computer systems",
-  "unit": "Unit 4 Computer systems",
-  "date": "2027-05-05",
-  "term": 4,
-  "draft": true
+  "title": "Revision — Unit 3 ба Unit 4",
+  "unit": "",
+  "date": "2027-05-26",
+  "term": 4
  },
  {
   "id": "g7-62",
   "grade": 7,
   "no": 62,
-  "title": "4.4 — бататгал",
-  "unit": "Unit 4 Computer systems",
-  "date": "2027-05-07",
-  "term": 4,
-  "draft": true
- },
- {
-  "id": "g7-63",
-  "grade": 7,
-  "no": 63,
-  "title": "4.5 Computer systems",
-  "unit": "Unit 4 Computer systems",
-  "date": "2027-05-12",
-  "term": 4,
-  "draft": true
- },
- {
-  "id": "g7-64",
-  "grade": 7,
-  "no": 64,
-  "title": "4.5 — бататгал",
-  "unit": "Unit 4 Computer systems",
-  "date": "2027-05-14",
-  "term": 4,
-  "draft": true
- },
- {
-  "id": "g7-65",
-  "grade": 7,
-  "no": 65,
-  "title": "Unit 3–4 давтлага",
-  "unit": "",
-  "date": "2027-05-19",
-  "term": 4,
-  "draft": true
- },
- {
-  "id": "g7-66",
-  "grade": 7,
-  "no": 66,
-  "title": "Unit 3–4 давтлага",
-  "unit": "",
-  "date": "2027-05-21",
-  "term": 4,
-  "draft": true
- },
- {
-  "id": "g7-67",
-  "grade": 7,
-  "no": 67,
-  "title": "Жилийн эцсийн давтлага",
-  "unit": "",
-  "date": "2027-05-26",
-  "term": 4,
-  "draft": true
- },
- {
-  "id": "g7-68",
-  "grade": 7,
-  "no": 68,
-  "title": "Жилийн эцсийн давтлага",
+  "title": "Revision — I–III улирал, шалгалтын бэлтгэл",
   "unit": "",
   "date": "2027-05-28",
-  "term": 4,
-  "draft": true
+  "term": 4
  },
  {
-  "id": "g7-69",
+  "id": "g7-t4exam",
   "grade": 7,
-  "no": 69,
-  "title": "Жилийн эцсийн шалгалт",
+  "no": null,
+  "title": "IV улирлын шалгалт + дүн (2 цаг)",
   "unit": "",
   "date": "2027-06-02",
-  "term": 4,
-  "kind": "exam"
- },
- {
-  "id": "g7-70",
-  "grade": 7,
-  "no": 70,
-  "title": "Жилийн эцсийн шалгалт",
-  "unit": "",
-  "date": "2027-06-04",
   "term": 4,
   "kind": "exam"
  },

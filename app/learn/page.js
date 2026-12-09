@@ -12,6 +12,7 @@ export const dynamic = 'force-dynamic';
 export default async function Learn() {
   const s = getStudentSession();
   if (!s) redirect('/');
+  if (s.mc) redirect('/pin');
   const cls = await getClass(s.classId);
   if (!cls) redirect('/');
   const lessons = currentLessons(cls);

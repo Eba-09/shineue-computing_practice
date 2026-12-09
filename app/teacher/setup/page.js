@@ -71,7 +71,7 @@ export default async function SetupPage({ searchParams }) {
                         <div className="row" style={{ gap: 6, justifyContent: 'flex-end' }}>
                           <form action={renewPin}>
                             <input type="hidden" name="studentId" value={s.id} />
-                            <button className="btn ghost sm">Шинэ PIN</button>
+                            <button className="btn ghost sm" title="Сурагч PIN-ээ мартсан бол. Дараагийн нэвтрэлтэд шинэ PIN сонгоно.">PIN 0000 болгох</button>
                           </form>
                           <form action={deleteStudent}>
                             <input type="hidden" name="studentId" value={s.id} />
@@ -92,7 +92,7 @@ export default async function SetupPage({ searchParams }) {
                 <h3>Сурагч нэмэх</h3>
                 <p className="small muted" style={{ margin: '4px 0 10px' }}>
                   Нэг мөрөнд нэг сурагч. Excel-ээс нэрсээ хуулж буулгаж болно. PIN-ийг өөрөө өгөх бол нэрийн ард таслалтай
-                  бич: <span className="mono">Бат-Эрдэнэ, 4821</span>. Бичээгүй бол 4 оронтой PIN автоматаар үүснэ.
+                  бич: <span className="mono">Бат-Эрдэнэ, 4821</span>. Бичээгүй бол PIN нь <b className="mono">0000</b> болно — сурагч анх нэвтрэхдээ өөрөө шинэ PIN сонгоно.
                 </p>
                 <textarea name="names" rows={10} placeholder={'Анужин\nБат-Эрдэнэ, 4821\nТэмүүлэн'} />
                 <button className="btn" style={{ marginTop: 10 }}>Нэмэх</button>

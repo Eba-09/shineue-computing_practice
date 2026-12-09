@@ -2,7 +2,6 @@
 
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
-import crypto from 'crypto';
 import * as db from '@/lib/db';
 import {
   setStudentSession,
@@ -11,6 +10,8 @@ import {
   clearTeacherSession,
   isTeacher,
   checkTeacherPassword,
+  getStudentSession,
+  DEFAULT_PIN,
 } from '@/lib/session';
 
 /* ---------------- students ---------------- */
@@ -32,6 +33,21 @@ export async function studentLogin(prev, form) {
   }
   tries.delete(studentId);
   setStudentSession(st);
+  redirect(st.pin === DEFAULT_PIN ? '/pin' : '/learn');
+}
+
+export async function changePin(prev, form) {
+  const s = getStudentSession();
+  if (!s) redirect('/');
+  const pin = String(form.get('pin') || '').trim();
+  const again = String(form.get('again') || '').trim();
+  if (!/^\d{4}$/.test(pin)) return { error: 'PIN нь 4 оронтой тоо байна.' };
+  if (pin === DEFAULT_PIN) return { error: '0000-аас өөр PIN сонго.' };
+  if (pin !== again) return { error: 'Хоёр PIN таарахгүй байна. Дахин оруул.' };
+  const st = await db.getStudent(s.id);
+  if (!st) redirect('/');
+  await db.updateStudent(st.id, { pin });
+  setStudentSession({ ...st, pin });
   redirect('/learn');
 }
 
@@ -61,7 +77,6 @@ function guard() {
   if (!isTeacher()) throw new Error('Not allowed');
 }
 
-const randomPin = () => String(crypto.randomInt(0, 10000)).padStart(4, '0');
 
 export async function createClass(form) {
   guard();
@@ -90,7 +105,7 @@ export async function addStudents(form) {
     .filter(Boolean)
     .map((l) => {
       const m = l.match(/^(.*?)[,;\t]\s*(\d{4})$/);
-      return m ? { name: m[1].trim(), pin: m[2] } : { name: l, pin: randomPin() };
+      return m ? { name: m[1].trim(), pin: m[2] } : { name: l, pin: DEFAULT_PIN };
     })
     .filter((r) => r.name && !existing.has(r.name.toLowerCase()))
     .map((r) => ({ ...r, class_id: classId }));
@@ -104,9 +119,10 @@ export async function deleteStudent(form) {
   refreshAll();
 }
 
+// The student forgot the PIN: back to 0000, and the student sets a new one at the next login.
 export async function renewPin(form) {
   guard();
-  await db.updateStudent(form.get('studentId'), { pin: randomPin() });
+  await db.updateStudent(form.get('studentId'), { pin: DEFAULT_PIN });
   refreshAll();
 }
 

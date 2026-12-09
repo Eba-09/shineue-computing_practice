@@ -13,6 +13,7 @@ const bad = (msg, status = 400) => NextResponse.json({ error: msg }, { status })
 async function context(body) {
   const s = getStudentSession();
   if (!s) return { error: bad('Нэвтрээгүй байна', 401) };
+  if (s.mc) return { error: bad('Эхлээд PIN-ээ солино уу', 403) };
   const cls = await getClass(s.classId);
   if (!cls) return { error: bad('Анги олдсонгүй', 404) };
   const allowed = currentLessons(cls).some((l) => l.id === body.lessonId);

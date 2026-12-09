@@ -14,7 +14,18 @@ function Submit({ ready }) {
   );
 }
 
-export default function StudentLogin({ students }) {
+// Names are stored as "Surname Given" (e.g. "Batbayar Anand"): show and sort by the given name.
+function splitName(full) {
+  const parts = String(full).trim().split(/\s+/);
+  return parts.length > 1 ? { given: parts.at(-1), surname: parts.slice(0, -1).join(' ') } : { given: full, surname: '' };
+}
+
+export default function StudentLogin({ students: list }) {
+  const students = [...list].sort((a, b) => {
+    const x = splitName(a.name);
+    const y = splitName(b.name);
+    return x.given.localeCompare(y.given) || x.surname.localeCompare(y.surname);
+  });
   const [picked, setPicked] = useState(null);
   const [pin, setPin] = useState(['', '', '', '']);
   const [state, action] = useFormState(studentLogin, null);
@@ -47,7 +58,8 @@ export default function StudentLogin({ students }) {
         <div className="names">
           {students.map((s) => (
             <button key={s.id} type="button" className={`name ${picked?.id === s.id ? 'on' : ''}`} onClick={() => pick(s)}>
-              {s.name}
+              <b>{splitName(s.name).given}</b>
+              {splitName(s.name).surname && <small>{splitName(s.name).surname}</small>}
             </button>
           ))}
         </div>

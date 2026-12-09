@@ -60,14 +60,14 @@ const check = {
       q: 'What does radio.receive() give when no message has arrived?',
       options: ['An empty string ""', 'None', '0', 'An error'],
       answer: 1,
-      explain: 'It gives None. That is why programs check: if message: … before using it.',
+      explain: 'It gives None. That is why programs check if a message arrived before using it.',
     },
     {
       id: 'q8',
       type: 'tf',
-      q: 'The receiving micro:bit must keep checking for messages inside a loop.',
+      q: 'Both micro:bits must turn their radio on before they can send or receive.',
       answer: true,
-      explain: 'A message can arrive at any time, so the receiver checks again and again in a while True: loop.',
+      explain: 'The radio is off at the start. Each micro:bit needs radio.on() first.',
     },
   ],
 };

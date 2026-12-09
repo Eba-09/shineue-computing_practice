@@ -62,15 +62,16 @@ const check = {
     {
       id: 'q7',
       type: 'mcq',
-      q: 'The score is always 0 at the end, even with correct answers. What is the most likely bug?',
+      q: 'The player answers correctly, but the score does not go up. What is the bug?',
+      code: 'if answer == "Paris":\n    print("Correct")\n    score + 1',
       options: [
-        'score = 0 is inside the loop, so it resets every question',
-        'The print line has a comma',
-        'The questions are too hard',
-        'input() is used',
+        'score + 1 does not store the result — it should be score = score + 1',
+        'print("Correct") should come after score',
+        'The if line needs two colons',
+        '"Paris" should be written without quotes',
       ],
       answer: 0,
-      explain: 'If score = 0 runs before every question, the points are wiped out. Put it once, before the loop.',
+      explain: 'score + 1 calculates a value but throws it away. You must store it: score = score + 1',
     },
     {
       id: 'q8',

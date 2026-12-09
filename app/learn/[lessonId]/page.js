@@ -15,6 +15,7 @@ export const dynamic = 'force-dynamic';
 export default async function LessonPage({ params }) {
   const s = getStudentSession();
   if (!s) redirect('/');
+  if (s.mc) redirect('/pin');
   const cls = await getClass(s.classId);
   if (!cls) redirect('/');
   const lesson = getLesson(params.lessonId);

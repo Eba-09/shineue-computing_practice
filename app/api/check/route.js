@@ -14,6 +14,7 @@ export async function POST(req) {
   const body = await req.json().catch(() => ({}));
   const s = getStudentSession();
   if (!s) return bad('Not signed in', 401);
+  if (s.mc) return bad('Change your PIN first', 403);
   const cls = await getClass(s.classId);
   if (!cls) return bad('Class not found', 404);
   if (!currentLessons(cls).some((l) => l.id === body.lessonId)) return bad('This lesson is not open now', 403);

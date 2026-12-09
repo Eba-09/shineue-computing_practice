@@ -268,6 +268,9 @@ input[type='radio'] { accent-color: var(--brand); }
 }
 .name:hover { background: var(--brand-l); }
 .name.on { background: var(--brand); color: #fff; font-weight: 700; }
+.name b { display: block; font-weight: 600; }
+.name small { display: block; font-size: 12px; color: var(--slate); margin-top: 1px; }
+.name.on small { color: rgba(255, 255, 255, 0.75); }
 .pin-card { background: var(--surface); border-radius: var(--r-lg); padding: 24px; box-shadow: var(--shadow-lg); position: sticky; top: 92px; }
 .pin { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 .pin input {
