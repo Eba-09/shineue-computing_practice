@@ -2,10 +2,15 @@ import Link from 'next/link';
 import TopBar from './TopBar';
 import { studentLogout } from '@/app/actions';
 
-export default function StudentBar({ name, cls }) {
+const NAV = [
+  ['/learn', 'Хичээл'],
+  ['/worksheets', 'Worksheet'],
+];
+
+export default function StudentBar({ name, cls, active }) {
   return (
-    <TopBar>
-      <span>
+    <TopBar nav={NAV} active={active}>
+      <span className="who-name">
         <strong>{name}</strong> · {cls}
       </span>
       <Link href="/pin" className="btn ghost sm">

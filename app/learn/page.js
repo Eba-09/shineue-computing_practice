@@ -34,9 +34,9 @@ export default async function Learn() {
 
   return (
     <>
-      <StudentBar name={s.name} cls={cls.name} />
+      <StudentBar name={s.name} cls={cls.name} active="/learn" />
       <main className="wrap">
-        <p className="eyebrow">{cls.mode === 'manual' ? 'This week · багшийн сонголт' : `This week · ${wk.from.slice(5).replace('-', '.')} – ${wk.to.slice(5).replace('-', '.')}`}</p>
+        <p className="eyebrow">{cls.mode === 'manual' ? 'Багшийн сонгосон хичээл' : `Энэ долоо хоног · ${wk.from.slice(5).replace('-', '.')} – ${wk.to.slice(5).replace('-', '.')}`}</p>
         <h1 style={{ marginTop: 6 }}>Энэ 7 хоногийн хичээл</h1>
         {cards.length === 0 && (
           <div className="empty" style={{ marginTop: 24 }}>
@@ -69,10 +69,10 @@ export default async function Learn() {
                   : !r && q?.done === q?.n && q
                     ? `${q.right} / ${q.n}`
                     : started
-                      ? 'Үргэлжлүүлэх →'
+                      ? 'Үргэлжлүүлэх'
                       : r || q
-                        ? 'Эхлэх →'
-                        : 'Слайд →'}
+                        ? 'Эхлэх'
+                        : 'Слайд'}
               </div>
             </Link>
           ))}

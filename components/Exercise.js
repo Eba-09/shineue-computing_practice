@@ -186,7 +186,7 @@ export default function Exercise({ lessonId, ex, number, isBonus, progress, onUp
           {ex.type === 'output' && (
             <>
               <CodeBlock code={ex.code} />
-              <label className="f" style={{ marginTop: 16 }}>Output</label>
+              <label className="f" style={{ marginTop: 16 }}>Програм юу хэвлэх вэ?</label>
               <textarea
                 className="answer"
                 style={{ marginTop: 0 }}
@@ -270,11 +270,11 @@ export default function Exercise({ lessonId, ex, number, isBonus, progress, onUp
         <div className="actions">
           {status === 'open' ? (
             <button className="btn" onClick={submit} disabled={!ready || busy || !deadline}>
-              {busy ? 'Шалгаж байна…' : 'Check my work'}
+              {busy ? 'Шалгаж байна…' : 'Шалгах'}
             </button>
           ) : (
             <button className="btn" onClick={onNext}>
-              {isLast ? 'Дүнгээ харах →' : 'Дараагийн дасгал →'}
+              {isLast ? 'Дүнгээ харах' : 'Дараагийн дасгал'}
             </button>
           )}
           {attempts > 0 && status === 'open' && <span className="small muted">{attempts} оролдлого</span>}
@@ -283,7 +283,7 @@ export default function Exercise({ lessonId, ex, number, isBonus, progress, onUp
 
       <aside className="side">
         <div className="panel small">
-          <p className="eyebrow" style={{ marginBottom: 6 }}>Your task</p>
+          <p className="eyebrow" style={{ marginBottom: 6 }}>Даалгавар</p>
           <p>{KIND[ex.type]}</p>
           <p className="muted" style={{ marginTop: 6 }}>Хугацаа: {fmt(ex.seconds)}</p>
         </div>

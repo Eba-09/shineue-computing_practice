@@ -15,17 +15,16 @@ export default async function Home() {
       <TopBar>
         {s ? (
           <Link href="/learn" className="btn sm">
-            {s.name} — үргэлжлүүлэх
+            {s.name}: үргэлжлүүлэх
           </Link>
         ) : null}
       </TopBar>
       <section className="hero">
         <div className="hero-in">
-          <img src="/logo.png" alt="Шинэ Үе сургууль" width="132" height="132" />
+          <img src="/logo.png" alt="Шинэ Үе сургууль" width="88" height="88" />
           <div>
-            <p className="eyebrow">Алхам 1 / 2</p>
-            <h1 style={{ marginTop: 6 }}>Ангиа сонго</h1>
-            <p>Мэдээллийн технологийн хичээлийн дасгал. Ангиа сонгоод нэр, PIN кодоороо нэвтэрнэ.</p>
+            <h1>Мэдээллийн технологи</h1>
+            <p>6–8-р анги. Ангиа сонгоод нэр, PIN кодоороо нэвтэрнэ.</p>
           </div>
         </div>
       </section>
@@ -38,10 +37,7 @@ export default async function Home() {
         <div className="grades">
         {grades.map((g) => (
           <section className="grade" key={g}>
-            <h2>
-              <span className="gn">{g}</span>
-              {g}-р анги
-            </h2>
+            <h2>{g}-р анги</h2>
             <div className="tiles">
               {classes
                 .filter((c) => c.grade === g)

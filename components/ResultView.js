@@ -36,7 +36,7 @@ export default function ResultView({ lessonId, hasBonus, onBonus, onBack, showBa
     <div>
       <div className="result-top">
         <div>
-          <p className="eyebrow">Your result</p>
+          <p className="eyebrow">Таны дүн</p>
           <div className="big">
             {r.score}
             <span className="muted" style={{ fontSize: 24 }}> / {r.max}</span>
@@ -50,7 +50,7 @@ export default function ResultView({ lessonId, hasBonus, onBonus, onBack, showBa
         )}
         {r.finished && hasBonus && (
           <button className="btn" onClick={onBonus}>
-            Нэмэлт дасгал хийх →
+            Нэмэлт дасгал хийх
           </button>
         )}
       </div>
@@ -104,7 +104,7 @@ export default function ResultView({ lessonId, hasBonus, onBonus, onBack, showBa
 
       {mistakes.length > 0 && (
         <div className="result-note">
-          <p className="eyebrow" style={{ marginBottom: 4 }}>In your notebook</p>
+          <p className="eyebrow" style={{ marginBottom: 4 }}>Дэвтэртээ</p>
           <p>
             Алдсан эсвэл хугацаа дууссан {mistakes.length} дасгалаа дэвтэртээ зөв болгож засаж бич. Улаанаар
             харагдаж буй нь чиний буруу хариултууд.

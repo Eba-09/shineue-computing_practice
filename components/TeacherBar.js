@@ -5,6 +5,7 @@ const NAV = [
   ['/teacher', 'Dashboard'],
   ['/teacher/lessons', 'Хичээл ба слайд'],
   ['/teacher/setup', 'Анги ба сурагч'],
+  ['/worksheets', 'Worksheet'],
 ];
 
 export default function TeacherBar({ active }) {

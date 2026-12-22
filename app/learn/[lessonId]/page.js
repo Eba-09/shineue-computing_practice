@@ -4,7 +4,7 @@ import StudentBar from '@/components/StudentBar';
 import LessonView from '@/components/LessonView';
 import { getStudentSession } from '@/lib/session';
 import { getClass, getProgress, getLessonLinks, getAttemptsFor } from '@/lib/db';
-import { currentLessons, getExerciseSet, getLesson, fmtDate } from '@/lib/lessons';
+import { currentLessons, getExerciseSet, getLesson, fmtDate, lessonLabel } from '@/lib/lessons';
 import { publicExercise } from '@/lib/exercises';
 import { effectiveStatus } from '@/lib/results';
 import { embedUrl } from '@/lib/slides';
@@ -24,7 +24,7 @@ export default async function LessonPage({ params }) {
   if (!open) {
     return (
       <>
-        <StudentBar name={s.name} cls={cls.name} />
+        <StudentBar name={s.name} cls={cls.name} active="/learn" />
         <main className="wrap">
           <div className="empty">Энэ хичээл одоо нээлттэй биш байна. <Link href="/learn">Буцах</Link></div>
         </main>
@@ -48,13 +48,13 @@ export default async function LessonPage({ params }) {
 
   return (
     <>
-      <StudentBar name={s.name} cls={cls.name} />
+      <StudentBar name={s.name} cls={cls.name} active="/learn" />
       <main className="wrap">
         <Link href="/learn" className="back">← Хичээлүүд</Link>
         <div className="lesson-head" style={{ marginTop: 14 }}>
           <div>
             <p className="eyebrow">
-              {[lesson.no ? `Lesson ${lesson.no}` : 'Lesson', lesson.unit, lesson.date && fmtDate(lesson.date)].filter(Boolean).join(' · ')}
+              {[lessonLabel(lesson), lesson.unit, lesson.date && fmtDate(lesson.date)].filter(Boolean).join(' · ')}
             </p>
             <h1 style={{ marginTop: 6 }}>{lesson.title}</h1>
           </div>

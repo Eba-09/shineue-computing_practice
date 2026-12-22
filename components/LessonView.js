@@ -83,12 +83,12 @@ export default function LessonView({ lessonId, slide, intro, exercises, bonus, i
           <div className="row" style={{ marginTop: 18 }}>
             {exercises.length > 0 && (
               <button className="btn" onClick={() => setTab('practice')}>
-                Дасгал руу шилжих →
+                Дасгал руу шилжих
               </button>
             )}
             {check && (
               <button className={`btn ${exercises.length ? 'ghost' : ''}`} onClick={() => setTab('check')}>
-                Quick check →
+                Quick check
               </button>
             )}
           </div>
@@ -137,7 +137,7 @@ export default function LessonView({ lessonId, slide, intro, exercises, bonus, i
                       <h2>Бэлэн үү?</h2>
                       {intro && <p className="prompt">{intro}</p>}
                       <p className="muted">
-                        Дасгал бүр өөрийн хугацаатай. Хариултаа <b>Check my work</b> дарж шалгана. Буруу бол засаад дахин
+                        Дасгал бүр өөрийн хугацаатай. Хариултаа <b>Шалгах</b> дарж шалгана. Буруу бол засаад дахин
                         шалгаж болно — хугацаа дуусах хүртэл. Нийт {totalMin} орчим минут.
                       </p>
                       <div>
@@ -148,7 +148,7 @@ export default function LessonView({ lessonId, slide, intro, exercises, bonus, i
                     </div>
                     <div className="side">
                       <div className="panel small">
-                        <p className="eyebrow" style={{ marginBottom: 6 }}>How it works</p>
+                        <p className="eyebrow" style={{ marginBottom: 6 }}>Хэрхэн ажиллах вэ</p>
                         <p>Эхний оролдлогоор зөв — 1 оноо.</p>
                         <p>Засаж байж зөв — 0.5 оноо.</p>
                         <p>Хугацаа дууссан — 0 оноо.</p>
