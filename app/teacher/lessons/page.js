@@ -31,6 +31,11 @@ export default async function LessonsPage({ searchParams }) {
           Google Drive дээр слайдаа <b>Anyone with the link · Viewer</b> болгож хуваалцаад, линкийг хичээлийн мөрөнд буулгаад
           Хадгалах дарна. Сурагчид тухайн 7 хоногт хичээлээ автоматаар харна.
         </p>
+        <p className="muted small" style={{ marginTop: 6 }}>
+          Слайд нэг нэгээрээ, бүтэн дэлгэцээр харагдах хамгийн зөв арга: Drive дээр .pptx файлаа нээгээд{' '}
+          <b>File → Save as Google Slides</b> дарж, үүссэн Google Slides-ийн линкийг оруулна. .pptx-ийн линк шууд оруулбал
+          слайдууд нэг хуудсанд дараалан гарна.
+        </p>
 
         <div className="row toolbar" style={{ marginTop: 20 }}>
           {GRADES.map((g) => (

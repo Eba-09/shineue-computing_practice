@@ -67,7 +67,7 @@ export default function LessonView({ lessonId, slide, intro, exercises, bonus, i
       <div style={{ display: tab === 'slide' ? 'block' : 'none' }}>
         {slide.embed ? (
           <>
-            <iframe className="slide-frame" src={slide.embed} allowFullScreen title="Lesson slides" />
+            <iframe className={`slide-frame ${slide.embed.includes('drive.google.com/file') ? 'doc' : ''}`} src={slide.embed} allowFullScreen title="Lesson slides" />
             <p className="small muted" style={{ marginTop: 8 }}>
               Слайд харагдахгүй бол{' '}
               <a href={slide.url} target="_blank" rel="noreferrer">

@@ -318,6 +318,9 @@ input[type='radio'] { accent-color: var(--brand); }
   background: var(--surface);
   box-shadow: var(--shadow);
 }
+/* A .pptx/.pdf from Google Drive opens in Drive's viewer, which stacks the slides one under another.
+   A 16:9 frame then shows half of two slides at once, so give it the height of the screen instead. */
+.slide-frame.doc { aspect-ratio: auto; height: calc(100vh - 150px); min-height: 420px; }
 .sheet { background: var(--surface); border-radius: var(--r-lg); padding: 28px; box-shadow: var(--shadow); }
 
 /* ---------- exercise ---------- */
