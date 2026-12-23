@@ -19,16 +19,8 @@ export default async function Home() {
           </Link>
         ) : null}
       </TopBar>
-      <section className="hero">
-        <div className="hero-in">
-          <img src="/logo.png" alt="Шинэ Үе сургууль" width="88" height="88" />
-          <div>
-            <h1>Мэдээллийн технологи</h1>
-            <p>6–8-р анги. Ангиа сонгоод нэр, PIN кодоороо нэвтэрнэ.</p>
-          </div>
-        </div>
-      </section>
       <main className="wrap">
+        <h1 style={{ marginBottom: 18 }}>Ангиа сонго</h1>
         {classes.length === 0 && (
           <div className="empty">
             Анги хараахан нэмэгдээгүй байна. Багш <Link href="/teacher/setup">тохиргоо</Link> хэсгээс анги нэмнэ.

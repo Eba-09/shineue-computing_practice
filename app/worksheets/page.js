@@ -41,8 +41,8 @@ export default async function Worksheets({ searchParams }) {
         <div className="page-title">
           <h1>Worksheet · {grade}-р анги</h1>
           <p className="muted">
-            Улирал бүр A, B гэсэн хоёр хувилбартай. Асуултыг дэвтэртээ хийгээд энд шалгаж болно. Python-ы даалгаврыг online
-            compiler дээр ажиллуулж үзээрэй.
+            Хичээлийн улирал бүр дээрх ажлын хуудас A, B гэсэн хоёр хувилбартай. Асуултыг дэвтэрт хийж болно. Python код
+            бичих дасгалыг online compiler дээр хийнэ үү.
           </p>
         </div>
 
