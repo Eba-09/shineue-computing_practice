@@ -23,6 +23,7 @@ function splitName(full) {
 }
 
 export default function StudentLogin({ students: list }) {
+  const t = useT();
   const students = [...list].sort((a, b) => {
     const x = splitName(a.name);
     const y = splitName(b.name);

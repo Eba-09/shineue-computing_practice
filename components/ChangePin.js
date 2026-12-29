@@ -50,6 +50,7 @@ function PinBoxes({ value, onChange, label, autoFocus }) {
 }
 
 export default function ChangePin({ first }) {
+  const t = useT();
   const [pin, setPin] = useState(['', '', '', '']);
   const [again, setAgain] = useState(['', '', '', '']);
   const [state, action] = useFormState(changePin, null);
