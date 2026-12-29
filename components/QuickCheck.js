@@ -1,13 +1,15 @@
 'use client';
 
+import { useT } from './Lang';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import CodeBlock from './CodeBlock';
 
-const TYPE = { mcq: 'Нэгийг сонго', tf: 'Үнэн эсвэл худал', text: 'Хариултаа бич', match: 'Хосыг холбо' };
+const TYPE = { mcq: ['Choose one', 'Нэгийг сонго'], tf: ['True or false', 'Үнэн эсвэл худал'], text: ['Write your answer', 'Хариултаа бич'], match: ['Match the pairs', 'Хосыг холбо'] };
 const fmt = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
 export default function QuickCheck({ lessonId, questions, initial, minutes }) {
+  const tr = useT();
   const [results, setResults] = useState(initial); // { [questionId]: { correct, given, answer, explain } }
   const firstOpen = () => {
     const i = questions.findIndex((q) => !initial[q.id]);
@@ -39,13 +41,13 @@ export default function QuickCheck({ lessonId, questions, initial, minutes }) {
       <div className="qc-start">
         <div>
           <p className="eyebrow">Quick check</p>
-          <h2>{questions.length} асуулт, {minutes} минут орчим</h2>
+          <h2>{tr(`${questions.length} questions, about ${minutes} minutes`, `${questions.length} асуулт, ${minutes} минут орчим`)}</h2>
           <p className="muted">
-            Асуулт бүрт нэг л удаа хариулна. Хариулсны дараа зөв эсэх, зөв хариулт, товч тайлбар гарна.
+            {tr('You answer each question once. Then you see if you were right, the right answer and a short explanation.', 'Асуулт бүрт нэг л удаа хариулна. Хариулсны дараа зөв эсэх, зөв хариулт, товч тайлбар гарна.')}
           </p>
         </div>
         <button className="btn accent" onClick={() => setStarted(true)}>
-          Эхлэх
+          {tr('Start', 'Эхлэх')}
         </button>
       </div>
     );
@@ -99,12 +101,13 @@ export default function QuickCheck({ lessonId, questions, initial, minutes }) {
 }
 
 function Progress({ lessonId, minutes, questions, results, cur, right, wrong, done, onOpen }) {
+  const tr = useT();
   const left = questions.length - done;
   const pct = (n) => `${(n / questions.length) * 100}%`;
   return (
     <div className="qc-progress">
       <div className="row" style={{ alignItems: 'baseline' }}>
-        <p className="eyebrow">Миний явц</p>
+        <p className="eyebrow">{tr('My progress', 'Миний явц')}</p>
         <span className="spacer" />
         <Timer lessonId={lessonId} minutes={minutes} stop={left === 0} />
       </div>
@@ -118,13 +121,13 @@ function Progress({ lessonId, minutes, questions, results, cur, right, wrong, do
       </div>
       <ul className="qc-counts">
         <li>
-          <i className="ok" /> Зөв <b>{right}</b>
+          <i className="ok" /> {tr('Right', 'Зөв')} <b>{right}</b>
         </li>
         <li>
-          <i className="no" /> Буруу <b>{wrong}</b>
+          <i className="no" /> {tr('Wrong', 'Буруу')} <b>{wrong}</b>
         </li>
         <li>
-          <i /> Үлдсэн <b>{left}</b>
+          <i /> {tr('Left', 'Үлдсэн')} <b>{left}</b>
         </li>
       </ul>
       <div className="qc-dots">
@@ -136,7 +139,7 @@ function Progress({ lessonId, minutes, questions, results, cur, right, wrong, do
               key={q.id}
               className={`qc-dot ${cls} ${cur === i ? 'cur' : ''}`}
               onClick={() => onOpen(i)}
-              title={r ? (r.correct ? 'Зөв' : 'Буруу') : 'Хариулаагүй'}
+              title={r ? (r.correct ? tr('Right', 'Зөв') : tr('Wrong', 'Буруу')) : tr('Not answered', 'Хариулаагүй')}
             >
               {r ? (r.correct ? '✓' : '✗') : i + 1}
             </button>
@@ -145,7 +148,7 @@ function Progress({ lessonId, minutes, questions, results, cur, right, wrong, do
       </div>
       {done > 0 && (
         <button className="linkbtn small" style={{ marginTop: 14 }} onClick={() => onOpen('summary')}>
-          {left === 0 ? 'Бүх хариултыг харах' : 'Хариултаа харах'}
+          {left === 0 ? tr('See all answers', 'Бүх хариултыг харах') : tr('See your answers', 'Хариултаа харах')}
         </button>
       )}
     </div>
@@ -154,6 +157,7 @@ function Progress({ lessonId, minutes, questions, results, cur, right, wrong, do
 
 // A soft countdown: it shows the time left but never locks anything.
 function Timer({ lessonId, minutes, stop }) {
+  const tr = useT();
   const [left, setLeft] = useState(null);
   useEffect(() => {
     const key = `qc-start:${lessonId}`;
@@ -169,10 +173,11 @@ function Timer({ lessonId, minutes, stop }) {
     return () => clearInterval(t);
   }, [lessonId, minutes, stop]);
   if (left === null || stop) return null;
-  return <span className={`qc-timer ${left === 0 ? 'over' : left <= 60 ? 'low' : ''}`}>{left === 0 ? 'Хугацаа дууслаа' : fmt(left)}</span>;
+  return <span className={`qc-timer ${left === 0 ? 'over' : left <= 60 ? 'low' : ''}`}>{left === 0 ? tr('Time\'s up', 'Хугацаа дууслаа') : fmt(left)}</span>;
 }
 
 function Question({ lessonId, q, n, total, result, onResult, onNext, isLast }) {
+  const tr = useT();
   const [choice, setChoice] = useState(null);
   const [text, setText] = useState('');
   const [pairs, setPairs] = useState(() => (q.left ? q.left.map(() => '') : []));
@@ -204,7 +209,7 @@ function Question({ lessonId, q, n, total, result, onResult, onNext, isLast }) {
         body: JSON.stringify({ lessonId, questionId: q.id, answer }),
       });
       const d = await r.json().catch(() => ({}));
-      if (!r.ok) throw new Error(d.error || 'Сүлжээний алдаа. Дахин оролдоно уу.');
+      if (!r.ok) throw new Error(d.error || tr('Network error. Try again.', 'Сүлжээний алдаа. Дахин оролдоно уу.'));
       onResult(d);
     } catch (e) {
       setError(e.message);
@@ -232,9 +237,9 @@ function Question({ lessonId, q, n, total, result, onResult, onNext, isLast }) {
     <div className="qc-card">
       <div className="qc-head">
         <span className="qc-num">
-          Асуулт {n} <span>/ {total}</span>
+          {tr('Question', 'Асуулт')} {n} <span>/ {total}</span>
         </span>
-        <span className="pill">{TYPE[q.type]}</span>
+        <span className="pill">{TYPE[q.type] && tr(...TYPE[q.type])}</span>
       </div>
       <h2 className="qc-q">{q.q}</h2>
       {q.code && <CodeBlock code={q.code} />}
@@ -266,7 +271,7 @@ function Question({ lessonId, q, n, total, result, onResult, onNext, isLast }) {
 
       {q.type === 'text' && (
         <div className="qc-input">
-          <label className="f">{q.kind === 'output' ? 'Програм юу хэвлэх вэ?' : 'Хариулт'}</label>
+          <label className="f">{q.kind === 'output' ? tr('What does the program print?', 'Програм юу хэвлэх вэ?') : tr('Answer', 'Хариулт')}</label>
           <input
             ref={inputRef}
             type="text"
@@ -277,7 +282,7 @@ function Question({ lessonId, q, n, total, result, onResult, onNext, isLast }) {
             disabled={locked}
             spellCheck={false}
             autoComplete="off"
-            placeholder={q.kind === 'output' ? 'Output' : 'Энд бич'}
+            placeholder={q.kind === 'output' ? 'Output' : tr('Type here', 'Энд бич')}
           />
         </div>
       )}
@@ -293,7 +298,7 @@ function Question({ lessonId, q, n, total, result, onResult, onNext, isLast }) {
                 disabled={locked}
                 onChange={(e) => setPairs((p) => p.map((x, j) => (j === i ? e.target.value : x)))}
               >
-                <option value="">Сонгох…</option>
+                <option value="">{tr('Choose…', 'Сонгох…')}</option>
                 {q.right.map((r) => (
                   <option key={r.id} value={r.id}>
                     {r.text}
@@ -314,10 +319,10 @@ function Question({ lessonId, q, n, total, result, onResult, onNext, isLast }) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.18 }}
         >
-          <b className="qc-verdict">{result.correct ? 'Зөв' : 'Буруу'}</b>
+          <b className="qc-verdict">{result.correct ? tr('Right', 'Зөв') : tr('Wrong', 'Буруу')}</b>
           {!result.correct && (
             <div className="qc-answer">
-              <span>Зөв хариулт</span>
+              <span>{tr('Right answer', 'Зөв хариулт')}</span>
               <pre>{result.answer}</pre>
             </div>
           )}
@@ -328,34 +333,35 @@ function Question({ lessonId, q, n, total, result, onResult, onNext, isLast }) {
       <div className="actions">
         {!result ? (
           <button className="btn" onClick={submit} disabled={!ready || busy}>
-            {busy ? 'Шалгаж байна…' : 'Шалгах'}
+            {busy ? tr('Checking…', 'Шалгаж байна…') : tr('Check', 'Шалгах')}
           </button>
         ) : (
           <button ref={nextRef} className="btn" onClick={onNext}>
-            {isLast ? 'Дүнгээ харах' : 'Дараагийн асуулт'}
+            {isLast ? tr('See my score', 'Дүнгээ харах') : tr('Next question', 'Дараагийн асуулт')}
           </button>
         )}
-        {q.type === 'text' && !result && <span className="tiny muted">Enter дарж шалгана</span>}
+        {q.type === 'text' && !result && <span className="tiny muted">{tr('Press Enter to check', 'Enter дарж шалгана')}</span>}
       </div>
     </div>
   );
 }
 
 function Summary({ questions, results, right, onOpen, allDone }) {
+  const tr = useT();
   const pct = Math.round((right / questions.length) * 100);
   const msg = useMemo(() => {
-    if (!allDone) return 'Хариулаагүй асуулт үлдсэн байна. Бүгдийг нь хариулж дуусга.';
-    if (pct === 100) return 'Бүгд зөв.';
-    if (pct >= 75) return 'Сайн байна. Алдсан асуултынхаа тайлбарыг уншаарай.';
-    if (pct >= 50) return 'Алдаа бүрээ доороос харж, зөв хариултыг дэвтэртээ бич.';
-    return 'Доорх тайлбар бүрийг уншаад, ойлгоогүй зүйлээ багшаасаа асуугаарай.';
-  }, [allDone, pct]);
+    if (!allDone) return tr('Some questions are not answered yet. Answer them all.', 'Хариулаагүй асуулт үлдсэн байна. Бүгдийг нь хариулж дуусга.');
+    if (pct === 100) return tr('All correct.', 'Бүгд зөв.');
+    if (pct >= 75) return tr('Good work. Read the explanation for the ones you missed.', 'Сайн байна. Алдсан асуултынхаа тайлбарыг уншаарай.');
+    if (pct >= 50) return tr('Look at each mistake below and write the right answer in your notebook.', 'Алдаа бүрээ доороос харж, зөв хариултыг дэвтэртээ бич.');
+    return tr('Read each explanation below and ask your teacher about anything unclear.', 'Доорх тайлбар бүрийг уншаад, ойлгоогүй зүйлээ багшаасаа асуугаарай.');
+  }, [allDone, pct, tr]);
 
   return (
     <div className="qc-card">
       <div className="qc-result">
         <div>
-          <p className="eyebrow">{allDone ? 'Quick check дууслаа' : 'Quick check'}</p>
+          <p className="eyebrow">{allDone ? tr('Quick check finished', 'Quick check дууслаа') : 'Quick check'}</p>
           <div className="big">
             {right}
             <span> / {questions.length}</span>
@@ -374,18 +380,18 @@ function Summary({ questions, results, right, onOpen, allDone }) {
                 {q.code && <pre className="sol">{q.code}</pre>}
                 {!r ? (
                   <button className="linkbtn small" onClick={() => onOpen(i)}>
-                    Энэ асуултад хариулах
+                    {tr('Answer this question', 'Энэ асуултад хариулах')}
                   </button>
                 ) : (
                   <>
                     {!r.correct && (
                       <p className="small">
-                        <span className="muted">Таны хариулт: </span>
+                        <span className="muted">{tr('Your answer', 'Таны хариулт')}: </span>
                         <span className="strike">{r.given}</span>
                       </p>
                     )}
                     <p className="small">
-                      <span className="muted">Зөв хариулт: </span>
+                      <span className="muted">{tr('Right answer', 'Зөв хариулт')}: </span>
                       <b className="pre">{r.answer}</b>
                     </p>
                     {r.explain && <p className="small muted">{r.explain}</p>}

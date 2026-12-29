@@ -4,12 +4,14 @@ import { useRef, useState } from 'react';
 import { useFormState, useFormStatus } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { studentLogin } from '@/app/actions';
+import { useT } from './Lang';
 
 function Submit({ ready }) {
   const { pending } = useFormStatus();
+  const t = useT();
   return (
     <button className="btn" disabled={!ready || pending}>
-      {pending ? 'Шалгаж байна…' : 'Нэвтрэх'}
+      {pending ? t('Checking…', 'Шалгаж байна…') : t('Log in', 'Нэвтрэх')}
     </button>
   );
 }
@@ -50,7 +52,7 @@ export default function StudentLogin({ students: list }) {
   };
 
   if (!students.length)
-    return <div className="empty" style={{ marginTop: 24 }}>Энэ ангид сурагч нэмэгдээгүй байна.</div>;
+    return <div className="empty" style={{ marginTop: 24 }}>{t('No students in this class yet.', 'Энэ ангид сурагч нэмэгдээгүй байна.')}</div>;
 
   return (
     <div className={`login ${picked ? '' : 'solo'}`}>
@@ -77,9 +79,9 @@ export default function StudentLogin({ students: list }) {
           >
             <input type="hidden" name="studentId" value={picked.id} />
             <input type="hidden" name="pin" value={pin.join('')} />
-            <p className="small muted">Сурагч</p>
+            <p className="small muted">{t('Student', 'Сурагч')}</p>
             <h3 style={{ marginBottom: 14 }}>{picked.name}</h3>
-            <label className="f">PIN код</label>
+            <label className="f">PIN</label>
             <div className="pin">
               {pin.map((d, i) => (
                 <input

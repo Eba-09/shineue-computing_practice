@@ -1,5 +1,6 @@
 'use client';
 
+import { useT } from './Lang';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import CodeBlock from './CodeBlock';
@@ -9,6 +10,7 @@ const COMPILER = '/compiler';
 const LETTERS = 'ABCDEFGH';
 
 export default function WorksheetView({ sheet, who, topic: topic0, back }) {
+  const tr = useT();
   const [st, setSt] = useState({ answers: {}, results: {} });
   const [loaded, setLoaded] = useState(false);
   const all = sheet.sections.flatMap((s) => s.questions);
@@ -30,7 +32,7 @@ export default function WorksheetView({ sheet, who, topic: topic0, back }) {
   const setAnswer = (id, v) => setSt((s) => ({ ...s, answers: { ...s.answers, [id]: v } }));
   const setResult = (id, r) => setSt((s) => ({ ...s, results: { ...s.results, [id]: r } }));
   const reset = () => {
-    if (!window.confirm('Бүх хариултаа арилгаад дахин эхлэх үү?')) return;
+    if (!window.confirm(tr('Clear all your answers and start again?', 'Бүх хариултаа арилгаад дахин эхлэх үү?'))) return;
     wsClear(who, sheet.id);
     setSt({ answers: {}, results: {} });
     window.scrollTo(0, 0);
@@ -39,7 +41,7 @@ export default function WorksheetView({ sheet, who, topic: topic0, back }) {
   return (
     <>
       <Link href={back} className="back noprint">
-        ← Бүх worksheet
+        ← {tr('All worksheets', 'Бүх worksheet')}
       </Link>
       <div className="ws-head">
         <div>
@@ -47,19 +49,19 @@ export default function WorksheetView({ sheet, who, topic: topic0, back }) {
             Worksheet {sheet.variant}: {sheet.title}
           </h1>
           <p className="muted">
-            {sheet.grade}-р анги · {sheet.term}-р улирал · {all.length} асуулт · {sheet.total} оноо · {sheet.minutes} минут
+            {tr(`Grade ${sheet.grade} · Term ${sheet.term} · ${all.length} questions · ${sheet.total} marks · ${sheet.minutes} min`, `${sheet.grade}-р анги · ${sheet.term}-р улирал · ${all.length} асуулт · ${sheet.total} оноо · ${sheet.minutes} минут`)}
           </p>
-          <p className="printonly ws-name">Нэр: ______________________ Анги: ________ Огноо: ____________</p>
+          <p className="printonly ws-name">{tr('Name', 'Нэр')}: ______________________ {tr('Class', 'Анги')}: ________ {tr('Date', 'Огноо')}: ____________</p>
         </div>
         <div className="ws-tools noprint">
           <div className="ws-total" aria-live="polite">
             <b>{got}</b>
-            <span>/ {sheet.total} оноо</span>
-            <small>{done ? `${done} асуулт шалгасан` : 'Шалгасан асуулт алга'}</small>
+            <span>/ {sheet.total} {tr('marks', 'оноо')}</span>
+            <small>{done ? tr(`${done} checked`, `${done} асуулт шалгасан`) : tr('No questions checked yet', 'Шалгасан асуулт алга')}</small>
           </div>
           <div className="ws-btns">
             <button type="button" className="btn ghost sm" onClick={() => window.print()}>
-              Хэвлэх
+              {tr('Print', 'Хэвлэх')}
             </button>
             {python && (
               <a className="btn ghost sm" href={COMPILER} target="_blank" rel="noreferrer">
@@ -67,16 +69,16 @@ export default function WorksheetView({ sheet, who, topic: topic0, back }) {
               </a>
             )}
             <button type="button" className="btn ghost sm" onClick={reset} disabled={!done && !Object.keys(st.answers).length}>
-              Дахин эхлэх
+              {tr('Start again', 'Дахин эхлэх')}
             </button>
           </div>
         </div>
       </div>
 
       {topics.length > 1 && (
-        <div className="chips noprint" role="group" aria-label="Сэдэв">
+        <div className="chips noprint" role="group" aria-label="Topic">
           <button type="button" className={!topic ? 'on' : ''} onClick={() => setTopic(null)}>
-            Бүгд
+            {tr('All', 'Бүгд')}
           </button>
           {topics.map((t) => (
             <button type="button" key={t} className={topic === t ? 'on' : ''} onClick={() => setTopic(t)}>
@@ -129,6 +131,7 @@ function filled(q, a) {
 }
 
 function WsQuestion({ sheetId, q, n, answer, result, onAnswer, onResult }) {
+  const tr = useT();
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState(null);
   const [marks, setMarks] = useState([]);
@@ -145,7 +148,7 @@ function WsQuestion({ sheetId, q, n, answer, result, onAnswer, onResult }) {
         body: JSON.stringify({ id: sheetId, qid: q.id, answer: ans }),
       });
       const d = await r.json().catch(() => ({}));
-      if (!r.ok) throw new Error(d.error || 'Сүлжээний алдаа. Дахин оролдоно уу.');
+      if (!r.ok) throw new Error(d.error || tr('Network error. Try again.', 'Сүлжээний алдаа. Дахин оролдоно уу.'));
       onResult(d);
     } catch (e) {
       setErr(e.message);
@@ -196,8 +199,8 @@ function WsQuestion({ sheetId, q, n, answer, result, onAnswer, onResult }) {
         disabled={checked}
         onChange={(e) => onAnswer(e.target.value)}
         onKeyDown={enter}
-        placeholder="Хариулт"
-        aria-label={`Асуулт ${n}-ийн хариулт`}
+        placeholder={tr('Answer', 'Хариулт')}
+        aria-label={tr(`Answer to question ${n}`, `Асуулт ${n}-ийн хариулт`)}
       />
     );
   } else if (q.type === 'match') {
@@ -207,7 +210,7 @@ function WsQuestion({ sheetId, q, n, answer, result, onAnswer, onResult }) {
           <label key={i} className={`ws-row ${part(i)}`}>
             <span className="lbl">{l}</span>
             <select value={arr(q.left.length)[i] ?? ''} disabled={checked} onChange={(e) => setAt(q.left.length, i, e.target.value === '' ? '' : Number(e.target.value))}>
-              <option value="">Сонгох…</option>
+              <option value="">{tr('Choose…', 'Сонгох…')}</option>
               {q.right.map((r) => (
                 <option key={r.id} value={r.id}>
                   {r.text}
@@ -268,7 +271,7 @@ function WsQuestion({ sheetId, q, n, answer, result, onAnswer, onResult }) {
                         disabled={checked}
                         onChange={(e) => setAt(nBlank, i, e.target.value)}
                         onKeyDown={enter}
-                        aria-label={`${q.cols[ci]}, мөр ${ri + 1}`}
+                        aria-label={`${q.cols[ci]}, ${tr('row', 'мөр')} ${ri + 1}`}
                       />
                       {checked && !result.parts[i] && <span className="fix mono">{result.answer[i]}</span>}
                     </td>
@@ -288,7 +291,7 @@ function WsQuestion({ sheetId, q, n, answer, result, onAnswer, onResult }) {
         value={answer || ''}
         disabled={checked}
         onChange={(e) => onAnswer(e.target.value)}
-        placeholder="Энд бичих эсвэл дэвтэртээ бичээд дараа нь загвар хариулттай харьцуул"
+        placeholder="{tr('Write here, or in your notebook, then compare with the model answer', 'Энд бичих эсвэл дэвтэртээ бичээд дараа нь загвар хариулттай харьцуул')}"
       />
     );
   }
@@ -310,13 +313,13 @@ function WsQuestion({ sheetId, q, n, answer, result, onAnswer, onResult }) {
       {q.type === 'open' && revealed && (
         <div className="ws-model">
           <p className="small">
-            <b>Загвар хариулт</b>
+            <b>{tr('Model answer', 'Загвар хариулт')}</b>
           </p>
           <pre className="code">{result.model}</pre>
           {result.points?.length > 0 && (
             <>
               <p className="small" style={{ marginTop: 12 }}>
-                <b>Оноо өгөх заавар.</b> Өөрийн хариултад байгаа зүйлийг сонго.
+                <b>{tr('Marking points.', 'Оноо өгөх заавар.')}</b> {tr('Tick what your answer includes.', 'Өөрийн хариултад байгаа зүйлийг сонго.')}
               </p>
               <ul className="ws-points">
                 {result.points.map((p, i) => (
@@ -344,10 +347,10 @@ function WsQuestion({ sheetId, q, n, answer, result, onAnswer, onResult }) {
 
       {checked && q.type !== 'open' && (
         <div className={`feedback ${tone === 'yes' ? 'yes' : 'no'}`}>
-          <b>{tone === 'yes' ? 'Зөв' : tone === 'part' ? 'Хэсэгчлэн зөв' : 'Буруу'}</b>
+          <b>{tone === 'yes' ? tr('Right', 'Зөв') : tone === 'part' ? tr('Partly right', 'Хэсэгчлэн зөв') : tr('Wrong', 'Буруу')}</b>
           {(q.type === 'mcq' || q.type === 'tf' || q.type === 'text') && tone !== 'yes' && (
             <p>
-              Зөв хариулт: <span className="mono">{result.answer}</span>
+              {tr('Right answer', 'Зөв хариулт')}: <span className="mono">{result.answer}</span>
             </p>
           )}
           {q.type === 'match' && tone !== 'yes' && <pre className="plain">{result.answer}</pre>}
@@ -376,7 +379,7 @@ function WsQuestion({ sheetId, q, n, answer, result, onAnswer, onResult }) {
                       body: JSON.stringify({ id: sheetId, qid: q.id, marks: marked }),
                     });
                     const d = await r.json().catch(() => ({}));
-                    if (!r.ok) throw new Error(d.error || 'Сүлжээний алдаа. Дахин оролдоно уу.');
+                    if (!r.ok) throw new Error(d.error || tr('Network error. Try again.', 'Сүлжээний алдаа. Дахин оролдоно уу.'));
                     onResult({ ...result, score: d.score, marked });
                   } catch (e) {
                     setErr(e.message);
@@ -385,16 +388,16 @@ function WsQuestion({ sheetId, q, n, answer, result, onAnswer, onResult }) {
                   }
                 }}
               >
-                Оноогоо хадгалах
+                {tr('Save my marks', 'Оноогоо хадгалах')}
               </button>
             ) : (
               <button type="button" className="btn sm" disabled={busy} onClick={() => check(null)}>
-                {busy ? 'Ачаалж байна…' : 'Загвар хариулт харах'}
+                {busy ? tr('Loading…', 'Ачаалж байна…') : tr('Show model answer', 'Загвар хариулт харах')}
               </button>
             )
           ) : (
             <button type="button" className="btn sm" disabled={busy || !filled(q, answer)} onClick={() => check(answer)}>
-              {busy ? 'Шалгаж байна…' : 'Шалгах'}
+              {busy ? tr('Checking…', 'Шалгаж байна…') : tr('Check', 'Шалгах')}
             </button>
           )}
           {q.lang === 'python' && (
@@ -404,7 +407,7 @@ function WsQuestion({ sheetId, q, n, answer, result, onAnswer, onResult }) {
               target="_blank"
               rel="noreferrer"
             >
-              Compiler дээр ажиллуулж үзэх
+              {tr('Run it in the Compiler', 'Compiler дээр ажиллуулж үзэх')}
             </a>
           )}
         </div>

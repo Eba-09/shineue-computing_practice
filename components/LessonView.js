@@ -1,5 +1,6 @@
 'use client';
 
+import { useT } from './Lang';
 import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import Exercise from './Exercise';
@@ -9,6 +10,7 @@ import QuickCheck from './QuickCheck';
 const done = (st) => st === 'solved' || st === 'timeout';
 
 export default function LessonView({ lessonId, slide, intro, exercises, bonus, initialProgress, check }) {
+  const tr = useT();
   const [tab, setTab] = useState(
     slide.embed ? 'slide' : exercises.length ? 'practice' : check ? 'check' : 'slide'
   );
@@ -50,11 +52,11 @@ export default function LessonView({ lessonId, slide, intro, exercises, bonus, i
     <>
       <div className="tabs" role="tablist">
         <button className={`tab ${tab === 'slide' ? 'on' : ''}`} onClick={() => setTab('slide')}>
-          Слайд
+          {tr('Slides', 'Слайд')}
         </button>
         {exercises.length > 0 && (
           <button className={`tab ${tab === 'practice' ? 'on' : ''}`} onClick={() => setTab('practice')}>
-            Дасгал · {exercises.length}
+            {tr('Practice', 'Дасгал')} · {exercises.length}
           </button>
         )}
         {check && (
@@ -69,21 +71,21 @@ export default function LessonView({ lessonId, slide, intro, exercises, bonus, i
           <>
             <iframe className={`slide-frame ${slide.embed.includes('drive.google.com/file') ? 'doc' : ''}`} src={slide.embed} allowFullScreen title="Lesson slides" />
             <p className="small muted" style={{ marginTop: 8 }}>
-              Слайд харагдахгүй бол{' '}
+              {tr('Slides not showing? ', 'Слайд харагдахгүй бол ')}
               <a href={slide.url} target="_blank" rel="noreferrer">
-                шинэ цонхонд нээ
+                {tr('Open in a new tab', 'шинэ цонхонд нээ')}
               </a>
               .
             </p>
           </>
         ) : (
-          <div className="empty">Багш энэ хичээлийн слайдыг хараахан оруулаагүй байна.</div>
+          <div className="empty">{tr('Your teacher has not added slides for this lesson yet.', 'Багш энэ хичээлийн слайдыг хараахан оруулаагүй байна.')}</div>
         )}
         {(exercises.length > 0 || check) && (
           <div className="row" style={{ marginTop: 18 }}>
             {exercises.length > 0 && (
               <button className="btn" onClick={() => setTab('practice')}>
-                Дасгал руу шилжих
+                {tr('Go to practice', 'Дасгал руу шилжих')}
               </button>
             )}
             {check && (
@@ -103,7 +105,7 @@ export default function LessonView({ lessonId, slide, intro, exercises, bonus, i
 
       <div style={{ display: tab === 'practice' ? 'block' : 'none' }}>
         {exercises.length === 0 ? (
-          <div className="empty">Энэ хичээлд дасгал байхгүй.</div>
+          <div className="empty">{tr('This lesson has no exercises.', 'Энэ хичээлд дасгал байхгүй.')}</div>
         ) : (
           <>
             <div className="ex-bar">
@@ -134,24 +136,23 @@ export default function LessonView({ lessonId, slide, intro, exercises, bonus, i
                   <div className="ex-grid">
                     <div className="stack">
                       <p className="eyebrow">Practice · {exercises.length} exercises</p>
-                      <h2>Бэлэн үү?</h2>
+                      <h2>{tr('Ready?', 'Бэлэн үү?')}</h2>
                       {intro && <p className="prompt">{intro}</p>}
                       <p className="muted">
-                        Дасгал бүр өөрийн хугацаатай. Хариултаа <b>Шалгах</b> дарж шалгана. Буруу бол засаад дахин
-                        шалгаж болно — хугацаа дуусах хүртэл. Нийт {totalMin} орчим минут.
+                        {tr('Each exercise has its own time limit. Press ', 'Дасгал бүр өөрийн хугацаатай. Хариултаа ')}<b>{tr('Check', 'Шалгах')}</b>{tr(` to check your answer. If it is wrong, fix it and check again until the time runs out. About ${totalMin} minutes in all.`, ` дарж шалгана. Буруу бол засаад, хугацаа дуусах хүртэл дахин шалгаж болно. Нийт ${totalMin} орчим минут.`)}
                       </p>
                       <div>
                         <button className="btn" onClick={() => setView(exercises[0].id)}>
-                          1-р дасгалыг эхлэх
+                          {tr('Start exercise 1', '1-р дасгалыг эхлэх')}
                         </button>
                       </div>
                     </div>
                     <div className="side">
                       <div className="panel small">
-                        <p className="eyebrow" style={{ marginBottom: 6 }}>Хэрхэн ажиллах вэ</p>
-                        <p>Эхний оролдлогоор зөв — 1 оноо.</p>
-                        <p>Засаж байж зөв — 0.5 оноо.</p>
-                        <p>Хугацаа дууссан — 0 оноо.</p>
+                        <p className="eyebrow" style={{ marginBottom: 6 }}>{tr('How it works', 'Хэрхэн ажиллах вэ')}</p>
+                        <p>{tr('Right first time: 1 mark.', 'Эхний оролдлогоор зөв: 1 оноо.')}</p>
+                        <p>{tr('Right after fixing: 0.5 marks.', 'Засаж байж зөв: 0.5 оноо.')}</p>
+                        <p>{tr('Time ran out: 0 marks.', 'Хугацаа дууссан: 0 оноо.')}</p>
                       </div>
                     </div>
                   </div>
@@ -193,13 +194,14 @@ export default function LessonView({ lessonId, slide, intro, exercises, bonus, i
 }
 
 function StepBox({ p, cur, bonus, children, onClick }) {
+  const tr = useT();
   let cls = '';
   if (p?.status === 'solved') cls = p.attempts <= 1 ? 'ok' : 'half';
   else if (p?.status === 'timeout') cls = 'late';
   return (
     <span
       className={`step ${cls} ${cur ? 'cur' : ''} ${bonus ? 'bonus' : ''}`}
-      title={bonus ? 'Нэмэлт дасгал' : undefined}
+      title={bonus ? tr('Bonus exercise', 'Нэмэлт дасгал') : undefined}
       onClick={onClick || undefined}
       style={onClick ? { cursor: 'pointer' } : undefined}
     >

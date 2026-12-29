@@ -1,18 +1,20 @@
 'use client';
 
+import { useT } from './Lang';
 import { useEffect, useState } from 'react';
 
 const TAG = {
-  solved1: ['ok', 'Эхний оролдлогоор зөв'],
-  solved: ['half', 'Засаж байж зөв'],
-  timeout: ['late', 'Хугацаа дууссан'],
-  open: ['none', 'Хийж байна'],
-  none: ['none', 'Эхлээгүй'],
+  solved1: ['ok', 'Right first time', 'Эхний оролдлогоор зөв'],
+  solved: ['half', 'Right after fixing', 'Засаж байж зөв'],
+  timeout: ['late', 'Time ran out', 'Хугацаа дууссан'],
+  open: ['none', 'Working', 'Хийж байна'],
+  none: ['none', 'Not started', 'Эхлээгүй'],
 };
 
 const fmt = (s) => (s == null ? '—' : `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`);
 
 export default function ResultView({ lessonId, hasBonus, onBonus, onBack, showBack }) {
+  const tr = useT();
   const [r, setR] = useState(null);
   const [err, setErr] = useState(null);
 
@@ -24,11 +26,11 @@ export default function ResultView({ lessonId, hasBonus, onBonus, onBack, showBa
     })
       .then((x) => x.json())
       .then(setR)
-      .catch(() => setErr('Дүнг ачаалж чадсангүй.'));
+      .catch(() => setErr(tr('Could not load your results.', 'Дүнг ачаалж чадсангүй.')));
   }, [lessonId]);
 
   if (err) return <p className="err">{err}</p>;
-  if (!r) return <p className="muted">Ачаалж байна…</p>;
+  if (!r) return <p className="muted">{tr('Loading…', 'Ачаалж байна…')}</p>;
 
   const mistakes = r.rows.filter((x) => x.wrong.length || x.status === 'timeout');
 
@@ -36,7 +38,7 @@ export default function ResultView({ lessonId, hasBonus, onBonus, onBack, showBa
     <div>
       <div className="result-top">
         <div>
-          <p className="eyebrow">Таны дүн</p>
+          <p className="eyebrow">{tr('Your result', 'Таны дүн')}</p>
           <div className="big">
             {r.score}
             <span className="muted" style={{ fontSize: 24 }}> / {r.max}</span>
@@ -45,12 +47,12 @@ export default function ResultView({ lessonId, hasBonus, onBonus, onBack, showBa
         <div className="spacer" />
         {showBack && (
           <button className="btn ghost" onClick={onBack}>
-            ← Дасгал руу буцах
+            ← {tr('Back to the exercises', 'Дасгал руу буцах')}
           </button>
         )}
         {r.finished && hasBonus && (
           <button className="btn" onClick={onBonus}>
-            Нэмэлт дасгал хийх
+            {tr('Do the bonus exercise', 'Нэмэлт дасгал хийх')}
           </button>
         )}
       </div>
@@ -60,17 +62,18 @@ export default function ResultView({ lessonId, hasBonus, onBonus, onBack, showBa
         <thead>
           <tr>
             <th style={{ width: 40 }}>#</th>
-            <th>Дасгал</th>
-            <th>Үр дүн</th>
-            <th>Оролдлого</th>
-            <th>Хугацаа</th>
-            <th>Оноо</th>
+            <th>{tr('Exercise', 'Дасгал')}</th>
+            <th>{tr('Result', 'Үр дүн')}</th>
+            <th>{tr('Tries', 'Оролдлого')}</th>
+            <th>{tr('Time', 'Хугацаа')}</th>
+            <th>{tr('Score', 'Оноо')}</th>
           </tr>
         </thead>
         <tbody>
           {r.rows.map((x, i) => {
             const key = x.status === 'solved' ? (x.attempts <= 1 ? 'solved1' : 'solved') : x.status;
-            const [cls, label] = TAG[key];
+            const [cls, en, mn] = TAG[key];
+            const label = tr(en, mn);
             if (x.bonus && x.status === 'none') return null;
             return (
               <tr key={x.id}>
@@ -104,10 +107,9 @@ export default function ResultView({ lessonId, hasBonus, onBonus, onBack, showBa
 
       {mistakes.length > 0 && (
         <div className="result-note">
-          <p className="eyebrow" style={{ marginBottom: 4 }}>Дэвтэртээ</p>
+          <p className="eyebrow" style={{ marginBottom: 4 }}>{tr('In your notebook', 'Дэвтэртээ')}</p>
           <p>
-            Алдсан эсвэл хугацаа дууссан {mistakes.length} дасгалаа дэвтэртээ зөв болгож засаж бич. Улаанаар
-            харагдаж буй нь чиний буруу хариултууд.
+            {tr(`Write the ${mistakes.length} exercises you missed or ran out of time on correctly in your notebook. Your wrong answers are shown in red.`, `Алдсан эсвэл хугацаа дууссан ${mistakes.length} дасгалаа дэвтэртээ зөв болгож засаж бич. Улаанаар харагдаж буй нь чиний буруу хариултууд.`)}
           </p>
         </div>
       )}

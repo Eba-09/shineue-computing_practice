@@ -3,6 +3,7 @@
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import * as db from '@/lib/db';
+import { getT } from '@/lib/lang';
 import {
   setStudentSession,
   clearStudentSession,
@@ -22,14 +23,14 @@ export async function studentLogin(prev, form) {
   const studentId = form.get('studentId');
   const pin = String(form.get('pin') || '').trim();
   const st = await db.getStudent(studentId);
-  if (!st) return { error: 'Сурагч олдсонгүй.' };
+  if (!st) return { error: getT()('Student not found.', 'Сурагч олдсонгүй.') };
   const t = tries.get(studentId) || { n: 0, until: 0 };
-  if (Date.now() < t.until) return { error: 'Олон удаа буруу орууллаа. 1 минут хүлээгээд дахин оролд.' };
+  if (Date.now() < t.until) return { error: getT()('Too many wrong tries. Wait 1 minute and try again.', 'Олон удаа буруу орууллаа. 1 минут хүлээгээд дахин оролд.') };
   if (st.pin !== pin) {
     t.n += 1;
     if (t.n >= 5) Object.assign(t, { n: 0, until: Date.now() + 60_000 });
     tries.set(studentId, t);
-    return { error: 'PIN буруу байна.' };
+    return { error: getT()('Wrong PIN.', 'PIN буруу байна.') };
   }
   tries.delete(studentId);
   setStudentSession(st);
@@ -41,9 +42,9 @@ export async function changePin(prev, form) {
   if (!s) redirect('/');
   const pin = String(form.get('pin') || '').trim();
   const again = String(form.get('again') || '').trim();
-  if (!/^\d{4}$/.test(pin)) return { error: 'PIN нь 4 оронтой тоо байна.' };
-  if (pin === DEFAULT_PIN) return { error: '0000-аас өөр PIN сонго.' };
-  if (pin !== again) return { error: 'Хоёр PIN таарахгүй байна. Дахин оруул.' };
+  if (!/^\d{4}$/.test(pin)) return { error: getT()('The PIN must be 4 digits.', 'PIN нь 4 оронтой тоо байна.') };
+  if (pin === DEFAULT_PIN) return { error: getT()('Choose a PIN other than 0000.', '0000-аас өөр PIN сонго.') };
+  if (pin !== again) return { error: getT()('The two PINs do not match. Try again.', 'Хоёр PIN таарахгүй байна. Дахин оруул.') };
   const st = await db.getStudent(s.id);
   if (!st) redirect('/');
   await db.updateStudent(st.id, { pin });
@@ -59,7 +60,7 @@ export async function studentLogout() {
 /* ---------------- teacher ---------------- */
 
 export async function teacherLogin(prev, form) {
-  if (!checkTeacherPassword(form.get('password'))) return { error: 'Нууц үг буруу.' };
+  if (!checkTeacherPassword(form.get('password'))) return { error: getT()('Wrong password.', 'Нууц үг буруу.') };
   setTeacherSession();
   redirect('/teacher');
 }

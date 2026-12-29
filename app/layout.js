@@ -1,4 +1,6 @@
 import { Inter, JetBrains_Mono } from 'next/font/google';
+import { LangProvider } from '@/components/Lang';
+import { getLang, getTheme } from '@/lib/lang';
 import './globals.css';
 
 // Inter covers Mongolian Cyrillic (Ө, Ү); both fonts are self-hosted by Next at build time.
@@ -7,7 +9,7 @@ const mono = JetBrains_Mono({ subsets: ['latin', 'cyrillic'], variable: '--font-
 
 export const metadata = {
   title: 'Computing Practice',
-  description: 'Мэдээллийн технологийн хичээлийн дасгал',
+  description: 'Computing practice for Shine Ue School',
 };
 
 export const viewport = {
@@ -17,9 +19,12 @@ export const viewport = {
 };
 
 export default function RootLayout({ children }) {
+  const lang = getLang();
   return (
-    <html lang="mn" className={`${sans.variable} ${mono.variable}`}>
-      <body>{children}</body>
+    <html lang={lang} data-theme={getTheme()} className={`${sans.variable} ${mono.variable}`}>
+      <body>
+        <LangProvider lang={lang}>{children}</LangProvider>
+      </body>
     </html>
   );
 }

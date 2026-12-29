@@ -5,6 +5,7 @@ import { BarList, heat } from '@/components/Charts';
 import { isTeacher } from '@/lib/session';
 import { listClasses, listStudents, getProgressForStudents, getWsResults } from '@/lib/db';
 import { fmtShort, lessonLabel } from '@/lib/lessons';
+import { getT, getLang } from '@/lib/lang';
 import { studentLessons, byTopic, wsByTopic, topicOf, pct } from '@/lib/stats';
 
 export const dynamic = 'force-dynamic';
@@ -21,6 +22,8 @@ function Heat({ p, tip }) {
 
 export default async function Insights({ searchParams }) {
   if (!isTeacher()) redirect('/teacher');
+  const tr = getT();
+  const lang = getLang();
   const classes = await listClasses();
   const cls = classes.find((c) => c.id === searchParams.class) || classes[0];
   if (!cls) redirect('/teacher/setup');
@@ -72,7 +75,7 @@ export default async function Insights({ searchParams }) {
   };
   const lessonTopics = topicAgg('topics');
   const wsTopicList = topicAgg('wsTopics');
-  const attention = [...lessonTopics.map((t) => ({ ...t, src: 'Бататгал' })), ...wsTopicList.map((t) => ({ ...t, src: 'Worksheet' }))]
+  const attention = [...lessonTopics.map((t) => ({ ...t, src: tr('Lessons', 'Хичээл') })), ...wsTopicList.map((t) => ({ ...t, src: 'Worksheet' }))]
     .filter((t) => t.pct !== null)
     .sort((a, b) => a.pct - b.pct)
     .slice(0, 6);
@@ -96,13 +99,13 @@ export default async function Insights({ searchParams }) {
       <TeacherBar active="/teacher/insights" />
       <main className="wrap">
         <div className="page-title">
-          <h1>Сэдвийн ойлголт</h1>
+          <h1>{tr('Topic insights', 'Сэдвийн ойлголт')}</h1>
           <p className="muted">
-            Хичээл бүрийн бататгал дасгал (Quick check, дасгал) болон worksheet-ийн оноогоор. Зөвхөн хариулсан асуулт тооцогдоно.
+            {tr('From Quick check, exercise and worksheet scores. Only answered questions count.', 'Quick check, дасгал болон worksheet-ийн оноогоор. Зөвхөн хариулсан асуулт тооцогдоно.')}
           </p>
         </div>
 
-        <div className="seg" role="tablist" aria-label="Анги">
+        <div className="seg" role="tablist" aria-label="Class">
           {classes.map((c) => (
             <Link key={c.id} href={`/teacher/insights?class=${c.id}`} className={c.id === cls.id ? 'on' : ''}>
               {c.name}
@@ -112,33 +115,33 @@ export default async function Insights({ searchParams }) {
 
         <div className="stats">
           <div className="stat hi">
-            <span>Ангийн дундаж</span>
+            <span>{tr('Class average', 'Ангийн дундаж')}</span>
             <b>{classPct ?? '—'}{classPct !== null && <small>%</small>}</b>
           </div>
           <div className="stat">
-            <span>Дүнтэй сурагч</span>
+            <span>{tr('Students with scores', 'Дүнтэй сурагч')}</span>
             <b>
               {active.length}
               <small> / {students.length}</small>
             </b>
           </div>
           <div className="stat">
-            <span>{LOW}%-иас доош</span>
+            <span>{tr(`Below ${LOW}%`, `${LOW}%-иас доош`)}</span>
             <b>{struggling.length}</b>
           </div>
           <div className="stat">
-            <span>Хамгийн сул сэдэв</span>
+            <span>{tr('Weakest topic', 'Хамгийн сул сэдэв')}</span>
             <b className="stat-text">{attention[0] ? `${attention[0].topic} · ${attention[0].pct}%` : '—'}</b>
           </div>
         </div>
 
         {active.length === 0 ? (
-          <div className="empty">Энэ ангид одоогоор дүн алга.</div>
+          <div className="empty">{tr('No scores in this class yet.', 'Энэ ангид одоогоор дүн алга.')}</div>
         ) : (
           <>
             <div className="grid2">
               <section className="box">
-                <h2 className="box-h">Анхаарах сэдэв</h2>
+                <h2 className="box-h">{tr('Topics to watch', 'Анхаарах сэдэв')}</h2>
                 <ul className="attn">
                   {attention.map((t) => (
                     <li key={t.src + t.topic}>
@@ -152,7 +155,7 @@ export default async function Insights({ searchParams }) {
                       </div>
                       {t.low.length > 0 && (
                         <p className="small muted">
-                          {LOW}%-иас доош: {t.low.sort((a, b) => a.pct - b.pct).map((x) => `${x.name} (${x.pct}%)`).join(', ')}
+                          {tr(`Below ${LOW}%:`, `${LOW}%-иас доош:`)} {t.low.sort((a, b) => a.pct - b.pct).map((x) => `${x.name} (${x.pct}%)`).join(', ')}
                         </p>
                       )}
                     </li>
@@ -160,16 +163,16 @@ export default async function Insights({ searchParams }) {
                 </ul>
               </section>
               <section className="box">
-                <h2 className="box-h">Анхаарах сурагчид</h2>
+                <h2 className="box-h">{tr('Students to watch', 'Анхаарах сурагчид')}</h2>
                 {struggling.length === 0 ? (
-                  <p className="muted">{LOW}%-иас доош сурагч алга.</p>
+                  <p className="muted">{tr(`No students below ${LOW}%.`, `${LOW}%-иас доош сурагч алга.`)}</p>
                 ) : (
                   <table className="plain">
                     <thead>
                       <tr>
-                        <th>Сурагч</th>
-                        <th>Дундаж</th>
-                        <th>Хамгийн сул сэдэв</th>
+                        <th>{tr('Student', 'Сурагч')}</th>
+                        <th>{tr('Average', 'Дундаж')}</th>
+                        <th>{tr('Weakest topic', 'Хамгийн сул сэдэв')}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -189,22 +192,22 @@ export default async function Insights({ searchParams }) {
             </div>
 
             <section style={{ marginTop: 22 }}>
-              <h2 className="box-h">Хичээл бүрийн бататгал, хувиар</h2>
+              <h2 className="box-h">{tr('Lesson scores, %', 'Хичээл бүрийн оноо, хувиар')}</h2>
               <p className="small muted" style={{ marginBottom: 10 }}>
-                Нүд бүр нэг сурагчийн тухайн хичээлийн оноо. Хулганаа барьж хичээлийн нэрийг харна. Цэг (·) нь хийгээгүй гэсэн үг.
+                {tr('Each cell is one student\'s score for a lesson. Hover to see the lesson name. A dot (·) means not done.', 'Нүд бүр нэг сурагчийн тухайн хичээлийн оноо. Хулганаа барьж хичээлийн нэрийг харна. Цэг (·) нь хийгээгүй гэсэн үг.')}
               </p>
               <div className="matrix-wrap">
                 <table className="matrix heatmap">
                   <thead>
                     <tr>
-                      <th className="nm">Сурагч</th>
+                      <th className="nm">{tr('Student', 'Сурагч')}</th>
                       {cols.map((c) => (
-                        <th key={c.lesson.id} title={`${lessonLabel(c.lesson)} · ${c.lesson.title}`}>
+                        <th key={c.lesson.id} title={`${lessonLabel(c.lesson, lang)} · ${c.lesson.title}`}>
                           <b>{c.lesson.no ?? '·'}</b>
                           {fmtShort(c.day)}
                         </th>
                       ))}
-                      <th>Дундаж</th>
+                      <th>{tr('Average', 'Дундаж')}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -225,7 +228,7 @@ export default async function Insights({ searchParams }) {
                       </tr>
                     ))}
                     <tr className="avg-row">
-                      <td className="nm">Ангийн дундаж</td>
+                      <td className="nm">{tr('Class average', 'Ангийн дундаж')}</td>
                       {cols.map((c) => (
                         <td key={c.lesson.id}>
                           <Heat p={colAvg(c.lesson.id)} tip={`${topicOf(c.lesson)} · ${c.lesson.title}`} />
@@ -238,19 +241,19 @@ export default async function Insights({ searchParams }) {
                   </tbody>
                 </table>
               </div>
-              <Legend />
+              <Legend tr={tr} />
             </section>
 
             <section className="box" style={{ marginTop: 22 }}>
-              <h2 className="box-h">Сэдвээр (бататгал)</h2>
-              <BarList items={lessonTopics.map((t) => ({ key: t.topic, label: t.topic, pct: t.pct, note: `${t.got} / ${t.max} оноо` }))} />
+              <h2 className="box-h">{tr('By topic (lessons)', 'Сэдвээр (хичээл)')}</h2>
+              <BarList items={lessonTopics.map((t) => ({ key: t.topic, label: t.topic, pct: t.pct, note: `${t.got} / ${t.max}` }))} />
             </section>
 
             <section style={{ marginTop: 22 }}>
-              <h2 className="box-h">Worksheet, сэдвээр</h2>
+              <h2 className="box-h">{tr('Worksheets by topic', 'Worksheet, сэдвээр')}</h2>
               {wsCols.length === 0 ? (
                 <div className="empty">
-                  Worksheet-ийн дүн алга. Сурагчид worksheet-ийн асуулт шалгахад энд гарна.
+                  {tr('No worksheet scores yet. They appear when students check worksheet answers.', 'Worksheet-ийн дүн алга. Сурагчид worksheet-ийн асуулт шалгахад энд гарна.')}
                 </div>
               ) : (
                 <>
@@ -258,7 +261,7 @@ export default async function Insights({ searchParams }) {
                     <table className="matrix heatmap">
                       <thead>
                         <tr>
-                          <th className="nm">Сурагч</th>
+                          <th className="nm">{tr('Student', 'Сурагч')}</th>
                           {wsCols.map((t) => (
                             <th key={t} className="ex">
                               {t}
@@ -283,7 +286,7 @@ export default async function Insights({ searchParams }) {
                             </tr>
                           ))}
                         <tr className="avg-row">
-                          <td className="nm">Ангийн дундаж</td>
+                          <td className="nm">{tr('Class average', 'Ангийн дундаж')}</td>
                           {wsTopicList.map((t) => (
                             <td key={t.topic}>
                               <Heat p={t.pct} tip={`${t.topic}: ${t.got}/${t.max}`} />
@@ -293,7 +296,7 @@ export default async function Insights({ searchParams }) {
                       </tbody>
                     </table>
                   </div>
-                  <Legend />
+                  <Legend tr={tr} />
                 </>
               )}
             </section>
@@ -304,15 +307,15 @@ export default async function Insights({ searchParams }) {
   );
 }
 
-function Legend() {
+function Legend({ tr }) {
   return (
     <div className="legend">
       {[
-        ['h1', '40%-иас доош'],
+        ['h1', tr('under 40%', '40%-иас доош')],
         ['h2', '40–59%'],
         ['h3', '60–74%'],
         ['h4', '75–89%'],
-        ['h5', '90% ба дээш'],
+        ['h5', tr('90% and up', '90% ба дээш')],
       ].map(([c, t]) => (
         <span key={c}>
           <i className={`hc-key ${c}`} />

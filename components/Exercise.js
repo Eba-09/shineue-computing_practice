@@ -1,5 +1,6 @@
 'use client';
 
+import { useT } from './Lang';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import dynamic from 'next/dynamic';
@@ -8,15 +9,15 @@ import CodeBlock from './CodeBlock';
 
 const CodeEditor = dynamic(() => import('./CodeEditor'), {
   ssr: false,
-  loading: () => <pre className="code">Ачаалж байна…</pre>,
+  loading: () => <pre className="code">Loading…</pre>,
 });
 
 const KIND = {
-  mcq: 'Нэг хариултыг сонго.',
-  output: 'Гаралтыг яг хэвлэгдэх шиг нь бич.',
-  fill: 'Хоосон нүд бүрийг нөх.',
-  fix: 'Кодыг засварлагч дээр шууд зас.',
-  order: 'Мөрүүдийг чирж эсвэл сумаар зөөж дараалалд оруул.',
+  mcq: ['Choose one answer.', 'Нэг хариултыг сонго.'],
+  output: ['Write the output exactly as it is printed.', 'Гаралтыг яг хэвлэгдэх шиг нь бич.'],
+  fill: ['Fill in every gap.', 'Хоосон нүд бүрийг нөх.'],
+  fix: ['Fix the code in the editor.', 'Кодыг засварлагч дээр шууд зас.'],
+  order: ['Drag the lines, or use the arrows, to put them in order.', 'Мөрүүдийг чирж эсвэл сумаар зөөж дараалалд оруул.'],
 };
 
 async function call(body) {
@@ -26,13 +27,14 @@ async function call(body) {
     body: JSON.stringify(body),
   });
   const data = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(data.error || 'Сүлжээний алдаа');
+  if (!r.ok) throw new Error(data.error || 'Network error');
   return data;
 }
 
 const fmt = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 
 export default function Exercise({ lessonId, ex, number, isBonus, progress, onUpdate, onNext, isLast }) {
+  const tr = useT();
   const [deadline, setDeadline] = useState(null);
   const [left, setLeft] = useState(ex.seconds);
   const [status, setStatus] = useState(progress?.status || 'open');
@@ -186,7 +188,7 @@ export default function Exercise({ lessonId, ex, number, isBonus, progress, onUp
           {ex.type === 'output' && (
             <>
               <CodeBlock code={ex.code} />
-              <label className="f" style={{ marginTop: 16 }}>Програм юу хэвлэх вэ?</label>
+              <label className="f" style={{ marginTop: 16 }}>{tr('What does the program print?', 'Програм юу хэвлэх вэ?')}</label>
               <textarea
                 className="answer"
                 style={{ marginTop: 0 }}
@@ -194,7 +196,7 @@ export default function Exercise({ lessonId, ex, number, isBonus, progress, onUp
                 onChange={(e) => setText(e.target.value)}
                 disabled={locked}
                 spellCheck={false}
-                placeholder="Програм юу хэвлэх вэ?"
+                placeholder="{tr('What does the program print?', 'Програм юу хэвлэх вэ?')}"
               />
             </>
           )}
@@ -208,7 +210,7 @@ export default function Exercise({ lessonId, ex, number, isBonus, progress, onUp
               </div>
               {!locked && (
                 <button className="linkbtn small" style={{ marginTop: 8 }} onClick={() => setCode(ex.code)}>
-                  Анхны кодыг сэргээх
+                  {tr('Restore the starting code', 'Анхны кодыг сэргээх')}
                 </button>
               )}
             </>
@@ -225,14 +227,14 @@ export default function Exercise({ lessonId, ex, number, isBonus, progress, onUp
                     {!locked && (
                       <span className="mv">
                         <button
-                          aria-label="Дээш"
+                          aria-label="Up"
                           disabled={i === 0}
                           onClick={() => setOrder((o) => swap(o, i, i - 1))}
                         >
                           ▲
                         </button>
                         <button
-                          aria-label="Доош"
+                          aria-label="Down"
                           disabled={i === order.length - 1}
                           onClick={() => setOrder((o) => swap(o, i, i + 1))}
                         >
@@ -249,20 +251,20 @@ export default function Exercise({ lessonId, ex, number, isBonus, progress, onUp
 
         {feedback && !feedback.ok && status === 'open' && (
           <motion.div className="feedback no" initial={{ opacity: 0 }} animate={{ opacity: 1 }} key={feedback.n}>
-            <b>Буруу байна — дахин оролд. ({feedback.n}-р оролдлого)</b>
+            <b>{tr(`Not right. Try again (try ${feedback.n}).`, `Буруу байна. Дахин оролд (${feedback.n}-р оролдлого).`)}</b>
             {feedback.hint}
           </motion.div>
         )}
         {status === 'solved' && (
           <motion.div className="feedback yes" initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }}>
-            <b>Зөв!</b>
-            {attempts <= 1 ? 'Эхний оролдлогоор зөв хийлээ.' : `${attempts} оролдлогоор зөв болголоо.`}
+            <b>{tr('Right!', 'Зөв!')}</b>
+            {attempts <= 1 ? tr('Right on the first try.', 'Эхний оролдлогоор зөв хийлээ.') : tr(`Right after ${attempts} tries.`, `${attempts} оролдлогоор зөв болголоо.`)}
           </motion.div>
         )}
         {status === 'timeout' && (
           <div className="feedback no">
-            <b>Хугацаа дууслаа.</b>
-            Энэ дасгалыг хичээлийн төгсгөлд дүнтэйгээ хамт дахин харна.
+            <b>{tr('Time\'s up.', 'Хугацаа дууслаа.')}</b>
+            {tr('You will see this exercise again with your results at the end.', 'Энэ дасгалыг хичээлийн төгсгөлд дүнтэйгээ хамт дахин харна.')}
           </div>
         )}
         {error && <p className="err" style={{ marginTop: 12 }}>{error}</p>}
@@ -270,22 +272,22 @@ export default function Exercise({ lessonId, ex, number, isBonus, progress, onUp
         <div className="actions">
           {status === 'open' ? (
             <button className="btn" onClick={submit} disabled={!ready || busy || !deadline}>
-              {busy ? 'Шалгаж байна…' : 'Шалгах'}
+              {busy ? tr('Checking…', 'Шалгаж байна…') : tr('Check', 'Шалгах')}
             </button>
           ) : (
             <button className="btn" onClick={onNext}>
-              {isLast ? 'Дүнгээ харах' : 'Дараагийн дасгал'}
+              {isLast ? tr('See my score', 'Дүнгээ харах') : tr('Next exercise', 'Дараагийн дасгал')}
             </button>
           )}
-          {attempts > 0 && status === 'open' && <span className="small muted">{attempts} оролдлого</span>}
+          {attempts > 0 && status === 'open' && <span className="small muted">{tr(`${attempts} tries`, `${attempts} оролдлого`)}</span>}
         </div>
       </div>
 
       <aside className="side">
         <div className="panel small">
-          <p className="eyebrow" style={{ marginBottom: 6 }}>Даалгавар</p>
-          <p>{KIND[ex.type]}</p>
-          <p className="muted" style={{ marginTop: 6 }}>Хугацаа: {fmt(ex.seconds)}</p>
+          <p className="eyebrow" style={{ marginBottom: 6 }}>{tr('Task', 'Даалгавар')}</p>
+          <p>{KIND[ex.type] && tr(...KIND[ex.type])}</p>
+          <p className="muted" style={{ marginTop: 6 }}>{tr('Time', 'Хугацаа')}: {fmt(ex.seconds)}</p>
         </div>
         {ex.table && (
           <div className="panel">
@@ -320,6 +322,7 @@ function swap(arr, a, b) {
 }
 
 function FillCode({ code, values, setValues, disabled }) {
+  const tr = useT();
   let k = 0;
   const lines = code.split('\n');
   return (

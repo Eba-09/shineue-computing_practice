@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { getT } from '@/lib/lang';
 import { getStudentSession, isTeacher } from '@/lib/session';
 import { getClassCached, saveWsResult } from '@/lib/db';
 import { getSheet, allQuestions, isOpen, checkQuestion, marksOf } from '@/lib/worksheet';
@@ -14,23 +15,23 @@ const bad = (msg, status = 400) => NextResponse.json({ error: msg }, { status })
 export async function POST(req) {
   const body = await req.json().catch(() => ({}));
   const sheet = getSheet(body.id);
-  if (!sheet) return bad('Worksheet олдсонгүй', 404);
+  if (!sheet) return bad(getT()('Worksheet not found', 'Worksheet олдсонгүй'), 404);
   let student = null;
   if (!isTeacher()) {
     const s = getStudentSession();
-    if (!s) return bad('Нэвтэрнэ үү', 401);
-    if (s.mc) return bad('Эхлээд PIN-ээ солино уу', 403);
+    if (!s) return bad(getT()('Please log in', 'Нэвтэрнэ үү'), 401);
+    if (s.mc) return bad(getT()('Change your PIN first', 'Эхлээд PIN-ээ солино уу'), 403);
     const cls = await getClassCached(s.classId);
-    if (!cls || cls.grade !== sheet.grade) return bad('Энэ worksheet таны ангийнх биш', 403);
-    if (!isOpen(sheet)) return bad('Энэ улирлын worksheet хараахан нээгдээгүй', 403);
+    if (!cls || cls.grade !== sheet.grade) return bad(getT()('This worksheet is for another grade', 'Энэ worksheet таны ангийнх биш'), 403);
+    if (!isOpen(sheet)) return bad(getT()('Worksheets for this term are not open yet', 'Энэ улирлын worksheet хараахан нээгдээгүй'), 403);
     student = s;
   }
   const q = allQuestions(sheet).find((x) => x.id === body.qid);
-  if (!q) return bad('Асуулт олдсонгүй', 404);
+  if (!q) return bad(getT()('Question not found', 'Асуулт олдсонгүй'), 404);
 
   let result;
   if (Array.isArray(body.marks)) {
-    if (q.type !== 'open') return bad('Энэ асуулт өөрөө дүгнэх төрлийнх биш');
+    if (q.type !== 'open') return bad(getT()('This question is not self-marked', 'Энэ асуулт өөрөө дүгнэх төрлийнх биш'));
     const max = marksOf(q);
     result = { score: Math.min(max, body.marks.filter(Boolean).length), max };
   } else {

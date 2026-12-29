@@ -6,7 +6,7 @@ import { getStudentSession, isTeacher } from '@/lib/session';
 import { getClass } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Python compiler' };
+export const metadata = { title: 'Python · Computing Practice' };
 
 export default async function CompilerPage({ searchParams }) {
   let bar;
@@ -22,11 +22,7 @@ export default async function CompilerPage({ searchParams }) {
   return (
     <>
       {bar}
-      <main className="wrap">
-        <div className="page-title">
-          <h1>Python compiler</h1>
-          <p className="muted">Кодоо бичээд ажиллуулна. Код таны компьютер дээр ажилладаг тул интернэт удаан байсан ч хурдан.</p>
-        </div>
+      <main className="wrap ide-wrap">
         <PyRunner initialCode={code} />
       </main>
     </>

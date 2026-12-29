@@ -5,6 +5,7 @@ import TeacherBar from '@/components/TeacherBar';
 import WsProgress from '@/components/WsProgress';
 import { getStudentSession, isTeacher } from '@/lib/session';
 import { getClass } from '@/lib/db';
+import { getT, getLang } from '@/lib/lang';
 import { TERMS, sheetsForGrade, termStart, isOpen, allQuestions, totalMarks } from '@/lib/worksheet';
 
 export const dynamic = 'force-dynamic';
@@ -12,6 +13,7 @@ export const dynamic = 'force-dynamic';
 const ROMAN = { 1: 'I', 2: 'II', 3: 'III', 4: 'IV' };
 
 export default async function Worksheets({ searchParams }) {
+  const tr = getT();
   const teacher = isTeacher();
   const s = getStudentSession();
   let grade;
@@ -39,18 +41,17 @@ export default async function Worksheets({ searchParams }) {
       {bar}
       <main className="wrap">
         <div className="page-title">
-          <h1>Worksheet · {grade}-р анги</h1>
+          <h1>Worksheets · {tr(`Grade ${grade}`, `${grade}-р анги`)}</h1>
           <p className="muted">
-            Хичээлийн улирал бүр дээрх ажлын хуудас A, B гэсэн хоёр хувилбартай. Асуултыг дэвтэрт хийж болно. Python код
-            бичих дасгалыг сайтын Compiler хэсэгт хийнэ үү.
+            {tr('Each term has two worksheets, A and B. You can do the questions in your notebook. Write the Python tasks in the Compiler.', 'Хичээлийн улирал бүр дээрх ажлын хуудас A, B гэсэн хоёр хувилбартай. Асуултыг дэвтэрт хийж болно. Python код бичих дасгалыг сайтын Compiler хэсэгт хийнэ үү.')}
           </p>
         </div>
 
         {teacher && (
-          <div className="seg" role="tablist" aria-label="Анги">
+          <div className="seg" role="tablist" aria-label="Grade">
             {[6, 7, 8].map((g) => (
               <Link key={g} href={`/worksheets?g=${g}`} className={g === grade ? 'on' : ''}>
-                {g}-р анги
+                {tr(`Grade ${g}`, `${g}-р анги`)}
               </Link>
             ))}
           </div>
@@ -66,8 +67,8 @@ export default async function Worksheets({ searchParams }) {
             return (
               <section key={t} className={`term ${open ? '' : 'locked'}`}>
                 <header>
-                  <h2>{ROMAN[t]} улирал</h2>
-                  {!open && start && <span className="muted small">{Number(start.slice(5, 7))}-р сарын {Number(start.slice(8, 10))}-нд нээгдэнэ</span>}
+                  <h2>{tr(`Term ${ROMAN[t]}`, `${ROMAN[t]} улирал`)}</h2>
+                  {!open && start && <span className="muted small">{tr(`Opens ${Number(start.slice(8, 10))} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Number(start.slice(5, 7)) - 1]}`, `${Number(start.slice(5, 7))}-р сарын ${Number(start.slice(8, 10))}-нд нээгдэнэ`)}</span>}
                 </header>
                 <div className="ws-pair">
                   {pair.map((x) =>
@@ -78,7 +79,7 @@ export default async function Worksheets({ searchParams }) {
                           <b>Worksheet {x.variant}</b>
                           <span className="muted small">{x.title}</span>
                           <span className="small">
-                            {allQuestions(x).length} асуулт · {totalMarks(x)} оноо
+                            {tr(`${allQuestions(x).length} questions · ${totalMarks(x)} marks`, `${allQuestions(x).length} асуулт · ${totalMarks(x)} оноо`)}
                           </span>
                         </span>
                         <WsProgress who={who} id={x.id} total={totalMarks(x)} />
@@ -96,7 +97,7 @@ export default async function Worksheets({ searchParams }) {
                 </div>
                 {open && topics.length > 0 && (
                   <div className="topic-list">
-                    <span className="muted small">Сэдвээр нь:</span>
+                    <span className="muted small">{tr('By topic:', 'Сэдвээр нь:')}</span>
                     {topics.map((tp) => (
                       <span key={tp} className="topic">
                         {tp}

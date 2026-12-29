@@ -8,11 +8,14 @@ import { currentLessons, getExerciseSet, getLesson, fmtDate, lessonLabel } from 
 import { publicExercise } from '@/lib/exercises';
 import { effectiveStatus } from '@/lib/results';
 import { embedUrl } from '@/lib/slides';
+import { getT, getLang } from '@/lib/lang';
 import { getCheck, publicQuestion, studentChecks, CHECK_MINUTES } from '@/lib/quickcheck';
 
 export const dynamic = 'force-dynamic';
 
 export default async function LessonPage({ params }) {
+  const t = getT();
+  const lang = getLang();
   const s = getStudentSession();
   if (!s) redirect('/');
   if (s.mc) redirect('/pin');
@@ -26,7 +29,7 @@ export default async function LessonPage({ params }) {
       <>
         <StudentBar name={s.name} cls={cls.name} active="/learn" />
         <main className="wrap">
-          <div className="empty">Энэ хичээл одоо нээлттэй биш байна. <Link href="/learn">Буцах</Link></div>
+          <div className="empty">{t('This lesson is not open now.', 'Энэ хичээл одоо нээлттэй биш байна.')} <Link href="/learn">{t('Back', 'Буцах')}</Link></div>
         </main>
       </>
     );
@@ -50,11 +53,11 @@ export default async function LessonPage({ params }) {
     <>
       <StudentBar name={s.name} cls={cls.name} active="/learn" />
       <main className="wrap">
-        <Link href="/learn" className="back">← Хичээлүүд</Link>
+        <Link href="/learn" className="back">← {t('Lessons', 'Хичээлүүд')}</Link>
         <div className="lesson-head" style={{ marginTop: 14 }}>
           <div>
             <p className="eyebrow">
-              {[lessonLabel(lesson), lesson.unit, lesson.date && fmtDate(lesson.date)].filter(Boolean).join(' · ')}
+              {[lessonLabel(lesson, lang), lesson.unit, lesson.date && fmtDate(lesson.date, lang)].filter(Boolean).join(' · ')}
             </p>
             <h1 style={{ marginTop: 6 }}>{lesson.title}</h1>
           </div>

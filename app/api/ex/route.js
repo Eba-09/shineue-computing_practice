@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { getT } from '@/lib/lang';
 import { getStudentSession } from '@/lib/session';
 import { getClass, getProgress, upsertProgress, addAttempt, getAttemptsFor } from '@/lib/db';
 import { getExerciseSet, currentLessons } from '@/lib/lessons';
@@ -12,14 +13,14 @@ const bad = (msg, status = 400) => NextResponse.json({ error: msg }, { status })
 
 async function context(body) {
   const s = getStudentSession();
-  if (!s) return { error: bad('Нэвтрээгүй байна', 401) };
-  if (s.mc) return { error: bad('Эхлээд PIN-ээ солино уу', 403) };
+  if (!s) return { error: bad(getT()('Please log in', 'Нэвтрээгүй байна'), 401) };
+  if (s.mc) return { error: bad(getT()('Change your PIN first', 'Эхлээд PIN-ээ солино уу'), 403) };
   const cls = await getClass(s.classId);
-  if (!cls) return { error: bad('Анги олдсонгүй', 404) };
+  if (!cls) return { error: bad(getT()('Class not found', 'Анги олдсонгүй'), 404) };
   const allowed = currentLessons(cls).some((l) => l.id === body.lessonId);
-  if (!allowed) return { error: bad('Энэ хичээл одоо нээлттэй биш байна', 403) };
+  if (!allowed) return { error: bad(getT()('This lesson is not open now', 'Энэ хичээл одоо нээлттэй биш байна'), 403) };
   const set = getExerciseSet(body.lessonId);
-  if (!set) return { error: bad('Дасгал олдсонгүй', 404) };
+  if (!set) return { error: bad(getT()('Exercise not found', 'Дасгал олдсонгүй'), 404) };
   return { s, cls, set };
 }
 
@@ -42,7 +43,7 @@ export async function POST(req) {
   }
 
   const ex = findExercise(set, exerciseId);
-  if (!ex) return bad('Дасгал олдсонгүй', 404);
+  if (!ex) return bad(getT()('Exercise not found', 'Дасгал олдсонгүй'), 404);
   const prog = await getProgress(s.id, lessonId);
   const p = prog.find((r) => r.exercise_id === ex.id);
   const nowMs = Date.now();
@@ -53,7 +54,7 @@ export async function POST(req) {
         const st = effectiveStatus(prog.find((r) => r.exercise_id === m.id), m, nowMs);
         return st === 'solved' || st === 'timeout';
       });
-      if (!mainDone) return bad('Эхлээд үндсэн дасгалуудаа дуусга', 403);
+      if (!mainDone) return bad(getT()('Finish the main exercises first', 'Эхлээд үндсэн дасгалуудаа дуусга'), 403);
     }
     let row = p;
     if (!row) {
@@ -68,7 +69,7 @@ export async function POST(req) {
     });
   }
 
-  if (!p) return bad('Дасгал эхлээгүй байна');
+  if (!p) return bad(getT()('This exercise has not been started', 'Дасгал эхлээгүй байна'));
   const status = effectiveStatus(p, ex, nowMs);
 
   if (action === 'timeout') {

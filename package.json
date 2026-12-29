@@ -10,6 +10,7 @@
   "dependencies": {
     "@codemirror/lang-python": "^6.1.6",
     "@supabase/supabase-js": "^2.45.4",
+    "@uiw/codemirror-theme-vscode": "^4.25.18",
     "@uiw/react-codemirror": "^4.23.5",
     "framer-motion": "^11.11.9",
     "next": "14.2.35",

@@ -4,7 +4,7 @@
 // Vertical bars: items [{ key, pct, label, sub, tip }]
 export function ColumnChart({ items, height = 160 }) {
   return (
-    <div className="colchart" role="img" aria-label="Хичээл бүрийн оноо, хувиар" style={{ '--h': `${height}px` }}>
+    <div className="colchart" role="img" aria-label="Score per lesson, %" style={{ '--h': `${height}px` }}>
       <div className="colchart-grid" aria-hidden>
         <span>100%</span>
         <span>50%</span>

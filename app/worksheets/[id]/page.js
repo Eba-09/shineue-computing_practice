@@ -6,10 +6,12 @@ import WorksheetView from '@/components/WorksheetView';
 import { getStudentSession, isTeacher } from '@/lib/session';
 import { getClass } from '@/lib/db';
 import { getSheet, isOpen, publicSheet } from '@/lib/worksheet';
+import { getT, getLang } from '@/lib/lang';
 
 export const dynamic = 'force-dynamic';
 
 export default async function WorksheetPage({ params, searchParams }) {
+  const t = getT();
   const teacher = isTeacher();
   const s = getStudentSession();
   const sheet = getSheet(params.id);
@@ -27,7 +29,7 @@ export default async function WorksheetPage({ params, searchParams }) {
           {bar}
           <main className="wrap">
             <div className="empty">
-              Энэ worksheet одоогоор нээлттэй биш байна. <Link href="/worksheets">Буцах</Link>
+              {t('This worksheet is not open yet.', 'Энэ worksheet одоогоор нээлттэй биш байна.')} <Link href="/worksheets">{t('Back', 'Буцах')}</Link>
             </div>
           </main>
         </>

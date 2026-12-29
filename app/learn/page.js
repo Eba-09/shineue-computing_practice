@@ -6,10 +6,13 @@ import { getClass, getProgress, getAttemptsFor } from '@/lib/db';
 import { currentLessons, getExerciseSet, fmtDate, lessonLabel, weekRange } from '@/lib/lessons';
 import { studentResult } from '@/lib/results';
 import { getCheck, QC } from '@/lib/quickcheck';
+import { getT, getLang } from '@/lib/lang';
 
 export const dynamic = 'force-dynamic';
 
 export default async function Learn() {
+  const t = getT();
+  const lang = getLang();
   const s = getStudentSession();
   if (!s) redirect('/');
   if (s.mc) redirect('/pin');
@@ -36,28 +39,28 @@ export default async function Learn() {
     <>
       <StudentBar name={s.name} cls={cls.name} active="/learn" />
       <main className="wrap">
-        <p className="eyebrow">{cls.mode === 'manual' ? 'Багшийн сонгосон хичээл' : `Энэ долоо хоног · ${wk.from.slice(5).replace('-', '.')} – ${wk.to.slice(5).replace('-', '.')}`}</p>
-        <h1 style={{ marginTop: 6 }}>Энэ 7 хоногийн хичээл</h1>
+        <p className="eyebrow">{cls.mode === 'manual' ? t('Chosen by your teacher', 'Багшийн сонгосон хичээл') : `${t('This week', 'Энэ долоо хоног')} · ${wk.from.slice(5).replace('-', '.')} – ${wk.to.slice(5).replace('-', '.')}`}</p>
+        <h1 style={{ marginTop: 6 }}>{t('Lessons this week', 'Энэ 7 хоногийн хичээл')}</h1>
         {cards.length === 0 && (
           <div className="empty" style={{ marginTop: 24 }}>
-            Энэ 7 хоногт нээлттэй хичээл алга. Багш хичээлээ нээхийг хүлээгээрэй.
+            {t('No lessons are open this week. Wait for your teacher to open one.', 'Энэ 7 хоногт нээлттэй хичээл алга. Багш хичээлээ нээхийг хүлээгээрэй.')}
           </div>
         )}
         <div className="lessons">
           {cards.map(({ l, set, r, q, started }) => (
             <Link key={l.id} href={`/learn/${l.id}`} className="lesson-card">
               <div className="no">
-                {l.no ? <><b>{l.no}</b>-р хичээл</> : lessonLabel(l)}
+                {l.no ? (lang === 'mn' ? <><b>{l.no}</b>-р хичээл</> : <>Lesson <b>{l.no}</b></>) : lessonLabel(l, lang)}
               </div>
               <div>
                 <h3>{l.title}</h3>
                 <p className="meta">
                   {[
                     l.unit,
-                    l.date && fmtDate(l.date),
-                    set && `${set.exercises.length} дасгал`,
-                    q && `Quick check · ${q.n} асуулт`,
-                    !set && !q && 'Зөвхөн слайд',
+                    l.date && fmtDate(l.date, lang),
+                    set && t(`${set.exercises.length} exercises`, `${set.exercises.length} дасгал`),
+                    q && t(`Quick check · ${q.n} questions`, `Quick check · ${q.n} асуулт`),
+                    !set && !q && t('Slides only', 'Зөвхөн слайд'),
                   ]
                     .filter(Boolean)
                     .join(' · ')}
@@ -69,10 +72,10 @@ export default async function Learn() {
                   : !r && q?.done === q?.n && q
                     ? `${q.right} / ${q.n}`
                     : started
-                      ? 'Үргэлжлүүлэх'
+                      ? t('Continue', 'Үргэлжлүүлэх')
                       : r || q
-                        ? 'Эхлэх'
-                        : 'Слайд'}
+                        ? t('Start', 'Эхлэх')
+                        : t('Slides', 'Слайд')}
               </div>
             </Link>
           ))}

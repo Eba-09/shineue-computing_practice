@@ -6,6 +6,7 @@ import { isTeacher } from '@/lib/session';
 import { listClasses, backendName } from '@/lib/db';
 import { currentLessons, lessonsForGrade, getExerciseSet, lessonLabel } from '@/lib/lessons';
 import { getCheck } from '@/lib/quickcheck';
+import { getT, getLang } from '@/lib/lang';
 
 export const dynamic = 'force-dynamic';
 
@@ -20,6 +21,8 @@ export default async function TeacherPage({ searchParams }) {
       </>
     );
 
+  const t = getT();
+  const lang = getLang();
   const classes = await listClasses();
   const cls = classes.find((c) => c.id === searchParams.class) || classes[0];
 
@@ -34,7 +37,7 @@ export default async function TeacherPage({ searchParams }) {
       .filter((l) => !seen.has(l.id) && seen.add(l.id))
       .map((l) => ({
         id: l.id,
-        label: `${lessonLabel(l)} · ${l.title}${getCheck(l.id) ? ' · quick check' : ''}`,
+        label: `${lessonLabel(l, lang)} · ${l.title}${getCheck(l.id) ? ' · quick check' : ''}`,
         now: now.some((n) => n.id === l.id),
         hasEx: hasWork(l.id),
       }));
@@ -50,10 +53,10 @@ export default async function TeacherPage({ searchParams }) {
       <TeacherBar active="/teacher" />
       <main className="wrap">
         <p className="eyebrow">Dashboard · {backendName}</p>
-        <h1 style={{ marginTop: 4 }}>Хичээлийн явц</h1>
+        <h1 style={{ marginTop: 4 }}>{t('Lesson progress', 'Хичээлийн явц')}</h1>
         {!cls ? (
           <div className="empty" style={{ marginTop: 24 }}>
-            Эхлээд <a href="/teacher/setup">Анги ба сурагч</a> хэсгээс анги нэмнэ үү.
+            {t('First add a class in ', 'Эхлээд ')}<a href="/teacher/setup">{t('Classes & students', 'Анги ба сурагч')}</a>{t('.', ' хэсгээс анги нэмнэ үү.')}
           </div>
         ) : (
           <Dashboard
