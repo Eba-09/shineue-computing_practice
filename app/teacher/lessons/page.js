@@ -9,7 +9,7 @@ import { checkCount } from '@/lib/quickcheck';
 import { getT, getLang } from '@/lib/lang';
 
 export const dynamic = 'force-dynamic';
-const GRADES = [6, 7, 8];
+const GRADES = [4, 5, 6, 7, 8];
 
 export default async function LessonsPage({ searchParams }) {
   if (!isTeacher()) redirect('/teacher');

@@ -85,7 +85,7 @@ export async function createClass(form) {
   guard();
   const name = String(form.get('name') || '').trim();
   const grade = Number(form.get('grade'));
-  if (!name || !grade) return;
+  if (!name || ![4, 5, 6, 7, 8].includes(grade)) return;
   await db.createClass({ name, grade });
   refreshAll();
 }

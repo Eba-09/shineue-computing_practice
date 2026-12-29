@@ -32,6 +32,8 @@ export default async function SetupPage({ searchParams }) {
           <form action={createClass} className="row" style={{ gap: 6 }}>
             <input type="text" name="name" placeholder={tr('Class name, e.g. 6A', 'Ангийн нэр, ж: 6А')} required style={{ width: 150 }} />
             <select name="grade" defaultValue="6">
+              <option value="4">{tr('Grade 4', '4-р анги')}</option>
+              <option value="5">{tr('Grade 5', '5-р анги')}</option>
               <option value="6">{tr('Grade 6', '6-р анги')}</option>
               <option value="7">{tr('Grade 7', '7-р анги')}</option>
               <option value="8">{tr('Grade 8', '8-р анги')}</option>

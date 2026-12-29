@@ -42,7 +42,7 @@ export default async function Worksheets({ searchParams }) {
       <main className="wrap">
         <div className="page-title">
           <h1>Worksheets · {tr(`Grade ${grade}`, `${grade}-р анги`)}</h1>
-          <p className="muted">
+          <p className="muted" hidden={sheets.length === 0}>
             {tr('Each term has two worksheets, A and B. You can do the questions in your notebook. Write the Python tasks in the Compiler.', 'Хичээлийн улирал бүр дээрх ажлын хуудас A, B гэсэн хоёр хувилбартай. Асуултыг дэвтэрт хийж болно. Python код бичих дасгалыг сайтын Compiler хэсэгт хийнэ үү.')}
           </p>
         </div>
@@ -55,6 +55,10 @@ export default async function Worksheets({ searchParams }) {
               </Link>
             ))}
           </div>
+        )}
+
+        {sheets.length === 0 && (
+          <div className="empty">{tr('There are no worksheets for this grade yet.', 'Энэ ангид одоогоор worksheet алга.')}</div>
         )}
 
         <div className="terms">

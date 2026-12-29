@@ -1,10 +1,752 @@
-// Lessons for grades 6–8, 2026–2027. Built from "computing_2026-2027_lesson_plan_4-8.md" (updated 2026-12-09; terms 3–4 from the per-grade plans of 2026-12-22).
-// Calendar: week 1 starts 2026-08-31; lessons on Wednesday and Friday. Holidays: week 10 (6th grade has
-// lessons that week), weeks 18–20, week 30 (6th grade has lessons that week), week 40 for 6th grade.
-// Fields: id (keep unique and stable — progress and slide links are stored by id), no (null = not numbered),
-// date = YYYY-MM-DD (null = shown only when the teacher picks it), term, unit, pages, obj (Cambridge objectives),
-// kind: 'exam' | 'self', draft: true = suggested by book order, not yet confirmed by the teacher.
+// Lessons for grades 4–8, 2026–2027. Built from the final per-grade year plans (2026-12-29, grade 8: 2026-12-30).
+// Calendar: week 1 starts Monday 2026-08-31. Grades 6–8 have two lessons a week (Wednesday and Friday);
+// grades 4 and 5 have one (Friday). Holidays: week 10, weeks 18–20, week 30 (grade 6 has lessons in weeks 10 and 30).
+// A class sees the lessons dated in the current week, so for grades 4–5 the weekday only changes the shown date.
+// Fields: id (keep unique and stable — progress, slide links, exercises and Quick checks are stored by id),
+// no (null = not numbered), date = YYYY-MM-DD (null = shown only when the teacher picks it), term, unit,
+// pages, obj (Cambridge objectives), kind: 'exam' | 'self', draft: true = not yet confirmed against the journal.
 const lessons = [
+ {
+  "id": "g4-1",
+  "grade": 4,
+  "no": 1,
+  "title": "Laboratory instruction — rules, switching on and off",
+  "unit": "Getting started",
+  "date": "2026-09-04",
+  "term": 1
+ },
+ {
+  "id": "g4-2",
+  "grade": 4,
+  "no": 2,
+  "title": "Mouse and keyboard — drag and drop",
+  "unit": "Getting started",
+  "date": "2026-09-11",
+  "term": 1
+ },
+ {
+  "id": "g4-3",
+  "grade": 4,
+  "no": 3,
+  "title": "Scratch introduction — sprite, stage, block, script",
+  "unit": "1 Computational thinking",
+  "date": "2026-09-18",
+  "term": 1,
+  "pages": "Topic 1.1",
+  "obj": "5CT.01"
+ },
+ {
+  "id": "g4-4",
+  "grade": 4,
+  "no": 4,
+  "title": "Algorithms — reading, editing and correcting",
+  "unit": "1 Computational thinking",
+  "date": "2026-09-25",
+  "term": 1,
+  "pages": "Topic 1.1",
+  "obj": "5CT.01 · 5CT.02 · 5CT.03"
+ },
+ {
+  "id": "g4-5",
+  "grade": 4,
+  "no": 5,
+  "title": "Variables — set and change · Catch the Apple",
+  "unit": "1 Computational thinking",
+  "date": "2026-10-02",
+  "term": 1,
+  "pages": "Topic 1.1",
+  "obj": "5CT.04 · 5P.01 · 5P.03"
+ },
+ {
+  "id": "g4-6",
+  "grade": 4,
+  "no": 6,
+  "title": "Selection — if … then, touching?",
+  "unit": "1 Computational thinking",
+  "date": "2026-10-09",
+  "term": 1,
+  "pages": "Topic 1.3",
+  "obj": "5CT.06 · 5P.04"
+ },
+ {
+  "id": "g4-7",
+  "grade": 4,
+  "no": 7,
+  "title": "Selection and operators — if … then … else, =, +, −",
+  "unit": "1 Computational thinking",
+  "date": "2026-10-16",
+  "term": 1,
+  "pages": "Topic 1.2 · 1.3",
+  "obj": "5CT.07 · 5CT.08 · 5P.05 · 5P.06"
+ },
+ {
+  "id": "g4-8",
+  "grade": 4,
+  "no": 8,
+  "title": "Iteration — repeat · Pop the Balloon",
+  "unit": "1 Computational thinking",
+  "date": "2026-10-23",
+  "term": 1,
+  "pages": "Topic 1.4"
+ },
+ {
+  "id": "g4-t1exam",
+  "grade": 4,
+  "no": null,
+  "title": "I улирлын шалгалт",
+  "unit": "1 Computational thinking",
+  "date": "2026-10-30",
+  "term": 1,
+  "obj": "5CT.01–08",
+  "kind": "exam"
+ },
+ {
+  "id": "g4-9",
+  "grade": 4,
+  "no": 9,
+  "title": "Object interaction — broadcast · Space Adventure 1",
+  "unit": "1 Programming (Scratch)",
+  "date": "2026-11-13",
+  "term": 2,
+  "pages": "Topic 1.5",
+  "obj": "5CT.05 · 5P.02"
+ },
+ {
+  "id": "g4-10",
+  "grade": 4,
+  "no": 10,
+  "title": "Objects and variables — pick random, score, lives",
+  "unit": "1 Programming (Scratch)",
+  "date": "2026-11-20",
+  "term": 2,
+  "pages": "Topic 1.5",
+  "obj": "5P.02 · 5P.03 · 5P.06"
+ },
+ {
+  "id": "g4-11",
+  "grade": 4,
+  "no": 11,
+  "title": "Counters and sub-routines — My Blocks",
+  "unit": "1 Programming (Scratch)",
+  "date": "2026-11-27",
+  "term": 2,
+  "pages": "Topic 1.5",
+  "obj": "5P.03 · 5P.06"
+ },
+ {
+  "id": "g4-12",
+  "grade": 4,
+  "no": 12,
+  "title": "Planning a program — plan and interface (unplugged)",
+  "unit": "1 Programming (Scratch)",
+  "date": "2026-12-04",
+  "term": 2,
+  "pages": "Topic 1.4",
+  "obj": "5P.07 · 5P.08"
+ },
+ {
+  "id": "g4-13",
+  "grade": 4,
+  "no": 13,
+  "title": "User-friendly programs · micro:bit introduction",
+  "unit": "1 Programming (Scratch)",
+  "date": "2026-12-11",
+  "term": 2,
+  "pages": "Topic 1.6 · 1.7",
+  "obj": "5P.01 · 5P.09 · 5P.10"
+ },
+ {
+  "id": "g4-14",
+  "grade": 4,
+  "no": 14,
+  "title": "II улирлын шалгалт",
+  "unit": "1 Programming (Scratch)",
+  "date": "2026-12-18",
+  "term": 2,
+  "obj": "5CT.05 · 5P.01–5P.10",
+  "kind": "exam"
+ },
+ {
+  "id": "g4-15",
+  "grade": 4,
+  "no": 15,
+  "title": "Бие даалт — өөрийн тоглоом (Scratch эсвэл micro:bit)",
+  "unit": "1 Programming (Scratch)",
+  "date": "2026-12-25",
+  "term": 2,
+  "pages": "Topic 1.6 · 1.7",
+  "obj": "5P.10",
+  "kind": "self"
+ },
+ {
+  "id": "g4-16",
+  "grade": 4,
+  "no": 16,
+  "title": "Tools for collecting data",
+  "unit": "2 Managing data",
+  "date": "2027-01-22",
+  "term": 3,
+  "pages": "2.1",
+  "obj": "5MD.01"
+ },
+ {
+  "id": "g4-17",
+  "grade": 4,
+  "no": 17,
+  "title": "Collecting data with a form",
+  "unit": "2 Managing data",
+  "date": "2027-01-29",
+  "term": 3,
+  "pages": "2.1",
+  "obj": "5MD.04"
+ },
+ {
+  "id": "g4-18",
+  "grade": 4,
+  "no": 18,
+  "title": "Data validation",
+  "unit": "2 Managing data",
+  "date": "2027-02-05",
+  "term": 3,
+  "pages": "2.1",
+  "obj": "5MD.05"
+ },
+ {
+  "id": "g4-19",
+  "grade": 4,
+  "no": 19,
+  "title": "Charts and graphs",
+  "unit": "2 Managing data",
+  "date": "2027-02-12",
+  "term": 3,
+  "pages": "2.2",
+  "obj": "5MD.02 · 5MD.03"
+ },
+ {
+  "id": "g4-20",
+  "grade": 4,
+  "no": 20,
+  "title": "Formulas and cell references",
+  "unit": "2 Managing data",
+  "date": "2027-02-19",
+  "term": 3,
+  "pages": "2.2",
+  "obj": "5MD.06"
+ },
+ {
+  "id": "g4-21",
+  "grade": 4,
+  "no": 21,
+  "title": "SUM and AVERAGE",
+  "unit": "2 Managing data",
+  "date": "2027-02-26",
+  "term": 3,
+  "pages": "2.2",
+  "obj": "5MD.06"
+ },
+ {
+  "id": "g4-22",
+  "grade": 4,
+  "no": 22,
+  "title": "Using data",
+  "unit": "2 Managing data",
+  "date": "2027-03-05",
+  "term": 3,
+  "pages": "2.3",
+  "obj": "5MD.07 · 5MD.08"
+ },
+ {
+  "id": "g4-23",
+  "grade": 4,
+  "no": 23,
+  "title": "Unit 2 revision",
+  "unit": "2 Managing data",
+  "date": "2027-03-12",
+  "term": 3,
+  "pages": "Check your progress",
+  "obj": "5MD.01–08"
+ },
+ {
+  "id": "g4-24",
+  "grade": 4,
+  "no": 24,
+  "title": "III улирлын үнэлгээ — spreadsheet практик «Reading Records»",
+  "unit": "2 Managing data",
+  "date": "2027-03-19",
+  "term": 3,
+  "obj": "5MD.02 · 5MD.03 · 5MD.06 · 5MD.08",
+  "kind": "exam"
+ },
+ {
+  "id": "g4-25",
+  "grade": 4,
+  "no": 25,
+  "title": "Network hardware and IP addresses",
+  "unit": "3 Networks and digital communication",
+  "date": "2027-04-02",
+  "term": 4,
+  "pages": "3.1",
+  "obj": "5DC.01 · 5DC.02"
+ },
+ {
+  "id": "g4-26",
+  "grade": 4,
+  "no": 26,
+  "title": "Websites, servers and cellular networks",
+  "unit": "3 Networks and digital communication",
+  "date": "2027-04-09",
+  "term": 4,
+  "pages": "3.2",
+  "obj": "5DC.03 · 5DC.04"
+ },
+ {
+  "id": "g4-27",
+  "grade": 4,
+  "no": 27,
+  "title": "Packets, routes and network failure",
+  "unit": "3 Networks and digital communication",
+  "date": "2027-04-16",
+  "term": 4,
+  "pages": "3.2 · 3.3",
+  "obj": "5DC.05 · 5DC.06 · 5DC.07"
+ },
+ {
+  "id": "g4-28",
+  "grade": 4,
+  "no": 28,
+  "title": "Input, process and output",
+  "unit": "4 Computer systems",
+  "date": "2027-04-23",
+  "term": 4,
+  "pages": "4.1 · 4.3",
+  "obj": "5CS.01 · 5CS.05"
+ },
+ {
+  "id": "g4-29",
+  "grade": 4,
+  "no": 29,
+  "title": "Storage devices",
+  "unit": "4 Computer systems",
+  "date": "2027-04-30",
+  "term": 4,
+  "pages": "4.2",
+  "obj": "5CS.02"
+ },
+ {
+  "id": "g4-30",
+  "grade": 4,
+  "no": 30,
+  "title": "Binary and memory size",
+  "unit": "4 Computer systems",
+  "date": "2027-05-07",
+  "term": 4,
+  "pages": "4.2",
+  "obj": "5CS.03 · 5CS.04"
+ },
+ {
+  "id": "g4-31",
+  "grade": 4,
+  "no": 31,
+  "title": "Artificial intelligence",
+  "unit": "4 Computer systems",
+  "date": "2027-05-14",
+  "term": 4,
+  "pages": "4.4",
+  "obj": "5CS.06 · 5CS.07"
+ },
+ {
+  "id": "g4-32",
+  "grade": 4,
+  "no": 32,
+  "title": "Revision for the exam — Unit 3 and Unit 4",
+  "unit": "Revision",
+  "date": "2027-05-21",
+  "term": 4,
+  "pages": "Check your progress"
+ },
+ {
+  "id": "g4-33",
+  "grade": 4,
+  "no": 33,
+  "title": "Жилийн эцсийн хөндлөнгийн шалгалт",
+  "unit": "Unit 3 · Unit 4",
+  "date": "2027-05-28",
+  "term": 4,
+  "obj": "5DC.01–07 · 5CS.01–07",
+  "kind": "exam"
+ },
+ {
+  "id": "g5-1",
+  "grade": 5,
+  "no": 1,
+  "title": "Flowcharts — representing algorithms",
+  "unit": "1.1 Flowcharts",
+  "date": "2026-09-04",
+  "term": 1,
+  "pages": "p. 8–12",
+  "obj": "6CT.01 · 6CT.02"
+ },
+ {
+  "id": "g5-2",
+  "grade": 5,
+  "no": 2,
+  "title": "Decisions — yes/no branches",
+  "unit": "1.1 Flowcharts",
+  "date": "2026-09-11",
+  "term": 1,
+  "pages": "p. 13–16",
+  "obj": "6CT.02 · 6CT.03"
+ },
+ {
+  "id": "g5-3",
+  "grade": 5,
+  "no": 3,
+  "title": "Decisions — бататгал",
+  "unit": "1.1 Flowcharts",
+  "date": "2026-09-18",
+  "term": 1,
+  "pages": "p. 16–18",
+  "obj": "6CT.03"
+ },
+ {
+  "id": "g5-4",
+  "grade": 5,
+  "no": 4,
+  "title": "Getting started with Scratch",
+  "unit": "1.2 Programming in Scratch",
+  "date": "2026-09-25",
+  "term": 1,
+  "pages": "p. 19–22",
+  "obj": "6P.01"
+ },
+ {
+  "id": "g5-5",
+  "grade": 5,
+  "no": 5,
+  "title": "Motion blocks",
+  "unit": "1.2 Programming in Scratch",
+  "date": "2026-10-02",
+  "term": 1,
+  "pages": "p. 19–22",
+  "obj": "6P.01 · 6P.05"
+ },
+ {
+  "id": "g5-6",
+  "grade": 5,
+  "no": 6,
+  "title": "Iteration — repeat, forever",
+  "unit": "1.2 Programming in Scratch",
+  "date": "2026-10-09",
+  "term": 1,
+  "pages": "p. 22",
+  "obj": "6P.01"
+ },
+ {
+  "id": "g5-7",
+  "grade": 5,
+  "no": 7,
+  "title": "Selection — if … then",
+  "unit": "1.2 Programming in Scratch",
+  "date": "2026-10-16",
+  "term": 1,
+  "pages": "p. 22–23",
+  "obj": "6P.01 · 6P.05"
+ },
+ {
+  "id": "g5-8",
+  "grade": 5,
+  "no": 8,
+  "title": "Variables, data types and operators",
+  "unit": "1.2 Programming in Scratch",
+  "date": "2026-10-23",
+  "term": 1,
+  "pages": "p. 23–33",
+  "obj": "6CT.04 · 6CT.08 · 6P.04"
+ },
+ {
+  "id": "g5-t1exam",
+  "grade": 5,
+  "no": null,
+  "title": "I улирлын шалгалт",
+  "unit": "1.1–1.2",
+  "date": "2026-10-30",
+  "term": 1,
+  "pages": "p. 8–33",
+  "kind": "exam"
+ },
+ {
+  "id": "g5-9",
+  "grade": 5,
+  "no": 9,
+  "title": "Sub-routines — My Blocks, define",
+  "unit": "1.3 Sub-routines",
+  "date": "2026-11-13",
+  "term": 2,
+  "pages": "p. 34–41",
+  "obj": "6P.02 · 6CT.05 · 6CT.06"
+ },
+ {
+  "id": "g5-10",
+  "grade": 5,
+  "no": 10,
+  "title": "Two variables, two sprites",
+  "unit": "1.3 Sub-routines",
+  "date": "2026-11-20",
+  "term": 2,
+  "pages": "p. 42–51",
+  "obj": "6P.03 · 6CT.07"
+ },
+ {
+  "id": "g5-11",
+  "grade": 5,
+  "no": 11,
+  "title": "Planning a program — plan and prototype",
+  "unit": "1.4 Planning a program",
+  "date": "2026-11-27",
+  "term": 2,
+  "pages": "p. 52–57",
+  "obj": "6P.06 · 6P.07 · 6P.08"
+ },
+ {
+  "id": "g5-12",
+  "grade": 5,
+  "no": 12,
+  "title": "Rock, Paper, Scissors",
+  "unit": "1.4 Planning a program",
+  "date": "2026-12-04",
+  "term": 2,
+  "pages": "p. 58–66",
+  "obj": "6P.05 · 6P.08"
+ },
+ {
+  "id": "g5-13",
+  "grade": 5,
+  "no": 13,
+  "title": "Evaluating and testing",
+  "unit": "1.5 Evaluating and testing",
+  "date": "2026-12-11",
+  "term": 2,
+  "pages": "p. 67–76",
+  "obj": "6P.09 · 6P.10"
+ },
+ {
+  "id": "g5-14",
+  "grade": 5,
+  "no": 14,
+  "title": "II улирлын шалгалт (15 мин) + Meet the micro:bit",
+  "unit": "1.6 Physical computing",
+  "date": "2026-12-18",
+  "term": 2,
+  "pages": "p. 81–83",
+  "obj": "6P.11",
+  "kind": "exam"
+ },
+ {
+  "id": "g5-t2-self",
+  "grade": 5,
+  "no": null,
+  "title": "Бие даалт — MakeCode higher/lower эсвэл Scratch RPS",
+  "unit": "1.6 Physical computing",
+  "date": "2026-12-25",
+  "term": 2,
+  "pages": "p. 85–90",
+  "obj": "6P.11",
+  "kind": "self"
+ },
+ {
+  "id": "g5-15",
+  "grade": 5,
+  "no": 15,
+  "title": "Statistical investigations — continuous data, data loggers",
+  "unit": "2.1 Capturing data",
+  "date": "2027-01-22",
+  "term": 3,
+  "pages": "p. 95–107",
+  "obj": "6MD.01"
+ },
+ {
+  "id": "g5-16",
+  "grade": 5,
+  "no": 16,
+  "title": "Designing a form",
+  "unit": "2.1 Capturing data",
+  "date": "2027-01-29",
+  "term": 3,
+  "pages": "p. 107–118",
+  "obj": "6MD.02"
+ },
+ {
+  "id": "g5-17",
+  "grade": 5,
+  "no": 17,
+  "title": "Cell references and formulas",
+  "unit": "2.2 Creating a spreadsheet",
+  "date": "2027-02-05",
+  "term": 3,
+  "pages": "p. 119–128",
+  "obj": "6MD.03"
+ },
+ {
+  "id": "g5-18",
+  "grade": 5,
+  "no": 18,
+  "title": "Functions (SUM, AVERAGE) and selecting data",
+  "unit": "2.2 Creating a spreadsheet",
+  "date": "2027-02-12",
+  "term": 3,
+  "pages": "p. 124–134",
+  "obj": "6MD.03 · 6MD.04"
+ },
+ {
+  "id": "g5-19",
+  "grade": 5,
+  "no": 19,
+  "title": "What is a database — field, record, data type",
+  "unit": "2.3 Creating a database",
+  "date": "2027-02-19",
+  "term": 3,
+  "pages": "p. 135–142",
+  "obj": "6MD.05"
+ },
+ {
+  "id": "g5-20",
+  "grade": 5,
+  "no": 20,
+  "title": "Creating and searching a database",
+  "unit": "2.3 Creating a database",
+  "date": "2027-02-26",
+  "term": 3,
+  "pages": "p. 143–148",
+  "obj": "6MD.05 · 6MD.06"
+ },
+ {
+  "id": "g5-21",
+  "grade": 5,
+  "no": 21,
+  "title": "How is data used? — health, manufacture, retail",
+  "unit": "2.4 How is data used?",
+  "date": "2027-03-05",
+  "term": 3,
+  "pages": "p. 149–158",
+  "obj": "6MD.07"
+ },
+ {
+  "id": "g5-22",
+  "grade": 5,
+  "no": 22,
+  "title": "Unit 2 давтлага + III улирлын шалгалт",
+  "unit": "Unit 2",
+  "date": "2027-03-12",
+  "term": 3,
+  "pages": "p. 95–158",
+  "kind": "exam"
+ },
+ {
+  "id": "g5-t3-self",
+  "grade": 5,
+  "no": null,
+  "title": "Бие даалт",
+  "unit": "",
+  "date": "2027-03-19",
+  "term": 3,
+  "kind": "self"
+ },
+ {
+  "id": "g5-23",
+  "grade": 5,
+  "no": 23,
+  "title": "Storing and transferring data — server, wi-fi, bandwidth",
+  "unit": "3.1 Storing and transferring data",
+  "date": "2027-04-02",
+  "term": 4,
+  "pages": "p. 159–173",
+  "obj": "6DC.01–6DC.04"
+ },
+ {
+  "id": "g5-24",
+  "grade": 5,
+  "no": 24,
+  "title": "Securing data — encryption, authentication, phishing",
+  "unit": "3.2 Securing data",
+  "date": "2027-04-09",
+  "term": 4,
+  "pages": "p. 174–183",
+  "obj": "6DC.05 · 6DC.06"
+ },
+ {
+  "id": "g5-25",
+  "grade": 5,
+  "no": 25,
+  "title": "Selecting hardware and software",
+  "unit": "4.1 Hardware and software",
+  "date": "2027-04-16",
+  "term": 4,
+  "pages": "p. 184–200",
+  "obj": "6CS.01"
+ },
+ {
+  "id": "g5-26",
+  "grade": 5,
+  "no": 26,
+  "title": "Programming languages and data",
+  "unit": "4.2 · 4.3 Languages and data",
+  "date": "2027-04-23",
+  "term": 4,
+  "pages": "p. 201–217",
+  "obj": "6CS.02–6CS.04"
+ },
+ {
+  "id": "g5-27",
+  "grade": 5,
+  "no": 27,
+  "title": "Inside a computer and robots",
+  "unit": "4.4 · 4.5 Computers and robots",
+  "date": "2027-04-30",
+  "term": 4,
+  "pages": "p. 218–233",
+  "obj": "6CS.05–6CS.08"
+ },
+ {
+  "id": "g5-28",
+  "grade": 5,
+  "no": 28,
+  "title": "Жилийн давтлага 1 — Unit 1 ба Unit 2",
+  "unit": "Revision",
+  "date": "2027-05-07",
+  "term": 4,
+  "pages": "p. 1–158"
+ },
+ {
+  "id": "g5-29",
+  "grade": 5,
+  "no": 29,
+  "title": "Жилийн давтлага 2 — Unit 3 ба Unit 4",
+  "unit": "Revision",
+  "date": "2027-05-14",
+  "term": 4,
+  "pages": "p. 159–233"
+ },
+ {
+  "id": "g5-t4exam",
+  "grade": 5,
+  "no": null,
+  "title": "Жилийн эцсийн хөндлөнгийн шалгалт",
+  "unit": "Unit 1–4",
+  "date": "2027-05-21",
+  "term": 4,
+  "kind": "exam"
+ },
+ {
+  "id": "g5-t4-self",
+  "grade": 5,
+  "no": null,
+  "title": "Бие даалт — Designing computers and robots",
+  "unit": "4.5",
+  "date": "2027-05-28",
+  "term": 4,
+  "pages": "p. 232",
+  "kind": "self"
+ },
  {
   "id": "g6-1",
   "grade": 6,
@@ -12,7 +754,8 @@ const lessons = [
   "title": "Flowcharts",
   "unit": "1.1 Flowcharts",
   "date": "2026-09-02",
-  "term": 1
+  "term": 1,
+  "obj": "7CT.01"
  },
  {
   "id": "g6-2",
@@ -21,7 +764,8 @@ const lessons = [
   "title": "Storing data",
   "unit": "1.1 Flowcharts",
   "date": "2026-09-04",
-  "term": 1
+  "term": 1,
+  "obj": "7CT.01 · 7CT.02"
  },
  {
   "id": "g6-3",
@@ -30,7 +774,8 @@ const lessons = [
   "title": "Editing and correcting flowchart",
   "unit": "1.1 Flowcharts",
   "date": "2026-09-09",
-  "term": 1
+  "term": 1,
+  "obj": "7CT.01"
  },
  {
   "id": "g6-4",
@@ -39,7 +784,8 @@ const lessons = [
   "title": "Changes",
   "unit": "1.1 Flowcharts",
   "date": "2026-09-11",
-  "term": 1
+  "term": 1,
+  "obj": "7CT.01"
  },
  {
   "id": "g6-5",
@@ -48,7 +794,8 @@ const lessons = [
   "title": "Create a flowchart",
   "unit": "1.1 Flowcharts",
   "date": "2026-09-16",
-  "term": 1
+  "term": 1,
+  "obj": "7CT.02 · 7CT.08"
  },
  {
   "id": "g6-6",
@@ -58,6 +805,7 @@ const lessons = [
   "unit": "1.1 Flowcharts",
   "date": "2026-09-18",
   "term": 1,
+  "obj": "7CT.01–02",
   "kind": "exam"
  },
  {
@@ -67,7 +815,8 @@ const lessons = [
   "title": "Selection statements",
   "unit": "1.2 Selection and logic",
   "date": "2026-09-23",
-  "term": 1
+  "term": 1,
+  "obj": "7CT.04"
  },
  {
   "id": "g6-8",
@@ -76,7 +825,8 @@ const lessons = [
   "title": "Practical task",
   "unit": "1.2 Selection and logic",
   "date": "2026-09-25",
-  "term": 1
+  "term": 1,
+  "obj": "7CT.04 · 7CT.05"
  },
  {
   "id": "g6-9",
@@ -85,7 +835,8 @@ const lessons = [
   "title": "Comparison operators",
   "unit": "1.2 Selection and logic",
   "date": "2026-09-30",
-  "term": 1
+  "term": 1,
+  "obj": "7CT.09"
  },
  {
   "id": "g6-10",
@@ -94,7 +845,8 @@ const lessons = [
   "title": "Working on Flowgorithm",
   "unit": "1.2 Selection and logic",
   "date": "2026-10-02",
-  "term": 1
+  "term": 1,
+  "obj": "7CT.05 · 7CT.08"
  },
  {
   "id": "g6-11",
@@ -103,7 +855,8 @@ const lessons = [
   "title": "Boolean logic",
   "unit": "1.2 Selection and logic",
   "date": "2026-10-07",
-  "term": 1
+  "term": 1,
+  "obj": "7CT.03"
  },
  {
   "id": "g6-12",
@@ -112,7 +865,8 @@ const lessons = [
   "title": "Practical task",
   "unit": "1.2 Selection and logic",
   "date": "2026-10-09",
-  "term": 1
+  "term": 1,
+  "obj": "7CT.03 · 7CT.04"
  },
  {
   "id": "g6-13",
@@ -121,7 +875,8 @@ const lessons = [
   "title": "Pattern recognition",
   "unit": "1.3 Pattern recognition, sub-routines",
   "date": "2026-10-14",
-  "term": 1
+  "term": 1,
+  "obj": "7CT.06"
  },
  {
   "id": "g6-14",
@@ -130,7 +885,8 @@ const lessons = [
   "title": "Practical task",
   "unit": "1.3 Pattern recognition, sub-routines",
   "date": "2026-10-16",
-  "term": 1
+  "term": 1,
+  "obj": "7CT.06"
  },
  {
   "id": "g6-15",
@@ -139,7 +895,9 @@ const lessons = [
   "title": "Sub-routines on Flowgorithm",
   "unit": "1.3 Pattern recognition, sub-routines",
   "date": "2026-10-21",
-  "term": 1
+  "term": 1,
+  "obj": "7CT.07",
+  "draft": true
  },
  {
   "id": "g6-16",
@@ -149,23 +907,27 @@ const lessons = [
   "unit": "1.3 Pattern recognition, sub-routines",
   "date": "2026-10-23",
   "term": 1,
-  "kind": "self"
+  "obj": "7CT.07 · 7CT.08",
+  "kind": "self",
+  "draft": true
  },
  {
   "id": "g6-17",
   "grade": 6,
   "no": 17,
-  "title": "Flowchart бататгал",
+  "title": "Flowchart бататгал · Question Spinner",
   "unit": "1.1–1.3",
   "date": "2026-10-28",
-  "term": 1
+  "term": 1,
+  "obj": "7CT.01–09",
+  "draft": true
  },
  {
   "id": "g6-18",
   "grade": 6,
   "no": 18,
   "title": "I улирлын шалгалт",
-  "unit": "",
+  "unit": "1.1–1.3",
   "date": "2026-10-30",
   "term": 1,
   "kind": "exam"
@@ -177,7 +939,8 @@ const lessons = [
   "title": "Text based language",
   "unit": "1.4 Text-based programming",
   "date": "2026-11-04",
-  "term": 2
+  "term": 2,
+  "obj": "7P.02"
  },
  {
   "id": "g6-20",
@@ -186,7 +949,8 @@ const lessons = [
   "title": "print function",
   "unit": "1.4 Text-based programming",
   "date": "2026-11-06",
-  "term": 2
+  "term": 2,
+  "obj": "7P.02"
  },
  {
   "id": "g6-21",
@@ -195,7 +959,8 @@ const lessons = [
   "title": "Variables and assignment",
   "unit": "1.5 Python programming",
   "date": "2026-11-11",
-  "term": 2
+  "term": 2,
+  "obj": "7P.04"
  },
  {
   "id": "g6-22",
@@ -204,7 +969,8 @@ const lessons = [
   "title": "Changing the value in a variable",
   "unit": "1.5 Python programming",
   "date": "2026-11-13",
-  "term": 2
+  "term": 2,
+  "obj": "7P.04 · 7P.05"
  },
  {
   "id": "g6-23",
@@ -213,7 +979,8 @@ const lessons = [
   "title": "Variables and output",
   "unit": "1.5 Python programming",
   "date": "2026-11-18",
-  "term": 2
+  "term": 2,
+  "obj": "7P.02 · 7P.04"
  },
  {
   "id": "g6-24",
@@ -222,7 +989,8 @@ const lessons = [
   "title": "Data types in Python",
   "unit": "1.5 Python programming",
   "date": "2026-11-20",
-  "term": 2
+  "term": 2,
+  "obj": "7P.01 · 7P.03"
  },
  {
   "id": "g6-25",
@@ -231,7 +999,8 @@ const lessons = [
   "title": "Input in Python — бататгал",
   "unit": "1.5 Python programming",
   "date": "2026-11-25",
-  "term": 2
+  "term": 2,
+  "obj": "7P.02 · 7P.03"
  },
  {
   "id": "g6-26",
@@ -240,7 +1009,8 @@ const lessons = [
   "title": "Common errors",
   "unit": "1.5 Python programming",
   "date": "2026-11-27",
-  "term": 2
+  "term": 2,
+  "obj": "7P.09 · 7P.10"
  },
  {
   "id": "g6-27",
@@ -249,7 +1019,8 @@ const lessons = [
   "title": "Practical task",
   "unit": "1.5 Python programming",
   "date": "2026-12-02",
-  "term": 2
+  "term": 2,
+  "obj": "7P.01–05"
  },
  {
   "id": "g6-28",
@@ -259,6 +1030,7 @@ const lessons = [
   "unit": "1.5 Python programming",
   "date": "2026-12-04",
   "term": 2,
+  "obj": "7P.01–05",
   "kind": "exam"
  },
  {
@@ -285,8 +1057,8 @@ const lessons = [
   "id": "g6-31",
   "grade": 6,
   "no": 31,
-  "title": "II улирлын шалгалт (эхний 10 мин сэргээлт)",
-  "unit": "",
+  "title": "II улирлын шалгалт",
+  "unit": "1.4–1.6",
   "date": "2026-12-16",
   "term": 2,
   "kind": "exam"
@@ -295,51 +1067,50 @@ const lessons = [
   "id": "g6-32",
   "grade": 6,
   "no": 32,
-  "title": "Нөөц цаг — шалгалтын үр дүн задлах / 1.7 micro:bit-ийн эхлэл",
-  "unit": "1.7 Physical computing",
+  "title": "Нөөц цаг — үр дүн задлах",
+  "unit": "",
   "date": "2026-12-18",
-  "term": 2,
-  "obj": "7P.11"
+  "term": 2
  },
  {
   "id": "g6-33",
   "grade": 6,
   "no": 33,
-  "title": "micro:bit basics — outputs and inputs",
+  "title": "micro:bit — outputs and inputs",
   "unit": "1.7 Physical computing",
   "date": "2027-01-20",
   "term": 3,
-  "pages": "p. 111–121",
+  "pages": "p. 111–120",
   "obj": "7P.11"
  },
  {
   "id": "g6-34",
   "grade": 6,
   "no": 34,
-  "title": "Variables, selection and loops on the micro:bit",
+  "title": "micro:bit — variables and selection",
   "unit": "1.7 Physical computing",
   "date": "2027-01-22",
   "term": 3,
-  "pages": "p. 121–133",
+  "pages": "p. 121–128",
   "obj": "7P.11"
  },
  {
   "id": "g6-35",
   "grade": 6,
   "no": 35,
-  "title": "Multiple inputs and outputs — practical",
+  "title": "micro:bit — loops, timer, multiple inputs",
   "unit": "1.7 Physical computing",
   "date": "2027-01-27",
   "term": 3,
-  "pages": "p. 137–141",
+  "pages": "p. 129–141",
   "obj": "7P.11"
  },
  {
   "id": "g6-36",
   "grade": 6,
   "no": 36,
-  "title": "Conditional formatting — conditions and rules",
-  "unit": "2.1 Spreadsheets",
+  "title": "Conditions and rules — Highlight Cells Rules",
+  "unit": "2.1 Conditional formatting",
   "date": "2027-01-29",
   "term": 3,
   "pages": "p. 147–154",
@@ -349,172 +1120,175 @@ const lessons = [
   "id": "g6-37",
   "grade": 6,
   "no": 37,
-  "title": "Formatting from another cell · editing rules",
-  "unit": "2.1 Spreadsheets",
+  "title": "Equal To, Custom Format and Manage Rules",
+  "unit": "2.1 Conditional formatting",
   "date": "2027-02-03",
   "term": 3,
-  "pages": "p. 155–158",
+  "pages": "p. 155–156",
   "obj": "7MD.03"
  },
  {
   "id": "g6-38",
   "grade": 6,
   "no": 38,
-  "title": "Models and spreadsheet models",
-  "unit": "2.2 Modelling",
+  "title": "Formatting from another cell — practical",
+  "unit": "2.1 Conditional formatting",
   "date": "2027-02-05",
   "term": 3,
-  "pages": "p. 159–162",
-  "obj": "7MD.01"
+  "pages": "p. 157–158",
+  "obj": "7MD.03"
  },
  {
   "id": "g6-39",
   "grade": 6,
   "no": 39,
-  "title": "Bike loan model — formulas and functions",
+  "title": "Model systems and spreadsheet models",
   "unit": "2.2 Modelling",
   "date": "2027-02-10",
   "term": 3,
-  "pages": "p. 163–169",
+  "pages": "p. 159–163",
   "obj": "7MD.01"
  },
  {
   "id": "g6-40",
   "grade": 6,
   "no": 40,
-  "title": "Simulators — health, manufacturing, retail",
+  "title": "Formulas and functions — practical",
   "unit": "2.2 Modelling",
   "date": "2027-02-12",
   "term": 3,
-  "pages": "p. 169–175",
-  "obj": "7MD.07"
+  "pages": "p. 166–168",
+  "obj": "7MD.01"
  },
  {
   "id": "g6-41",
   "grade": 6,
   "no": 41,
-  "title": "Tables, fields, records and primary keys",
-  "unit": "2.3 Databases",
+  "title": "Simulators — health, manufacturing, retail",
+  "unit": "2.2 Modelling",
   "date": "2027-02-17",
   "term": 3,
-  "pages": "p. 176–180",
-  "obj": "7MD.04"
+  "pages": "p. 169–175",
+  "obj": "7MD.01 · 7MD.07"
  },
  {
   "id": "g6-42",
   "grade": 6,
   "no": 42,
-  "title": "Setting a primary key (Access)",
+  "title": "Tables, fields, records and primary keys",
   "unit": "2.3 Databases",
   "date": "2027-02-19",
   "term": 3,
-  "pages": "p. 181–182",
-  "obj": "7MD.05"
+  "pages": "p. 176–180",
+  "obj": "7MD.04"
  },
  {
   "id": "g6-43",
   "grade": 6,
   "no": 43,
-  "title": "Queries — one criterion",
+  "title": "Setting the primary key (Access)",
   "unit": "2.3 Databases",
   "date": "2027-02-24",
   "term": 3,
-  "pages": "p. 182–185",
-  "obj": "7MD.06"
+  "pages": "p. 181–182",
+  "obj": "7MD.05"
  },
  {
   "id": "g6-44",
   "grade": 6,
   "no": 44,
-  "title": "Queries — < > <= >= and text searches",
+  "title": "Creating a query — one criterion",
   "unit": "2.3 Databases",
   "date": "2027-02-26",
   "term": 3,
-  "pages": "p. 186–188",
+  "pages": "p. 182–186",
   "obj": "7MD.06"
  },
  {
   "id": "g6-45",
   "grade": 6,
   "no": 45,
-  "title": "Class database — practical",
+  "title": "Queries — < > <= >= and searching with letters",
   "unit": "2.3 Databases",
   "date": "2027-03-03",
   "term": 3,
-  "pages": "p. 189",
-  "obj": "7MD.04–06"
+  "pages": "p. 187–189",
+  "obj": "7MD.06"
  },
  {
   "id": "g6-46",
   "grade": 6,
   "no": 46,
-  "title": "Evaluating and improving a data capture form",
-  "unit": "2.4 Data capture forms",
+  "title": "Class database — practical",
+  "unit": "2.3 Databases",
   "date": "2027-03-05",
   "term": 3,
-  "pages": "p. 191–198",
-  "obj": "7MD.02"
+  "pages": "p. 189–190",
+  "obj": "7MD.04–06"
  },
  {
   "id": "g6-47",
   "grade": 6,
   "no": 47,
-  "title": "Tennis club project — tasks 1 and 2",
-  "unit": "Unit 2 project",
+  "title": "What makes a good data capture form",
+  "unit": "2.4 Data capture forms",
   "date": "2027-03-10",
   "term": 3,
-  "pages": "p. 199–200",
-  "obj": "7MD.03 · 7MD.01"
+  "pages": "p. 191–195",
+  "obj": "7MD.02"
  },
  {
   "id": "g6-48",
   "grade": 6,
   "no": 48,
-  "title": "Tennis club project — task 3 and presentation",
-  "unit": "Unit 2 project",
+  "title": "Improving a form — practical",
+  "unit": "2.4 Data capture forms",
   "date": "2027-03-12",
   "term": 3,
-  "pages": "p. 200",
-  "obj": "7MD.06"
+  "pages": "p. 196–198",
+  "obj": "7MD.02"
  },
  {
   "id": "g6-49",
   "grade": 6,
   "no": 49,
-  "title": "Check your progress 2 — бататгал",
-  "unit": "Unit 2",
+  "title": "Tennis club project — tasks 1 and 2",
+  "unit": "Unit 2 project",
   "date": "2027-03-17",
   "term": 3,
-  "pages": "p. 201–202"
+  "pages": "p. 199–200",
+  "obj": "7MD.03 · 7MD.01"
  },
  {
   "id": "g6-50",
   "grade": 6,
   "no": 50,
-  "title": "Шалгалтын бэлтгэл — бататгал",
-  "unit": "Unit 2",
+  "title": "Tennis club project — task 3 and presentation",
+  "unit": "Unit 2 project",
   "date": "2027-03-19",
   "term": 3,
-  "pages": "p. 146–202"
+  "pages": "p. 200",
+  "obj": "7MD.05 · 7MD.06"
  },
  {
   "id": "g6-51",
   "grade": 6,
   "no": 51,
-  "title": "III улирлын шалгалт",
-  "unit": "1.7 · Unit 2",
+  "title": "Шалгалтын бэлтгэл — Check your progress 2",
+  "unit": "Unit 2",
   "date": "2027-03-24",
   "term": 3,
-  "kind": "exam"
+  "pages": "p. 201–202"
  },
  {
   "id": "g6-52",
   "grade": 6,
   "no": 52,
-  "title": "Нөөц цаг — дүн задлах",
-  "unit": "",
+  "title": "III улирлын шалгалт",
+  "unit": "1.7 · Unit 2",
   "date": "2027-03-26",
-  "term": 3
+  "term": 3,
+  "kind": "exam"
  },
  {
   "id": "g6-53",
@@ -542,7 +1316,7 @@ const lessons = [
   "id": "g6-55",
   "grade": 6,
   "no": 55,
-  "title": "Wi-Fi — radio waves, WAP, WNIC, 2.4 and 5 GHz",
+  "title": "Wi-fi — radio waves, WAP, WNIC, 2.4 and 5 GHz",
   "unit": "3.2 Wireless communication",
   "date": "2027-04-07",
   "term": 4,
@@ -597,7 +1371,7 @@ const lessons = [
   "id": "g6-60",
   "grade": 6,
   "no": 60,
-  "title": "Application software and system software",
+  "title": "Application and system software",
   "unit": "4.2 Types of software",
   "date": "2027-04-23",
   "term": 4,
@@ -634,58 +1408,58 @@ const lessons = [
   "unit": "4.3 Data representation",
   "date": "2027-05-05",
   "term": 4,
-  "pages": "p. 254–261",
-  "obj": "7CS.03 · 9CS.05"
+  "pages": "p. 254–262",
+  "obj": "7CS.03 · 7CS.04"
  },
  {
   "id": "g6-64",
   "grade": 6,
   "no": 64,
-  "title": "NOT, OR, AND and truth tables",
+  "title": "Logic gates — NOT, OR, AND",
   "unit": "4.4 Logic gates",
   "date": "2027-05-07",
   "term": 4,
-  "pages": "p. 262–269",
-  "obj": "7CS.05 · 8CS.06"
+  "pages": "p. 263–270",
+  "obj": "7CS.05 · 7CS.06"
  },
  {
   "id": "g6-65",
   "grade": 6,
   "no": 65,
-  "title": "The role of logic gates in circuits",
+  "title": "Truth tables — бататгал",
   "unit": "4.4 Logic gates",
   "date": "2027-05-12",
   "term": 4,
-  "pages": "p. 269–270",
+  "pages": "p. 263–270, 284",
   "obj": "7CS.06"
  },
  {
   "id": "g6-66",
   "grade": 6,
   "no": 66,
-  "title": "Artificial intelligence — image recognition, games",
+  "title": "AI — image recognition and games",
   "unit": "4.5 Automation and AI",
   "date": "2027-05-14",
   "term": 4,
-  "pages": "p. 271–280",
+  "pages": "p. 272–281",
   "obj": "7CS.07 · 7CS.09"
  },
  {
   "id": "g6-67",
   "grade": 6,
   "no": 67,
-  "title": "Automation — health, manufacturing, retail",
+  "title": "Automation — manufacturing, health, retail",
   "unit": "4.5 Automation and AI",
   "date": "2027-05-19",
   "term": 4,
-  "pages": "p. 273–277",
+  "pages": "p. 274–278",
   "obj": "7CS.08"
  },
  {
   "id": "g6-68",
   "grade": 6,
   "no": 68,
-  "title": "Жилийн эцсийн давталт 1 — Unit 1 ба Unit 2",
+  "title": "Шалгалтын бэлтгэл 1 — Unit 1 ба Unit 2",
   "unit": "Revision",
   "date": "2027-05-21",
   "term": 4,
@@ -695,17 +1469,17 @@ const lessons = [
   "id": "g6-69",
   "grade": 6,
   "no": 69,
-  "title": "Жилийн эцсийн давталт 2 — Unit 3 ба Unit 4",
+  "title": "Шалгалтын бэлтгэл 2 — Unit 3 ба Unit 4",
   "unit": "Revision",
   "date": "2027-05-26",
   "term": 4,
-  "pages": "p. 235, 283"
+  "pages": "p. 235, 283–284"
  },
  {
   "id": "g6-70",
   "grade": 6,
   "no": 70,
-  "title": "Жилийн эцсийн хөндлөнгийн шалгалт",
+  "title": "Жилийн эцсийн ба хөндлөнгийн шалгалт",
   "unit": "Stage 7",
   "date": "2027-05-28",
   "term": 4,
@@ -719,166 +1493,200 @@ const lessons = [
   "unit": "1.1 Pseudocode",
   "date": "2026-09-02",
   "term": 1,
+  "pages": "p. 10–27",
+  "obj": "8CT.01 · 8CT.03",
   "draft": true
  },
  {
   "id": "g7-2",
   "grade": 7,
   "no": 2,
-  "title": "Pseudocode — practice",
+  "title": "Pseudocode — features and conventions",
   "unit": "1.1 Pseudocode",
   "date": "2026-09-04",
   "term": 1,
+  "pages": "p. 10–27",
+  "obj": "8CT.01 · 8CT.03",
   "draft": true
  },
  {
   "id": "g7-3",
   "grade": 7,
   "no": 3,
-  "title": "Pseudocode — practical task",
+  "title": "Pseudocode — practice",
   "unit": "1.1 Pseudocode",
   "date": "2026-09-09",
   "term": 1,
+  "pages": "p. 10–27",
+  "obj": "8CT.01 · 8CT.03",
   "draft": true
  },
  {
   "id": "g7-4",
   "grade": 7,
   "no": 4,
-  "title": "Selection — IF and ELSE",
-  "unit": "1.2 Selection in pseudocode",
+  "title": "Pseudocode — practical task",
+  "unit": "1.1 Pseudocode",
   "date": "2026-09-11",
   "term": 1,
+  "pages": "p. 10–27",
+  "obj": "8CT.01 · 8CT.03",
   "draft": true
  },
  {
   "id": "g7-5",
   "grade": 7,
   "no": 5,
-  "title": "AND, OR, NOT",
+  "title": "Selection — IF and ELSE",
   "unit": "1.2 Selection in pseudocode",
   "date": "2026-09-16",
   "term": 1,
+  "pages": "p. 28–59",
+  "obj": "8CT.02 · 8CT.06 · 8CT.09",
   "draft": true
  },
  {
   "id": "g7-6",
   "grade": 7,
   "no": 6,
-  "title": "Selection — practice",
+  "title": "AND, OR, NOT",
   "unit": "1.2 Selection in pseudocode",
   "date": "2026-09-18",
   "term": 1,
+  "pages": "p. 28–59",
+  "obj": "8CT.02 · 8CT.06 · 8CT.09",
   "draft": true
  },
  {
   "id": "g7-7",
   "grade": 7,
   "no": 7,
-  "title": "Linear search",
-  "unit": "1.3 Searching algorithms",
+  "title": "Constants",
+  "unit": "1.2 Selection in pseudocode",
   "date": "2026-09-23",
   "term": 1,
+  "pages": "p. 28–59",
+  "obj": "8CT.02 · 8CT.06 · 8CT.09",
   "draft": true
  },
  {
   "id": "g7-8",
   "grade": 7,
   "no": 8,
-  "title": "Linear search — practice",
-  "unit": "1.3 Searching algorithms",
+  "title": "Selection — practice",
+  "unit": "1.2 Selection in pseudocode",
   "date": "2026-09-25",
   "term": 1,
+  "pages": "p. 28–59",
+  "obj": "8CT.02 · 8CT.06 · 8CT.09",
   "draft": true
  },
  {
   "id": "g7-9",
   "grade": 7,
   "no": 9,
-  "title": "if / elif / else in Python",
-  "unit": "1.4 Conditional statements",
+  "title": "Selection — practical task",
+  "unit": "1.2 Selection in pseudocode",
   "date": "2026-09-30",
   "term": 1,
+  "pages": "p. 28–59",
+  "obj": "8CT.02 · 8CT.06 · 8CT.09",
   "draft": true
  },
  {
   "id": "g7-10",
   "grade": 7,
   "no": 10,
-  "title": "Conditional statements — practice",
-  "unit": "1.4 Conditional statements",
+  "title": "Linear search",
+  "unit": "1.3 Searching algorithms",
   "date": "2026-10-02",
   "term": 1,
+  "pages": "p. 60–70",
+  "obj": "8CT.04 · 8CT.05",
   "draft": true
  },
  {
   "id": "g7-11",
   "grade": 7,
   "no": 11,
-  "title": "Conditional statements — practical task",
-  "unit": "1.4 Conditional statements",
+  "title": "Linear search — practice",
+  "unit": "1.3 Searching algorithms",
   "date": "2026-10-07",
   "term": 1,
+  "pages": "p. 60–70",
+  "obj": "8CT.04 · 8CT.05",
   "draft": true
  },
  {
   "id": "g7-12",
   "grade": 7,
   "no": 12,
-  "title": "Conditional statements — бататгал",
+  "title": "if / elif / else in Python",
   "unit": "1.4 Conditional statements",
   "date": "2026-10-09",
   "term": 1,
+  "pages": "p. 71–106",
+  "obj": "8P.04 · 8P.06 · 8CT.07",
   "draft": true
  },
  {
   "id": "g7-13",
   "grade": 7,
   "no": 13,
-  "title": "Integer, real, string, Boolean",
-  "unit": "1.5 Data in text-based programs",
+  "title": "Conditional statements — practice",
+  "unit": "1.4 Conditional statements",
   "date": "2026-10-14",
   "term": 1,
+  "pages": "p. 71–106",
+  "obj": "8P.04 · 8P.06 · 8CT.07",
   "draft": true
  },
  {
   "id": "g7-14",
   "grade": 7,
   "no": 14,
-  "title": "Converting data — int(), str()",
-  "unit": "1.5 Data in text-based programs",
+  "title": "Conditional statements — practical task",
+  "unit": "1.4 Conditional statements",
   "date": "2026-10-16",
   "term": 1,
+  "pages": "p. 71–106",
+  "obj": "8P.04 · 8P.06 · 8CT.07",
   "draft": true
  },
  {
   "id": "g7-15",
   "grade": 7,
   "no": 15,
-  "title": "Data in programs — practice",
-  "unit": "1.5 Data in text-based programs",
+  "title": "Conditional statements — бататгал",
+  "unit": "1.4 Conditional statements",
   "date": "2026-10-21",
   "term": 1,
+  "pages": "p. 71–106",
+  "obj": "8P.04 · 8P.06 · 8CT.07",
   "draft": true
  },
  {
   "id": "g7-16",
   "grade": 7,
   "no": 16,
-  "title": "Data in programs — practical task",
+  "title": "Integer, real, string and Boolean",
   "unit": "1.5 Data in text-based programs",
   "date": "2026-10-23",
   "term": 1,
+  "pages": "p. 107–125",
+  "obj": "8P.02 · 8P.05",
   "draft": true
  },
  {
   "id": "g7-17",
   "grade": 7,
   "no": 17,
-  "title": "Unit 1.1–1.5 давтлага",
-  "unit": "",
+  "title": "Converting data — int(), str()",
+  "unit": "1.5 Data in text-based programs",
   "date": "2026-10-28",
   "term": 1,
+  "pages": "p. 107–125",
+  "obj": "8P.02 · 8P.05",
   "draft": true
  },
  {
@@ -886,82 +1694,116 @@ const lessons = [
   "grade": 7,
   "no": 18,
   "title": "I улирлын шалгалт",
-  "unit": "",
+  "unit": "1.1–1.5",
   "date": "2026-10-30",
   "term": 1,
   "kind": "exam"
  },
  {
+  "id": "g7-x13",
+  "grade": 7,
+  "no": null,
+  "title": "Practical task: The compass program (elif)",
+  "unit": "1.4 Conditional statements · Programming task 1.12",
+  "date": null,
+  "term": 1
+ },
+ {
+  "id": "g7-x14",
+  "grade": 7,
+  "no": null,
+  "title": "Practical task: Moving a character (elif)",
+  "unit": "1.4 Conditional statements · Programming task 1.13",
+  "date": null,
+  "term": 1
+ },
+ {
   "id": "g7-19",
   "grade": 7,
   "no": 19,
-  "title": "Sub-routines",
-  "unit": "1.6 Sub-routines",
+  "title": "Sub-routines 1",
+  "unit": "1.6 Library programs",
   "date": "2026-11-11",
-  "term": 2
+  "term": 2,
+  "pages": "p. 126–150",
+  "obj": "8P.01 · 8P.03"
  },
  {
   "id": "g7-20",
   "grade": 7,
   "no": 20,
-  "title": "Library programs",
-  "unit": "1.6 Sub-routines",
+  "title": "Sub-routines 2",
+  "unit": "1.6 Library programs",
   "date": "2026-11-13",
-  "term": 2
+  "term": 2,
+  "pages": "p. 126–150",
+  "obj": "8P.01 · 8P.03"
  },
  {
   "id": "g7-21",
   "grade": 7,
   "no": 21,
-  "title": "Practical task",
-  "unit": "1.6 Sub-routines",
+  "title": "Practical task — sub-routines",
+  "unit": "1.6 Library programs",
   "date": "2026-11-18",
-  "term": 2
+  "term": 2,
+  "pages": "p. 126–150",
+  "obj": "8P.03"
  },
  {
   "id": "g7-22",
   "grade": 7,
   "no": 22,
   "title": "Decomposition",
-  "unit": "1.7 Decomposition",
+  "unit": "1.7 Software development",
   "date": "2026-11-20",
-  "term": 2
+  "term": 2,
+  "pages": "p. 151–157",
+  "obj": "8CT.08"
  },
  {
   "id": "g7-23",
   "grade": 7,
   "no": 23,
-  "title": "Development and testing",
-  "unit": "Development and testing",
+  "title": "Development and testing 1",
+  "unit": "1.7 Software development",
   "date": "2026-11-25",
-  "term": 2
+  "term": 2,
+  "pages": "p. 158–173",
+  "obj": "8P.07 · 8P.08"
  },
  {
   "id": "g7-24",
   "grade": 7,
   "no": 24,
-  "title": "Development and testing (үргэлжлэл)",
-  "unit": "Development and testing",
+  "title": "Development and testing 2",
+  "unit": "1.7 Software development",
   "date": "2026-11-27",
-  "term": 2
+  "term": 2,
+  "pages": "p. 158–173",
+  "obj": "8P.09 · 8P.10"
  },
  {
   "id": "g7-25",
   "grade": 7,
   "no": 25,
-  "title": "Physical computing",
+  "title": "Physical computing 1",
   "unit": "1.8 Physical computing",
   "date": "2026-12-02",
-  "term": 2
+  "term": 2,
+  "pages": "p. 174–197",
+  "obj": "8P.11"
  },
  {
   "id": "g7-26",
   "grade": 7,
   "no": 26,
-  "title": "Physical computing (үргэлжлэл)",
+  "title": "Physical computing 2",
   "unit": "1.8 Physical computing",
   "date": "2026-12-04",
-  "term": 2
+  "term": 2,
+  "pages": "p. 174–197",
+  "obj": "8P.11"
  },
  {
   "id": "g7-27",
@@ -970,7 +1812,9 @@ const lessons = [
   "title": "Two devices — radio",
   "unit": "1.8 Physical computing",
   "date": "2026-12-09",
-  "term": 2
+  "term": 2,
+  "pages": "p. 174–197",
+  "obj": "8P.11"
  },
  {
   "id": "g7-28",
@@ -979,7 +1823,8 @@ const lessons = [
   "title": "Catch up and review — Unit 1 давтлага",
   "unit": "Unit 1",
   "date": "2026-12-11",
-  "term": 2
+  "term": 2,
+  "pages": "p. 195–197"
  },
  {
   "id": "g7-29",
@@ -989,14 +1834,14 @@ const lessons = [
   "unit": "Unit 1",
   "date": "2026-12-16",
   "term": 2,
-  "pages": "ГД: 7term2_revision_worksheet"
+  "obj": "8P.07–8P.10"
  },
  {
   "id": "g7-30",
   "grade": 7,
   "no": 30,
   "title": "II улирлын шалгалт",
-  "unit": "",
+  "unit": "1.6–1.8",
   "date": "2026-12-18",
   "term": 2,
   "kind": "exam"
@@ -1022,28 +1867,10 @@ const lessons = [
   "kind": "self"
  },
  {
-  "id": "g7-x13",
-  "grade": 7,
-  "no": null,
-  "title": "Practical task: The compass program (elif)",
-  "unit": "1.4 Conditional statements · Programming task 1.12",
-  "date": null,
-  "term": 1
- },
- {
-  "id": "g7-x14",
-  "grade": 7,
-  "no": null,
-  "title": "Practical task: Moving a character (elif)",
-  "unit": "1.4 Conditional statements · Programming task 1.13",
-  "date": null,
-  "term": 1
- },
- {
   "id": "g7-33",
   "grade": 7,
   "no": 33,
-  "title": "Simulators — purpose, key features and data",
+  "title": "Models and simulators",
   "unit": "2.1 Modelling",
   "date": "2027-01-20",
   "term": 3,
@@ -1054,56 +1881,56 @@ const lessons = [
   "id": "g7-34",
   "grade": 7,
   "no": 34,
-  "title": "Spreadsheet models and what-if analysis",
+  "title": "Spreadsheet models",
   "unit": "2.1 Modelling",
   "date": "2027-01-22",
   "term": 3,
-  "pages": "p. 206–208",
+  "pages": "p. 206–207",
   "obj": "8MD.03"
  },
  {
   "id": "g7-35",
   "grade": 7,
   "no": 35,
-  "title": "The goal seek tool",
+  "title": "What-if analysis",
   "unit": "2.1 Modelling",
   "date": "2027-01-27",
   "term": 3,
-  "pages": "p. 209–212",
+  "pages": "p. 207–208",
   "obj": "8MD.03"
  },
  {
   "id": "g7-36",
   "grade": 7,
   "no": 36,
-  "title": "Data collection — useful and missing data",
-  "unit": "2.2 Data and databases",
+  "title": "The goal seek tool",
+  "unit": "2.1 Modelling",
   "date": "2027-01-29",
   "term": 3,
-  "pages": "p. 214–217",
-  "obj": "8MD.07 · 8MD.04"
+  "pages": "p. 209–212",
+  "obj": "8MD.03"
  },
  {
   "id": "g7-37",
   "grade": 7,
   "no": 37,
-  "title": "Validation checks — presence, length, range",
+  "title": "Data collection",
   "unit": "2.2 Data and databases",
   "date": "2027-02-03",
   "term": 3,
-  "pages": "p. 217–221",
-  "obj": "8MD.05"
+  "pages": "p. 214–217",
+  "obj": "8MD.07 · 8MD.04"
  },
  {
   "id": "g7-38",
   "grade": 7,
   "no": 38,
-  "title": "Data collection form with validation",
+  "title": "Validation checks 1 — presence check",
   "unit": "2.2 Data and databases",
   "date": "2027-02-05",
   "term": 3,
-  "pages": "p. 222–224",
-  "obj": "8MD.02 · 8MD.05"
+  "pages": "p. 217–219",
+  "obj": "8MD.05"
  },
  {
   "id": "g7-t3-self",
@@ -1119,32 +1946,34 @@ const lessons = [
   "id": "g7-39",
   "grade": 7,
   "no": 39,
-  "title": "Evaluating a database",
+  "title": "Length and range checks",
   "unit": "2.2 Data and databases",
   "date": "2027-02-17",
   "term": 3,
-  "pages": "p. 225–228",
-  "obj": "8MD.06"
+  "pages": "p. 219–221",
+  "obj": "8MD.05"
  },
  {
   "id": "g7-40",
   "grade": 7,
   "no": 40,
-  "title": "Unit 2 practical task",
-  "unit": "Unit 2 project",
+  "title": "Data collection forms",
+  "unit": "2.2 Data and databases",
   "date": "2027-02-19",
   "term": 3,
-  "pages": "p. 229"
+  "pages": "p. 221–224",
+  "obj": "8MD.02"
  },
  {
   "id": "g7-41",
   "grade": 7,
   "no": 41,
-  "title": "Revision — pseudocode and selection",
-  "unit": "Revision",
+  "title": "Writing a help sheet — бататгал",
+  "unit": "2.2 Data and databases",
   "date": "2027-02-24",
   "term": 3,
-  "obj": "8CT.01–8CT.03 · 8P.04"
+  "pages": "p. 222–224",
+  "obj": "8MD.02"
  },
  {
   "id": "g7-t3-mid",
@@ -1160,47 +1989,51 @@ const lessons = [
   "id": "g7-42",
   "grade": 7,
   "no": 42,
-  "title": "Revision — searching and AND, OR, NOT",
-  "unit": "Revision",
+  "title": "Evaluating a database",
+  "unit": "2.2 Data and databases",
   "date": "2027-03-03",
   "term": 3,
-  "obj": "8CT.05 · 8CT.06 · 8P.06"
+  "pages": "p. 225–228",
+  "obj": "8MD.06"
  },
  {
   "id": "g7-43",
   "grade": 7,
   "no": 43,
-  "title": "Revision — data types and testing",
-  "unit": "Revision",
+  "title": "Games shop database — planning",
+  "unit": "2.2 Data and databases",
   "date": "2027-03-05",
   "term": 3,
-  "obj": "8P.02 · 8P.05 · 8P.08–8P.10"
+  "pages": "p. 226–228",
+  "obj": "8MD.07 · 8MD.05"
  },
  {
   "id": "g7-44",
   "grade": 7,
   "no": 44,
-  "title": "Revision — Unit 2 (Check your progress 2)",
-  "unit": "Revision",
+  "title": "Games shop database — building",
+  "unit": "2.2 Data and databases",
   "date": "2027-03-10",
   "term": 3,
-  "pages": "p. 230"
+  "pages": "p. 226–228",
+  "obj": "8MD.05 · 8MD.02"
  },
  {
   "id": "g7-45",
   "grade": 7,
   "no": 45,
-  "title": "Шалгалтын бэлтгэл",
+  "title": "Unit 2 revision",
   "unit": "Revision",
   "date": "2027-03-12",
-  "term": 3
+  "term": 3,
+  "pages": "p. 230"
  },
  {
   "id": "g7-t3exam",
   "grade": 7,
   "no": null,
   "title": "III улирлын шалгалт + дүн (2 цаг)",
-  "unit": "Unit 2 · Unit 1",
+  "unit": "Unit 2",
   "date": "2027-03-17",
   "term": 3,
   "kind": "exam"
@@ -1220,7 +2053,7 @@ const lessons = [
   "id": "g7-47",
   "grade": 7,
   "no": 47,
-  "title": "Copper, fibre optic, wired and wireless",
+  "title": "Cables and connections — copper, fibre, wired and wireless",
   "unit": "3.1 Types of network",
   "date": "2027-04-02",
   "term": 4,
@@ -1253,34 +2086,140 @@ const lessons = [
   "id": "g7-50",
   "grade": 7,
   "no": 50,
-  "title": "Primary memory — RAM and ROM",
-  "unit": "4.1 Computer architectures",
+  "title": "Unit 3 review — бататгал",
+  "unit": "Unit 3",
   "date": "2027-04-14",
   "term": 4,
-  "pages": "p. 256–261",
-  "obj": "8CS.07"
+  "pages": "p. 255"
  },
  {
   "id": "g7-51",
   "grade": 7,
   "no": 51,
-  "title": "Types of software — OS and utility software",
-  "unit": "4.2 Types of software",
+  "title": "Primary memory — RAM and ROM",
+  "unit": "4.1 Computer architectures",
   "date": "2027-04-16",
   "term": 4,
-  "pages": "p. 262–268",
-  "obj": "8CS.01 · 8CS.02"
+  "pages": "p. 256–261",
+  "obj": "8CS.07"
  },
  {
   "id": "g7-52",
   "grade": 7,
   "no": 52,
-  "title": "Converting denary and binary",
-  "unit": "4.3 Data representation",
+  "title": "Types of software — OS and utility",
+  "unit": "4.2 Types of software",
   "date": "2027-04-21",
+  "term": 4,
+  "pages": "p. 262–268",
+  "obj": "8CS.01 · 8CS.02"
+ },
+ {
+  "id": "g7-53",
+  "grade": 7,
+  "no": 53,
+  "title": "Binary and denary 1 — binary to denary",
+  "unit": "4.3 Data representation",
+  "date": "2027-04-23",
   "term": 4,
   "pages": "p. 269–273",
   "obj": "8CS.05"
+ },
+ {
+  "id": "g7-54",
+  "grade": 7,
+  "no": 54,
+  "title": "Denary to binary 2",
+  "unit": "4.3 Data representation",
+  "date": "2027-04-28",
+  "term": 4,
+  "pages": "p. 271–273",
+  "obj": "8CS.05"
+ },
+ {
+  "id": "g7-55",
+  "grade": 7,
+  "no": 55,
+  "title": "The ASCII character set",
+  "unit": "4.3 Data representation",
+  "date": "2027-04-30",
+  "term": 4,
+  "pages": "p. 273–275",
+  "obj": "8CS.03"
+ },
+ {
+  "id": "g7-56",
+  "grade": 7,
+  "no": 56,
+  "title": "Data compression",
+  "unit": "4.3 Data representation",
+  "date": "2027-05-05",
+  "term": 4,
+  "pages": "p. 275–277",
+  "obj": "8CS.04"
+ },
+ {
+  "id": "g7-57",
+  "grade": 7,
+  "no": 57,
+  "title": "Logic gates and truth tables",
+  "unit": "4.4 Logic gates and truth tables",
+  "date": "2027-05-07",
+  "term": 4,
+  "pages": "p. 278–282",
+  "obj": "8CS.06"
+ },
+ {
+  "id": "g7-58",
+  "grade": 7,
+  "no": 58,
+  "title": "Machine learning",
+  "unit": "4.5 Augmented reality and AI",
+  "date": "2027-05-12",
+  "term": 4,
+  "pages": "p. 283–287",
+  "obj": "8CS.08"
+ },
+ {
+  "id": "g7-59",
+  "grade": 7,
+  "no": 59,
+  "title": "Augmented reality and AI in robotics",
+  "unit": "4.5 Augmented reality and AI",
+  "date": "2027-05-14",
+  "term": 4,
+  "pages": "p. 288–297",
+  "obj": "8CS.09 · 8CS.10"
+ },
+ {
+  "id": "g7-60",
+  "grade": 7,
+  "no": 60,
+  "title": "Бэлтгэл 1 — Unit 1",
+  "unit": "Revision",
+  "date": "2027-05-19",
+  "term": 4,
+  "pages": "p. 165–197"
+ },
+ {
+  "id": "g7-61",
+  "grade": 7,
+  "no": 61,
+  "title": "Бэлтгэл 2 — Unit 2, 3, 4",
+  "unit": "Revision",
+  "date": "2027-05-21",
+  "term": 4,
+  "pages": "p. 230, 255, 298–299"
+ },
+ {
+  "id": "g7-62",
+  "grade": 7,
+  "no": 62,
+  "title": "Бэлтгэл 3 — жишиг ажил ба алдааны задлан",
+  "unit": "Revision",
+  "date": "2027-05-26",
+  "term": 4,
+  "pages": "p. 128–299"
  },
  {
   "id": "g7-t4-mid",
@@ -1288,117 +2227,15 @@ const lessons = [
   "no": null,
   "title": "Хөндлөнгийн шалгалт",
   "unit": "",
-  "date": "2027-04-23",
+  "date": "2027-05-28",
   "term": 4,
   "kind": "exam"
- },
- {
-  "id": "g7-53",
-  "grade": 7,
-  "no": 53,
-  "title": "The ASCII character set",
-  "unit": "4.3 Data representation",
-  "date": "2027-04-28",
-  "term": 4,
-  "pages": "p. 274–275",
-  "obj": "8CS.03"
- },
- {
-  "id": "g7-54",
-  "grade": 7,
-  "no": 54,
-  "title": "Data compression",
-  "unit": "4.3 Data representation",
-  "date": "2027-04-30",
-  "term": 4,
-  "pages": "p. 276–278",
-  "obj": "8CS.04"
- },
- {
-  "id": "g7-55",
-  "grade": 7,
-  "no": 55,
-  "title": "Logic gates and truth tables",
-  "unit": "4.4 Logic gates",
-  "date": "2027-05-05",
-  "term": 4,
-  "pages": "p. 279–283",
-  "obj": "8CS.06"
- },
- {
-  "id": "g7-56",
-  "grade": 7,
-  "no": 56,
-  "title": "Machine learning",
-  "unit": "4.5 Augmented reality and AI",
-  "date": "2027-05-07",
-  "term": 4,
-  "pages": "p. 284–288",
-  "obj": "8CS.08"
- },
- {
-  "id": "g7-57",
-  "grade": 7,
-  "no": 57,
-  "title": "Augmented reality and AI in robotics",
-  "unit": "4.5 Augmented reality and AI",
-  "date": "2027-05-12",
-  "term": 4,
-  "pages": "p. 289–298",
-  "obj": "8CS.09 · 8CS.10"
- },
- {
-  "id": "g7-58",
-  "grade": 7,
-  "no": 58,
-  "title": "Revision — Unit 3 and Unit 4",
-  "unit": "Revision",
-  "date": "2027-05-14",
-  "term": 4,
-  "pages": "p. 255"
- },
- {
-  "id": "g7-59",
-  "grade": 7,
-  "no": 59,
-  "title": "Revision — Unit 1 programming (Python, data types)",
-  "unit": "Revision",
-  "date": "2027-05-19",
-  "term": 4
- },
- {
-  "id": "g7-60",
-  "grade": 7,
-  "no": 60,
-  "title": "Revision — Unit 1 algorithms (pseudocode, searching)",
-  "unit": "Revision",
-  "date": "2027-05-21",
-  "term": 4
- },
- {
-  "id": "g7-61",
-  "grade": 7,
-  "no": 61,
-  "title": "Revision — Unit 2",
-  "unit": "Revision",
-  "date": "2027-05-26",
-  "term": 4,
-  "pages": "p. 230"
- },
- {
-  "id": "g7-62",
-  "grade": 7,
-  "no": 62,
-  "title": "Жишиг шалгалт ба алдааны задлан",
-  "unit": "Revision",
-  "date": "2027-05-28",
-  "term": 4
  },
  {
   "id": "g7-t4exam",
   "grade": 7,
   "no": null,
-  "title": "Жилийн эцсийн хөндлөнгийн шалгалт + дүн (2 цаг)",
+  "title": "Жилийн эцсийн шалгалт + дүн (2 цаг)",
   "unit": "Stage 8",
   "date": "2027-06-02",
   "term": 4,
@@ -1408,175 +2245,197 @@ const lessons = [
   "id": "g8-1",
   "grade": 8,
   "no": 1,
-  "title": "Pseudocode structure",
+  "title": "Pseudocode — structure, INPUT and OUTPUT",
   "unit": "1.1 Pseudocode",
   "date": "2026-09-02",
   "term": 1,
-  "draft": true
+  "pages": "p. 11–24",
+  "obj": "9CT.01 · 9CT.03"
  },
  {
   "id": "g8-2",
   "grade": 8,
   "no": 2,
-  "title": "Pseudocode structure — practice",
+  "title": "Pseudocode — selection, IF … ELSE",
   "unit": "1.1 Pseudocode",
   "date": "2026-09-04",
   "term": 1,
-  "draft": true
+  "pages": "p. 11–24",
+  "obj": "9CT.01 · 9CT.03"
  },
  {
   "id": "g8-3",
   "grade": 8,
   "no": 3,
-  "title": "Selection and ELSEIF",
-  "unit": "1.1 Pseudocode",
+  "title": "Logic operators — AND, OR, NOT",
+  "unit": "1.2 Iteration",
   "date": "2026-09-09",
   "term": 1,
-  "draft": true
+  "pages": "p. 25–45",
+  "obj": "9CT.01 · 9CT.03"
  },
  {
   "id": "g8-4",
   "grade": 8,
   "no": 4,
-  "title": "Selection and ELSEIF — practice",
-  "unit": "1.1 Pseudocode",
+  "title": "Pseudocode revision",
+  "unit": "1.2 Iteration",
   "date": "2026-09-11",
   "term": 1,
-  "draft": true
+  "pages": "p. 25–45",
+  "obj": "9CT.01"
  },
  {
   "id": "g8-5",
   "grade": 8,
   "no": 5,
-  "title": "Logic operators",
-  "unit": "1.1 Pseudocode",
+  "title": "Iteration in flowcharts",
+  "unit": "1.2 Iteration",
   "date": "2026-09-16",
   "term": 1,
-  "draft": true
+  "pages": "p. 25–45",
+  "obj": "9CT.02 · 9CT.06"
  },
  {
   "id": "g8-6",
   "grade": 8,
   "no": 6,
-  "title": "Logic operators — practice",
-  "unit": "1.1 Pseudocode",
+  "title": "Loops in pseudocode",
+  "unit": "1.2 Iteration",
   "date": "2026-09-18",
   "term": 1,
-  "draft": true
+  "pages": "p. 25–45",
+  "obj": "9CT.02 · 9CT.06"
  },
  {
   "id": "g8-7",
   "grade": 8,
   "no": 7,
-  "title": "Count-controlled loops",
+  "title": "Iteration practice",
   "unit": "1.2 Iteration",
   "date": "2026-09-23",
   "term": 1,
-  "draft": true
+  "pages": "p. 25–45",
+  "obj": "9CT.06 · 9CT.07"
  },
  {
   "id": "g8-8",
   "grade": 8,
   "no": 8,
-  "title": "Count-controlled loops — practice",
+  "title": "Flowchart practice",
   "unit": "1.2 Iteration",
   "date": "2026-09-25",
   "term": 1,
-  "draft": true
+  "pages": "p. 25–45",
+  "obj": "9CT.03 · 9CT.09"
  },
  {
   "id": "g8-9",
   "grade": 8,
   "no": 9,
-  "title": "Count-controlled loops — practical task",
-  "unit": "1.2 Iteration",
+  "title": "Creating algorithms — selection",
+  "unit": "1.3 Creating algorithms",
   "date": "2026-09-30",
   "term": 1,
+  "pages": "p. 46–68",
+  "obj": "9CT.03 · 9CT.09",
   "draft": true
  },
  {
   "id": "g8-10",
   "grade": 8,
   "no": 10,
-  "title": "Count-controlled loops — бататгал",
-  "unit": "1.2 Iteration",
+  "title": "Creating algorithms — ELSEIF",
+  "unit": "1.3 Creating algorithms",
   "date": "2026-10-02",
   "term": 1,
+  "pages": "p. 46–68",
+  "obj": "9CT.03 · 9CT.09",
   "draft": true
  },
  {
   "id": "g8-11",
   "grade": 8,
   "no": 11,
-  "title": "Totals — accumulator",
+  "title": "Creating algorithms — running totals",
   "unit": "1.3 Creating algorithms",
   "date": "2026-10-07",
   "term": 1,
+  "pages": "p. 46–68",
+  "obj": "9CT.07 · 9CT.09",
   "draft": true
  },
  {
   "id": "g8-12",
   "grade": 8,
   "no": 12,
-  "title": "Totals — accumulator practice",
+  "title": "Extra practical task",
   "unit": "1.3 Creating algorithms",
   "date": "2026-10-09",
   "term": 1,
-  "draft": true
+  "pages": "p. 46–68",
+  "obj": "9CT.09"
  },
  {
   "id": "g8-13",
   "grade": 8,
   "no": 13,
-  "title": "Creating algorithms",
+  "title": "Using sub-routines",
   "unit": "1.3 Creating algorithms",
   "date": "2026-10-14",
   "term": 1,
-  "draft": true
+  "pages": "p. 69–74",
+  "obj": "9CT.04"
  },
  {
   "id": "g8-14",
   "grade": 8,
   "no": 14,
-  "title": "Creating algorithms — practice",
+  "title": "Нэгж шалгалт (Google Form)",
   "unit": "1.3 Creating algorithms",
   "date": "2026-10-16",
   "term": 1,
-  "draft": true
+  "kind": "exam"
  },
  {
   "id": "g8-15",
   "grade": 8,
   "no": 15,
-  "title": "IF…THEN…ELSE inside a sub-routine",
+  "title": "Sub-routine with IF … THEN … ELSE",
   "unit": "1.3 Creating algorithms",
   "date": "2026-10-21",
-  "term": 1
+  "term": 1,
+  "pages": "p. 69–77",
+  "obj": "9CT.04 · 9CT.09"
  },
  {
   "id": "g8-16",
   "grade": 8,
   "no": 16,
-  "title": "FOR loop inside a sub-routine",
+  "title": "Sub-routine with a FOR loop",
   "unit": "1.3 Creating algorithms",
   "date": "2026-10-23",
-  "term": 1
+  "term": 1,
+  "pages": "p. 69–77",
+  "obj": "9CT.04 · 9CT.06"
  },
  {
   "id": "g8-17",
   "grade": 8,
   "no": 17,
-  "title": "Predefined sub-routines · бататгал (Questions 1.4)",
+  "title": "Predefined sub-routines · бататгал",
   "unit": "1.3 Creating algorithms",
   "date": "2026-10-28",
-  "term": 1
+  "term": 1,
+  "pages": "p. 78–79",
+  "obj": "9CT.04"
  },
  {
   "id": "g8-18",
   "grade": 8,
   "no": 18,
   "title": "I улирлын шалгалт",
-  "unit": "",
+  "unit": "1.1–1.3",
   "date": "2026-10-30",
   "term": 1,
   "kind": "exam"
@@ -1588,17 +2447,20 @@ const lessons = [
   "title": "Pseudocode notation — NEXT count, ←, &",
   "unit": "1.3 Creating algorithms",
   "date": "2026-11-11",
-  "term": 2
+  "term": 2,
+  "pages": "p. 74–75",
+  "obj": "9CT.01"
  },
  {
   "id": "g8-20",
   "grade": 8,
   "no": 20,
-  "title": "Using sub-routines",
+  "title": "Using sub-routines — бататгал",
   "unit": "1.3 Creating algorithms",
   "date": "2026-11-13",
   "term": 2,
-  "pages": "PT 1.18, Questions 1.4"
+  "pages": "p. 76–79",
+  "obj": "9CT.04"
  },
  {
   "id": "g8-21",
@@ -1609,7 +2471,7 @@ const lessons = [
   "date": "2026-11-18",
   "term": 2,
   "pages": "p. 80–81",
-  "obj": "9CT.03 · 9CT.01"
+  "obj": "9CT.01 · 9CT.03"
  },
  {
   "id": "g8-22",
@@ -1626,23 +2488,23 @@ const lessons = [
   "id": "g8-23",
   "grade": 8,
   "no": 23,
-  "title": "FOR IN RANGE (type 1) — range(n)",
+  "title": "for … in range(n)",
   "unit": "1.4 Loops in text-based programming",
   "date": "2026-11-25",
   "term": 2,
   "pages": "p. 81–83",
-  "obj": "9CT.06 · 9CT.02"
+  "obj": "9CT.06 · 9P.03"
  },
  {
   "id": "g8-24",
   "grade": 8,
   "no": 24,
-  "title": "FOR IN RANGE (type 2) — range(start, end)",
+  "title": "for … in range(start, end)",
   "unit": "1.4 Loops in text-based programming",
   "date": "2026-11-27",
   "term": 2,
   "pages": "p. 84–85",
-  "obj": "9CT.06 · 9CT.02"
+  "obj": "9CT.06 · 9P.03"
  },
  {
   "id": "g8-25",
@@ -1653,16 +2515,17 @@ const lessons = [
   "date": "2026-12-02",
   "term": 2,
   "pages": "p. 85–86",
-  "obj": "9CT.06 · 9CT.09"
+  "obj": "9CT.06 · 9CT.09 · 9P.03"
  },
  {
   "id": "g8-26",
   "grade": 8,
   "no": 26,
-  "title": "Topic 1.4 revision + Unit test 1",
+  "title": "Давтлага + нэгж шалгалт",
   "unit": "1.4 Loops in text-based programming",
   "date": "2026-12-04",
   "term": 2,
+  "pages": "p. 87–88",
   "kind": "exam"
  },
  {
@@ -1674,7 +2537,7 @@ const lessons = [
   "date": "2026-12-09",
   "term": 2,
   "pages": "p. 89–93",
-  "obj": "9CT.03"
+  "obj": "9P.02"
  },
  {
   "id": "g8-28",
@@ -1685,7 +2548,7 @@ const lessons = [
   "date": "2026-12-11",
   "term": 2,
   "pages": "p. 94–97",
-  "obj": "9CT.03"
+  "obj": "9P.05"
  },
  {
   "id": "g8-29",
@@ -1703,7 +2566,7 @@ const lessons = [
   "grade": 8,
   "no": 30,
   "title": "II улирлын шалгалт",
-  "unit": "",
+  "unit": "1.3–1.5",
   "date": "2026-12-18",
   "term": 2,
   "kind": "exam"
@@ -1732,171 +2595,176 @@ const lessons = [
   "id": "g8-33",
   "grade": 8,
   "no": 33,
-  "title": "Arrays — list, [ ], index",
-  "unit": "Unit 1 Programming",
+  "title": "Arrays",
+  "unit": "1.5 Programming with data",
   "date": "2027-01-20",
   "term": 3,
-  "pages": "p. 105–111",
-  "obj": "9P.01 · 9P.04"
+  "pages": "p. 105–108",
+  "obj": "9P.01"
  },
  {
   "id": "g8-34",
   "grade": 8,
   "no": 34,
-  "title": "Looping through an array · .append()",
-  "unit": "Unit 1 Programming",
+  "title": "Creating a list",
+  "unit": "1.5 Programming with data",
   "date": "2027-01-22",
   "term": 3,
-  "pages": "p. 112–118",
-  "obj": "9P.04 · 9CT.09"
+  "pages": "p. 109–111",
+  "obj": "9P.04"
  },
  {
   "id": "g8-35",
   "grade": 8,
   "no": 35,
-  "title": "Searching and comparing algorithms — linear and binary",
-  "unit": "Unit 1 Programming",
+  "title": "Looping through an array",
+  "unit": "1.5 Programming with data",
   "date": "2027-01-27",
   "term": 3,
-  "pages": "p. 119–134",
-  "obj": "9CT.05 · 9CT.08"
+  "pages": "p. 112–118",
+  "obj": "9P.04 · 9CT.09"
  },
  {
   "id": "g8-36",
   "grade": 8,
   "no": 36,
-  "title": "Test data and test plans — normal, extreme, invalid",
-  "unit": "Unit 1 Programming",
+  "title": "Comparing algorithms",
+  "unit": "1.6 Comparing algorithms",
   "date": "2027-01-29",
   "term": 3,
-  "pages": "p. 135–146",
-  "obj": "9P.08 · 9P.09"
+  "pages": "p. 119–127",
+  "obj": "9CT.08"
  },
  {
   "id": "g8-37",
   "grade": 8,
   "no": 37,
-  "title": "Errors and trace tables — syntax, logic, runtime",
-  "unit": "Unit 1 Programming",
+  "title": "Binary search",
+  "unit": "1.7 Searching",
   "date": "2027-02-03",
   "term": 3,
-  "pages": "p. 147–154",
-  "obj": "9P.10 · 9P.11"
+  "pages": "p. 128–134",
+  "obj": "9CT.05"
  },
  {
   "id": "g8-38",
   "grade": 8,
   "no": 38,
-  "title": "Iterative development on a prototype",
-  "unit": "Unit 1 Programming",
+  "title": "Test data and test plans",
+  "unit": "1.8 Testing and errors",
   "date": "2027-02-05",
   "term": 3,
-  "pages": "p. 155–167",
-  "obj": "9P.06 · 9P.07 · 9P.12"
+  "pages": "p. 135–140",
+  "obj": "9P.08 · 9P.09"
  },
  {
   "id": "g8-39",
   "grade": 8,
   "no": 39,
-  "title": "Spreadsheets — the IF function",
-  "unit": "Unit 2 Managing data",
+  "title": "Types of error",
+  "unit": "1.8 Testing and errors",
   "date": "2027-02-10",
   "term": 3,
-  "obj": "9MD.02"
+  "pages": "p. 141–145",
+  "obj": "9P.10"
  },
  {
   "id": "g8-40",
   "grade": 8,
   "no": 40,
-  "title": "MIN, MAX and COUNT",
-  "unit": "Unit 2 Managing data",
+  "title": "Trace tables",
+  "unit": "1.8 Testing and errors",
   "date": "2027-02-12",
   "term": 3,
-  "obj": "9MD.02"
+  "pages": "p. 146–154",
+  "obj": "9P.11"
  },
  {
   "id": "g8-41",
   "grade": 8,
   "no": 41,
-  "title": "Creating a spreadsheet model",
-  "unit": "Unit 2 Managing data",
+  "title": "Physical computing",
+  "unit": "1.9 Physical computing",
   "date": "2027-02-17",
   "term": 3,
-  "obj": "9MD.03"
+  "pages": "p. 155–167",
+  "obj": "9P.06 · 9P.07 · 9P.12"
  },
  {
   "id": "g8-42",
   "grade": 8,
   "no": 42,
-  "title": "Spreadsheet model — practical",
-  "unit": "Unit 2 Managing data",
+  "title": "Models of real life",
+  "unit": "2.1 Spreadsheets and models",
   "date": "2027-02-19",
   "term": 3,
-  "obj": "9MD.03"
+  "pages": "p. 168–174",
+  "obj": "9MD.01 · 9MD.04"
  },
  {
   "id": "g8-43",
   "grade": 8,
   "no": 43,
-  "title": "Evaluating models and existing spreadsheets",
-  "unit": "Unit 2 Managing data",
+  "title": "The IF function",
+  "unit": "2.1 Spreadsheets and models",
   "date": "2027-02-24",
   "term": 3,
-  "pages": "p. 209–216",
-  "obj": "9MD.01 · 9MD.04"
+  "pages": "p. 175–182",
+  "obj": "9MD.02"
  },
  {
   "id": "g8-44",
   "grade": 8,
   "no": 44,
-  "title": "Relational databases — two linked tables",
-  "unit": "Unit 2 Managing data",
+  "title": "Cell ranges and functions",
+  "unit": "2.1 Spreadsheets and models",
   "date": "2027-02-26",
   "term": 3,
-  "pages": "p. 217–230",
-  "obj": "9MD.05"
+  "pages": "p. 183–197",
+  "obj": "9MD.02"
  },
  {
   "id": "g8-45",
   "grade": 8,
   "no": 45,
-  "title": "Building a relational database — practical",
-  "unit": "Unit 2 Managing data",
+  "title": "Creating a spreadsheet model",
+  "unit": "2.2 Spreadsheet models",
   "date": "2027-03-03",
   "term": 3,
-  "pages": "p. 231–240",
-  "obj": "9MD.05"
+  "pages": "p. 198–209",
+  "obj": "9MD.03"
  },
  {
   "id": "g8-46",
   "grade": 8,
   "no": 46,
-  "title": "Complex searches — two or more criteria",
-  "unit": "Unit 2 Managing data",
+  "title": "Relational databases",
+  "unit": "2.3 Databases",
   "date": "2027-03-05",
   "term": 3,
-  "pages": "p. 241–250",
-  "obj": "9MD.06"
+  "pages": "p. 217–222",
+  "obj": "9MD.05"
  },
  {
   "id": "g8-47",
   "grade": 8,
   "no": 47,
-  "title": "Complex searches — practical · Big Data",
-  "unit": "Unit 2 Managing data",
+  "title": "Building a database in Access",
+  "unit": "2.3 Databases",
   "date": "2027-03-10",
   "term": 3,
-  "pages": "p. 251–256",
-  "obj": "9MD.07 · 9MD.08"
+  "pages": "p. 223–233",
+  "obj": "9MD.05"
  },
  {
-  "id": "g8-48",
+  "id": "g8-t3-rev",
   "grade": 8,
-  "no": 48,
-  "title": "Unit 1–2 давтлага · шалгалтын бэлтгэл",
+  "no": null,
+  "title": "Давтлага · Check your progress 2",
   "unit": "Revision",
   "date": "2027-03-12",
-  "term": 3
+  "term": 3,
+  "pages": "p. 251–256"
  },
  {
   "id": "g8-t3exam",
@@ -1909,180 +2777,201 @@ const lessons = [
   "kind": "exam"
  },
  {
+  "id": "g8-48",
+  "grade": 8,
+  "no": 48,
+  "title": "Complex searches · Big Data",
+  "unit": "2.3 Databases",
+  "date": "2027-03-31",
+  "term": 4,
+  "pages": "p. 234–250",
+  "obj": "9MD.06 · 9MD.07 · 9MD.08"
+ },
+ {
   "id": "g8-49",
   "grade": 8,
   "no": 49,
-  "title": "Network topologies and scalability — bus, ring, star",
-  "unit": "Unit 3 Networks",
-  "date": "2027-03-31",
+  "title": "Network topologies",
+  "unit": "3.1 Network topologies",
+  "date": "2027-04-02",
   "term": 4,
-  "obj": "9DC.01 · 9DC.03"
+  "pages": "p. 257–272",
+  "obj": "9DC.01"
  },
  {
   "id": "g8-50",
   "grade": 8,
   "no": 50,
-  "title": "Protocols and network security — TCP/IP, HTTP",
-  "unit": "Unit 3 Networks",
-  "date": "2027-04-02",
+  "title": "Protocols and handshaking",
+  "unit": "3.2 Protocols",
+  "date": "2027-04-07",
   "term": 4,
-  "obj": "9DC.02 · 9DC.05"
+  "pages": "p. 273–277",
+  "obj": "9DC.02"
  },
  {
   "id": "g8-51",
   "grade": 8,
   "no": 51,
-  "title": "Parity bits — parity grids",
-  "unit": "Unit 3 Networks",
-  "date": "2027-04-07",
+  "title": "HTTP and network design",
+  "unit": "3.2 Protocols",
+  "date": "2027-04-09",
   "term": 4,
-  "obj": "9DC.04"
+  "pages": "p. 277–282",
+  "obj": "9DC.02 · 9DC.03"
  },
  {
   "id": "g8-52",
   "grade": 8,
   "no": 52,
-  "title": "Improving the design of digital devices",
-  "unit": "Unit 4 Computer systems",
-  "date": "2027-04-09",
+  "title": "Parity checks",
+  "unit": "3.3 Network security",
+  "date": "2027-04-14",
   "term": 4,
-  "obj": "9CS.01"
+  "pages": "p. 283–292",
+  "obj": "9DC.04"
  },
  {
   "id": "g8-53",
   "grade": 8,
   "no": 53,
-  "title": "Operating systems and utility programs",
-  "unit": "Unit 4 Computer systems",
-  "date": "2027-04-14",
+  "title": "Network security",
+  "unit": "3.3 Network security",
+  "date": "2027-04-16",
   "term": 4,
-  "obj": "9CS.02 · 9CS.03"
+  "pages": "p. 292–295",
+  "obj": "9DC.05"
  },
  {
   "id": "g8-54",
   "grade": 8,
   "no": 54,
-  "title": "Translators — compilers and interpreters",
-  "unit": "Unit 4 Computer systems",
-  "date": "2027-04-16",
+  "title": "Design factors",
+  "unit": "4.1 Designing devices",
+  "date": "2027-04-21",
   "term": 4,
-  "obj": "9CS.04"
+  "pages": "p. 299–303",
+  "obj": "9CS.01"
  },
  {
   "id": "g8-55",
   "grade": 8,
   "no": 55,
-  "title": "Digitising sound and storage units",
-  "unit": "Unit 4 Computer systems",
-  "date": "2027-04-21",
+  "title": "Emerging technologies and prototypes",
+  "unit": "4.1 Designing devices",
+  "date": "2027-04-23",
   "term": 4,
-  "obj": "9CS.05 · 9CS.06"
+  "pages": "p. 304–310",
+  "obj": "9CS.01"
  },
  {
   "id": "g8-56",
   "grade": 8,
   "no": 56,
-  "title": "Logic circuits — from expression to diagram",
-  "unit": "Unit 4 Computer systems",
-  "date": "2027-04-23",
+  "title": "Instructions, one at a time",
+  "unit": "4.2 Processing instructions",
+  "date": "2027-04-28",
   "term": 4,
-  "obj": "9CS.07"
+  "pages": "p. 311–316",
+  "obj": "9CS.08"
  },
  {
   "id": "g8-57",
   "grade": 8,
   "no": 57,
-  "title": "Logic circuits — practical",
-  "unit": "Unit 4 Computer systems",
-  "date": "2027-04-28",
+  "title": "The fetch-decode-execute cycle",
+  "unit": "4.2 Processing instructions",
+  "date": "2027-04-30",
   "term": 4,
-  "obj": "9CS.07"
+  "pages": "p. 316–318",
+  "obj": "9CS.09"
  },
  {
   "id": "g8-58",
   "grade": 8,
   "no": 58,
-  "title": "Stored instructions and the fetch-decode-execute cycle",
-  "unit": "Unit 4 Computer systems",
-  "date": "2027-04-30",
+  "title": "The operating system",
+  "unit": "4.3 Software",
+  "date": "2027-05-05",
   "term": 4,
-  "obj": "9CS.08 · 9CS.09"
+  "pages": "p. 319–324",
+  "obj": "9CS.02"
  },
  {
   "id": "g8-59",
   "grade": 8,
   "no": 59,
-  "title": "Machine learning and Industry 4.0",
-  "unit": "Unit 4 Computer systems",
-  "date": "2027-05-05",
+  "title": "Utility software",
+  "unit": "4.3 Software",
+  "date": "2027-05-07",
   "term": 4,
-  "obj": "9CS.10 · 9CS.11"
+  "pages": "p. 325–329",
+  "obj": "9CS.03"
  },
  {
   "id": "g8-60",
   "grade": 8,
   "no": 60,
-  "title": "Revision — Unit 3 and Unit 4",
-  "unit": "Revision",
-  "date": "2027-05-07",
-  "term": 4
+  "title": "Translators",
+  "unit": "4.3 Software",
+  "date": "2027-05-12",
+  "term": 4,
+  "pages": "p. 330–333",
+  "obj": "9CS.04"
  },
  {
   "id": "g8-61",
   "grade": 8,
   "no": 61,
-  "title": "Algorithms and pseudocode",
-  "unit": "Checkpoint revision",
-  "date": "2027-05-12",
+  "title": "Data representation",
+  "unit": "4.4 Data representation",
+  "date": "2027-05-14",
   "term": 4,
-  "obj": "Stage 7–9"
+  "pages": "p. 334–339",
+  "obj": "9CS.05 · 9CS.06"
  },
  {
   "id": "g8-62",
   "grade": 8,
   "no": 62,
-  "title": "Programming — Python, loops, strings, arrays",
-  "unit": "Checkpoint revision",
-  "date": "2027-05-14",
+  "title": "Logic circuits 1",
+  "unit": "4.5 Logic circuits",
+  "date": "2027-05-19",
   "term": 4,
-  "obj": "Stage 8–9"
+  "pages": "p. 340–346",
+  "obj": "9CS.07"
  },
  {
   "id": "g8-63",
   "grade": 8,
   "no": 63,
-  "title": "Testing and debugging — test plans, error types, trace tables",
-  "unit": "Checkpoint revision",
-  "date": "2027-05-19",
-  "term": 4
+  "title": "Logic circuits 2",
+  "unit": "4.5 Logic circuits",
+  "date": "2027-05-21",
+  "term": 4,
+  "pages": "p. 340–346",
+  "obj": "9CS.07"
  },
  {
   "id": "g8-64",
   "grade": 8,
   "no": 64,
-  "title": "Managing data — spreadsheets, databases, models",
-  "unit": "Checkpoint revision",
-  "date": "2027-05-21",
-  "term": 4
+  "title": "Machine learning · Industry 4.0",
+  "unit": "4.6 Machine learning",
+  "date": "2027-05-26",
+  "term": 4,
+  "pages": "p. 347–355",
+  "obj": "9CS.10 · 9CS.11"
  },
  {
   "id": "g8-65",
   "grade": 8,
   "no": 65,
-  "title": "Networks and computer systems",
-  "unit": "Checkpoint revision",
-  "date": "2027-05-26",
-  "term": 4,
-  "obj": "Stage 7–9"
- },
- {
-  "id": "g8-66",
-  "grade": 8,
-  "no": 66,
-  "title": "Timed practice paper",
-  "unit": "Checkpoint revision",
+  "title": "Давтлага · Check your progress 4",
+  "unit": "Revision",
   "date": "2027-05-28",
-  "term": 4
+  "term": 4,
+  "pages": "p. 356"
  },
  {
   "id": "g8-t4exam",
@@ -2095,5 +2984,4 @@ const lessons = [
   "kind": "exam"
  }
 ];
-
 export default lessons;
