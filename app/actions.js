@@ -33,6 +33,7 @@ export async function studentLogin(prev, form) {
     return { error: getT()('Wrong PIN.', 'PIN буруу байна.') };
   }
   tries.delete(studentId);
+  clearTeacherSession();
   setStudentSession(st);
   redirect(st.pin === DEFAULT_PIN ? '/pin' : '/learn');
 }
@@ -61,6 +62,7 @@ export async function studentLogout() {
 
 export async function teacherLogin(prev, form) {
   if (!checkTeacherPassword(form.get('password'))) return { error: getT()('Wrong password.', 'Нууц үг буруу.') };
+  clearStudentSession();
   setTeacherSession();
   redirect('/teacher');
 }

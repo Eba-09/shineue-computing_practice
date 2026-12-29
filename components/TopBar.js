@@ -1,8 +1,10 @@
 import Link from 'next/link';
-import Prefs from './Prefs';
+import UserMenu from './UserMenu';
 import { getT, getTheme } from '@/lib/lang';
 
-export default function TopBar({ children, nav, active }) {
+// menu: props for the account menu on the right ({ name, sub, pinHref, logout }).
+// Without a user it is still there, holding just language and theme.
+export default function TopBar({ nav, active, menu = {} }) {
   const t = getT();
   return (
     <header className="top">
@@ -17,15 +19,14 @@ export default function TopBar({ children, nav, active }) {
         {nav && (
           <nav>
             {nav.map(([href, label]) => (
-              <Link key={href} href={href} className={active === href ? 'on' : ''}>
+              <Link key={href} href={href} className={active === href ? 'on' : ''} aria-current={active === href ? 'page' : undefined}>
                 {label}
               </Link>
             ))}
           </nav>
         )}
         <div className="who">
-          {children}
-          <Prefs theme={getTheme()} />
+          <UserMenu {...menu} theme={getTheme()} />
         </div>
       </div>
     </header>

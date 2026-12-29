@@ -14,14 +14,18 @@ export default async function Home() {
 
   return (
     <>
-      <TopBar>
-        {s ? (
-          <Link href="/learn" className="btn sm">
-            {s.name}: {t('continue', 'үргэлжлүүлэх')}
-          </Link>
-        ) : null}
-      </TopBar>
+      <TopBar />
       <main className="wrap">
+        {s && (
+          <div className="resume">
+            <span>
+              {t('Logged in as', 'Нэвтэрсэн:')} <b>{s.name}</b>
+            </span>
+            <Link href="/learn" className="btn sm">
+              {t('Continue', 'Үргэлжлүүлэх')}
+            </Link>
+          </div>
+        )}
         <h1 style={{ marginBottom: 18 }}>{t('Choose your class', 'Ангиа сонго')}</h1>
         {classes.length === 0 && (
           <div className="empty">

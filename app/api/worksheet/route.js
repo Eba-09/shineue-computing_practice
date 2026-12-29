@@ -17,8 +17,8 @@ export async function POST(req) {
   const sheet = getSheet(body.id);
   if (!sheet) return bad(getT()('Worksheet not found', 'Worksheet олдсонгүй'), 404);
   let student = null;
-  if (!isTeacher()) {
-    const s = getStudentSession();
+  const s = getStudentSession();
+  if (s || !isTeacher()) {
     if (!s) return bad(getT()('Please log in', 'Нэвтэрнэ үү'), 401);
     if (s.mc) return bad(getT()('Change your PIN first', 'Эхлээд PIN-ээ солино уу'), 403);
     const cls = await getClassCached(s.classId);

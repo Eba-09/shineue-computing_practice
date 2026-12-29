@@ -14,8 +14,8 @@ const ROMAN = { 1: 'I', 2: 'II', 3: 'III', 4: 'IV' };
 
 export default async function Worksheets({ searchParams }) {
   const tr = getT();
-  const teacher = isTeacher();
   const s = getStudentSession();
+  const teacher = !s && isTeacher();
   let grade;
   let who;
   let bar;

@@ -12,8 +12,8 @@ export const dynamic = 'force-dynamic';
 
 export default async function WorksheetPage({ params, searchParams }) {
   const t = getT();
-  const teacher = isTeacher();
   const s = getStudentSession();
+  const teacher = !s && isTeacher();
   const sheet = getSheet(params.id);
   let bar;
   let who;
