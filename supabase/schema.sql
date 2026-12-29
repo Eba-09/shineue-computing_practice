@@ -63,3 +63,16 @@ grant all on all tables in schema public to service_role;
 grant all on all sequences in schema public to service_role;
 alter default privileges in schema public grant all on tables to service_role;
 alter default privileges in schema public grant all on sequences to service_role;
+
+-- Worksheet results (added 2026-12): the latest score of each student on each worksheet question.
+create table if not exists ws_results (
+  student_id uuid not null references students(id) on delete cascade,
+  sheet_id text not null,
+  question_id text not null,
+  score numeric not null,
+  max numeric not null,
+  updated_at timestamptz not null default now(),
+  primary key (student_id, sheet_id, question_id)
+);
+alter table ws_results enable row level security;
+grant all on ws_results to service_role;

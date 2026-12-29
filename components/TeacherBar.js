@@ -4,8 +4,10 @@ import { teacherLogout } from '@/app/actions';
 const NAV = [
   ['/teacher', 'Dashboard'],
   ['/teacher/lessons', 'Хичээл ба слайд'],
+  ['/teacher/insights', 'Сэдвийн ойлголт'],
   ['/teacher/setup', 'Анги ба сурагч'],
   ['/worksheets', 'Worksheet'],
+  ['/compiler', 'Compiler'],
 ];
 
 export default function TeacherBar({ active }) {

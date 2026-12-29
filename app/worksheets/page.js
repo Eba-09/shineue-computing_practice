@@ -42,7 +42,7 @@ export default async function Worksheets({ searchParams }) {
           <h1>Worksheet · {grade}-р анги</h1>
           <p className="muted">
             Хичээлийн улирал бүр дээрх ажлын хуудас A, B гэсэн хоёр хувилбартай. Асуултыг дэвтэрт хийж болно. Python код
-            бичих дасгалыг online compiler дээр хийнэ үү.
+            бичих дасгалыг сайтын Compiler хэсэгт хийнэ үү.
           </p>
         </div>
 

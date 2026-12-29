@@ -1,18 +1,21 @@
 import { NextResponse } from 'next/server';
 import { getStudentSession, isTeacher } from '@/lib/session';
-import { getClassCached } from '@/lib/db';
-import { getSheet, allQuestions, isOpen, checkQuestion } from '@/lib/worksheet';
+import { getClassCached, saveWsResult } from '@/lib/db';
+import { getSheet, allQuestions, isOpen, checkQuestion, marksOf } from '@/lib/worksheet';
 
 export const dynamic = 'force-dynamic';
 
 const bad = (msg, status = 400) => NextResponse.json({ error: msg }, { status });
 
-// POST { id, qid, answer } → the check result for one worksheet question. Nothing is stored:
-// worksheets are practice, the student's own answers are kept in their browser.
+// POST { id, qid, answer } → the check result for one worksheet question.
+// POST { id, qid, marks: [true, false, …] } → an open question the student marked against the marking points.
+// A student's latest score per question is saved for the teacher's statistics; the answers
+// themselves stay in the student's browser.
 export async function POST(req) {
   const body = await req.json().catch(() => ({}));
   const sheet = getSheet(body.id);
   if (!sheet) return bad('Worksheet олдсонгүй', 404);
+  let student = null;
   if (!isTeacher()) {
     const s = getStudentSession();
     if (!s) return bad('Нэвтэрнэ үү', 401);
@@ -20,8 +23,24 @@ export async function POST(req) {
     const cls = await getClassCached(s.classId);
     if (!cls || cls.grade !== sheet.grade) return bad('Энэ worksheet таны ангийнх биш', 403);
     if (!isOpen(sheet)) return bad('Энэ улирлын worksheet хараахан нээгдээгүй', 403);
+    student = s;
   }
   const q = allQuestions(sheet).find((x) => x.id === body.qid);
   if (!q) return bad('Асуулт олдсонгүй', 404);
-  return NextResponse.json(checkQuestion(q, body.answer));
+
+  let result;
+  if (Array.isArray(body.marks)) {
+    if (q.type !== 'open') return bad('Энэ асуулт өөрөө дүгнэх төрлийнх биш');
+    const max = marksOf(q);
+    result = { score: Math.min(max, body.marks.filter(Boolean).length), max };
+  } else {
+    result = checkQuestion(q, body.answer);
+  }
+
+  if (student && result.score !== null && result.score !== undefined) {
+    await saveWsResult({ student_id: student.id, sheet_id: sheet.id, question_id: q.id, score: result.score, max: result.max }).catch((e) =>
+      console.warn('worksheet result not saved:', e.message)
+    );
+  }
+  return NextResponse.json(result);
 }

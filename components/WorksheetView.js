@@ -5,7 +5,7 @@ import Link from 'next/link';
 import CodeBlock from './CodeBlock';
 import { wsLoad, wsSave, wsClear, wsScore } from './wsStore';
 
-const COMPILER = 'https://www.programiz.com/python-programming/online-compiler/';
+const COMPILER = '/compiler';
 const LETTERS = 'ABCDEFGH';
 
 export default function WorksheetView({ sheet, who, topic: topic0, back }) {
@@ -63,7 +63,7 @@ export default function WorksheetView({ sheet, who, topic: topic0, back }) {
             </button>
             {python && (
               <a className="btn ghost sm" href={COMPILER} target="_blank" rel="noreferrer">
-                Online compiler
+                Compiler
               </a>
             )}
             <button type="button" className="btn ghost sm" onClick={reset} disabled={!done && !Object.keys(st.answers).length}>
@@ -364,10 +364,25 @@ function WsQuestion({ sheetId, q, n, answer, result, onAnswer, onResult }) {
               <button
                 type="button"
                 className="btn sm"
-                onClick={() => {
-                  const max = result.max;
-                  const got = Math.min(max, marks.filter(Boolean).length);
-                  onResult({ ...result, score: got, marked: result.points.map((_, i) => !!marks[i]) });
+                disabled={busy}
+                onClick={async () => {
+                  const marked = result.points.map((_, i) => !!marks[i]);
+                  setBusy(true);
+                  setErr(null);
+                  try {
+                    const r = await fetch('/api/worksheet', {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify({ id: sheetId, qid: q.id, marks: marked }),
+                    });
+                    const d = await r.json().catch(() => ({}));
+                    if (!r.ok) throw new Error(d.error || 'Сүлжээний алдаа. Дахин оролдоно уу.');
+                    onResult({ ...result, score: d.score, marked });
+                  } catch (e) {
+                    setErr(e.message);
+                  } finally {
+                    setBusy(false);
+                  }
                 }}
               >
                 Оноогоо хадгалах
@@ -383,8 +398,13 @@ function WsQuestion({ sheetId, q, n, answer, result, onAnswer, onResult }) {
             </button>
           )}
           {q.lang === 'python' && (
-            <a className="linkbtn small" href={COMPILER} target="_blank" rel="noreferrer">
-              Online compiler дээр туршиж үзэх
+            <a
+              className="linkbtn small"
+              href={answer ? `${COMPILER}?code=${encodeURIComponent(answer)}` : COMPILER}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Compiler дээр ажиллуулж үзэх
             </a>
           )}
         </div>

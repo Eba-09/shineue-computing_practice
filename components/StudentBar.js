@@ -5,6 +5,8 @@ import { studentLogout } from '@/app/actions';
 const NAV = [
   ['/learn', 'Хичээл'],
   ['/worksheets', 'Worksheet'],
+  ['/compiler', 'Compiler'],
+  ['/progress', 'Миний явц'],
 ];
 
 export default function StudentBar({ name, cls, active }) {
